@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#F4EFE6"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#FDFBF7" stroke="#DCD4C6" stroke-width="1.5"/>
+
+  <line x1="24" y1="76" x2="776" y2="76" stroke="#E6DFD3" stroke-width="1"/>
+  <circle cx="52" cy="50" r="5" fill="#D94E28"/>
+  <circle cx="70" cy="50" r="5" fill="#202328"/>
+  <text x="92" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.4" fill="#6B6863">DESIGN SYSTEM · CROSS-PRODUCT ARCHITECTURE</text>
+  <rect x="622" y="38" width="134" height="24" rx="12" fill="#F6E5DF"/>
+  <text x="689" y="54" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#A63A1C">2.4x DELIVERY</text>
+
+  <!-- Left Specimen: Typography & Tokens -->
+  <g transform="translate(52, 106)">
+    <rect x="0" y="0" width="320" height="278" rx="10" fill="#FAF7F1" stroke="#DFD7CA" stroke-width="1.2"/>
+    <text x="24" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1" fill="#7D7871">SEMANTIC DESIGN TOKENS</text>
+    <text x="24" y="92" font-family="Georgia, serif" font-size="54" font-weight="700" fill="#202328">Aa Bb</text>
+    <text x="24" y="122" font-family="sans-serif" font-size="12" fill="#6B6863">4pt Baseline Grid · WCAG AA Contrast 7.2:1</text>
+
+    <!-- Token swatches -->
+    <g transform="translate(24, 150)">
+      <rect x="0" y="0" width="54" height="44" rx="6" fill="#F8F5F0" stroke="#D5CCBE"/>
+      <rect x="64" y="0" width="54" height="44" rx="6" fill="#202328"/>
+      <rect x="128" y="0" width="54" height="44" rx="6" fill="#D94E28"/>
+      <rect x="192" y="0" width="54" height="44" rx="6" fill="#2E6B52"/>
+      <text x="0" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#6B6863">--paper</text>
+      <text x="64" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#6B6863">--ink</text>
+      <text x="128" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#6B6863">--accent</text>
+      <text x="192" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#6B6863">--pine</text>
+    </g>
+
+    <rect x="24" y="232" width="272" height="28" rx="6" fill="#EFE9DE"/>
+    <text x="36" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#202328">48 Core Components · 100% Figma-Code Parity</text>
+  </g>
+
+  <!-- Right Panel: Product Adoption & Bug Reduction -->
+  <g transform="translate(396, 106)">
+    <rect x="0" y="0" width="352" height="130" rx="10" fill="#202328"/>
+    <text x="22" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#B5ADA1">UI CONSISTENCY &amp; DEV VELOCITY</text>
+    <text x="22" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="32" font-weight="700" fill="#FDFBF7">-47% UI Bugs</text>
+    <text x="22" y="106" font-family="sans-serif" font-size="12" fill="#CFC7BA">覆盖 6 条核心产品线，前端样板代码量降低 61%</text>
+
+    <rect x="0" y="148" width="352" height="130" rx="10" fill="#FAF7F1" stroke="#DFD7CA" stroke-width="1.2"/>
+    <text x="22" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#7D7871">TASK COMPLETION SUS SCORE</text>
+    <text x="22" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="32" font-weight="700" fill="#2E6B52">62 → 84.5</text>
+    <rect x="22" y="244" width="308" height="8" rx="4" fill="#E6DFD3"/>
+    <rect x="22" y="244" width="260" height="8" rx="4" fill="#2E6B52"/>
+  </g>
+</svg>

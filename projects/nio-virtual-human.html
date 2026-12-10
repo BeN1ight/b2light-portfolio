@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蔚来加电虚拟人项目 | B2light 产品经理作品集</title>
+  <meta name="description" content="统筹 2D 与 3D 加电虚拟人形象设定、人格化文案规范及语音播报与视觉反馈编排，打造富有蔚来品牌温度的智能补能交互助手。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231d1d1f'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='28' font-weight='700' fill='%23f5f5f7'%3EB2%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../styles/index.css" />
+  <link rel="stylesheet" href="../styles/detail.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--one"></div>
+    <div class="ambient-orb ambient-orb--two"></div>
+    <div class="ambient-orb ambient-orb--three"></div>
+  </div>
+
+  <header class="detail-nav-shell">
+    <nav id="detail-glass-nav" class="detail-nav glass-surface" aria-label="详情页导航">
+      <div class="detail-breadcrumbs">
+        <a href="../index.html" class="crumb-pill">← 返回首页</a><a href="nio.html" class="crumb-pill">← 蔚来 NIO Power 项目集</a><span class="crumb-current">蔚来加电虚拟人项目</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" id="btn-ambient-motion" class="glass-pill-btn" aria-label="暂停或恢复背景光球流动">
+          <span aria-hidden="true">✦</span>
+          <span id="ambient-motion-label">暂停流光</span>
+        </button>
+        <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换浅色银白与深空钛金属主题" title="切换外观主题">◐</button>
+      </div>
+      <div class="detail-progress-track" aria-hidden="true">
+        <div id="detail-progress-bar" class="detail-progress-bar"></div>
+      </div>
+    </nav>
+  </header>
+  <main class="detail-page-main">
+    <section class="detail-hero glass-surface glass-interactive">
+      <div class="detail-meta-strip">
+        <span class="detail-badge detail-badge--blue">多模态交互 · 蔚来 NIO Power</span>
+        <span class="detail-badge detail-badge--neutral">2022.01 – 2022.08</span>
+        <span class="detail-badge detail-badge--emerald">离线高清归档 · 共 1 页详图</span>
+      </div>
+      <h1 class="detail-title">蔚来加电虚拟人项目</h1>
+      <p class="detail-subtitle">统筹 2D 与 3D 加电虚拟人形象设定、人格化文案规范及语音播报与视觉反馈编排，打造富有蔚来品牌温度的智能补能交互助手。</p>
+      <div class="detail-highlights-grid">
+        <div class="detail-highlight-card">
+          <span class="detail-highlight-idx">HIGHLIGHT 01</span>
+          定义加电虚拟人在等待预约、换电启动、异常提示与完成祝福等多状态下的动作表情与语音人格。
+        </div>
+        <div class="detail-highlight-card">
+          <span class="detail-highlight-idx">HIGHLIGHT 02</span>
+          打通 App 引导弹窗与换电站场站提醒的跨端视觉一致性，增强用户对自动换电流程的信任感。
+        </div>
+        <div class="detail-highlight-card">
+          <span class="detail-highlight-idx">HIGHLIGHT 03</span>
+          协同原画、3D 美术与前端动效完成轻量级渲染规范输出，实现可流畅加载的互动表现。
+        </div>
+      </div>
+      <div class="detail-toolbar">
+        <div class="detail-tags-row">
+          <span class="project-tag">2D/3D 虚拟人</span>
+<span class="project-tag">表情与动作状态</span>
+<span class="project-tag">品牌温度表达</span>
+<span class="project-tag">补能陪伴交互</span>
+        </div>
+        
+        
+      </div>
+    </section>
+    <section class="detail-gallery-wrap" aria-label="项目完整高清图集">
+      <div id="detail-gallery" class="detail-gallery detail-gallery--seamless">
+        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 1 页详情图">
+          <img src="../assets/projects/nio-virtual-human/01.webp" width="1920" height="1878" alt="蔚来加电虚拟人项目 — 第 01/01 页" loading="eager" decoding="async" />
+          <span class="plate-index-badge">01 / 01 · 点击放大</span>
+        </figure>
+      </div>
+    </section>
+
+    <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
+      <div class="lightbox-shell">
+        <div class="lightbox-topbar">
+          <div class="lightbox-title-group">
+            <span id="lightbox-counter" class="lightbox-counter">01 / 01</span>
+            <span id="lightbox-caption" class="lightbox-caption">蔚来加电虚拟人项目</span>
+          </div>
+          <div class="lightbox-controls">
+            <button type="button" id="btn-lightbox-zoom" class="lightbox-btn">100% 原始宽度</button>
+            <button type="button" id="btn-lightbox-close" class="lightbox-btn" aria-label="关闭大图">✕ 关闭</button>
+          </div>
+        </div>
+        <div id="lightbox-stage" class="lightbox-stage">
+          <button type="button" id="btn-lightbox-prev" class="lightbox-arrow lightbox-arrow--prev" aria-label="上一页">‹</button>
+          <img id="lightbox-img" src="" alt="" />
+          <button type="button" id="btn-lightbox-next" class="lightbox-arrow lightbox-arrow--next" aria-label="下一页">›</button>
+        </div>
+      </div>
+    </dialog>
+    <nav class="detail-pager" aria-label="前后项目切换">
+      <a href="nio-b-end.html" class="pager-card glass-surface glass-interactive">
+        <span class="pager-kicker">← 上一个项目</span>
+        <span class="pager-name">蔚来充换电 B 端能源云体验设计</span>
+      </a>
+      <a href="nio-swap-screen.html" class="pager-card pager-card--next glass-surface glass-interactive">
+        <span class="pager-kicker">下一个项目 →</span>
+        <span class="pager-name">蔚来换电站交互大屏项目</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 B2light · 全站纯静态独立作品集（已完整本地离线化，不再依赖外部原站）</span>
+    <span><a href="../index.html" style="text-decoration: underline;">返回个人主页概览 →</a></span>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">↑ 回到顶部</button>
+  <script src="../scripts/detail.js"></script>
+</body>
+</html>

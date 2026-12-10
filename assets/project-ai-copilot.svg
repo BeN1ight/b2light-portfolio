@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#F4EFE6"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#FDFBF7" stroke="#DCD4C6" stroke-width="1.5"/>
+
+  <!-- Subtle architectural framing rules -->
+  <line x1="24" y1="76" x2="776" y2="76" stroke="#E6DFD3" stroke-width="1"/>
+  <circle cx="52" cy="50" r="5" fill="#D94E28"/>
+  <circle cx="70" cy="50" r="5" fill="#2E6B52"/>
+  <circle cx="88" cy="50" r="5" fill="#C9C0B1"/>
+  <text x="114" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.4" fill="#6B6863">AI DISCOVERY PIPELINE · SIGNAL SYNTHESIS</text>
+  <rect x="652" y="38" width="104" height="24" rx="12" fill="#F2E9DF"/>
+  <text x="704" y="54" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#A63A1C">TRACEABLE</text>
+
+  <!-- Left column: Raw Signal Sources -->
+  <g transform="translate(52, 106)">
+    <text x="0" y="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1" fill="#7D7871">01 / RAW SIGNALS</text>
+    <rect x="0" y="24" width="174" height="68" rx="8" fill="#FAF7F1" stroke="#DFD7CA" stroke-width="1.2"/>
+    <rect x="14" y="40" width="28" height="6" rx="3" fill="#D94E28"/>
+    <rect x="14" y="54" width="136" height="6" rx="3" fill="#23262B" fill-opacity="0.82"/>
+    <rect x="14" y="68" width="102" height="6" rx="3" fill="#8A857E" fill-opacity="0.55"/>
+
+    <rect x="0" y="106" width="174" height="68" rx="8" fill="#FAF7F1" stroke="#DFD7CA" stroke-width="1.2"/>
+    <rect x="14" y="122" width="36" height="6" rx="3" fill="#2E6B52"/>
+    <rect x="14" y="136" width="142" height="6" rx="3" fill="#23262B" fill-opacity="0.82"/>
+    <rect x="14" y="150" width="90" height="6" rx="3" fill="#8A857E" fill-opacity="0.55"/>
+
+    <rect x="0" y="188" width="174" height="68" rx="8" fill="#FAF7F1" stroke="#DFD7CA" stroke-width="1.2"/>
+    <rect x="14" y="204" width="32" height="6" rx="3" fill="#9A7B4F"/>
+    <rect x="14" y="218" width="128" height="6" rx="3" fill="#23262B" fill-opacity="0.82"/>
+    <rect x="14" y="232" width="112" height="6" rx="3" fill="#8A857E" fill-opacity="0.55"/>
+  </g>
+
+  <!-- Connector Paths -->
+  <path d="M226 164 C 266 164, 266 238, 306 238" stroke="#D94E28" stroke-width="1.8" stroke-dasharray="4 4"/>
+  <path d="M226 246 L 306 246" stroke="#2E6B52" stroke-width="1.8"/>
+  <path d="M226 328 C 266 328, 266 254, 306 254" stroke="#9A7B4F" stroke-width="1.8" stroke-dasharray="4 4"/>
+
+  <!-- Center column: Semantic Clustering Engine -->
+  <g transform="translate(306, 106)">
+    <text x="0" y="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1" fill="#7D7871">02 / RAG &amp; EVAL ENGINE</text>
+    <rect x="0" y="24" width="188" height="232" rx="10" fill="#202328"/>
+    <circle cx="94" cy="112" r="54" stroke="#E8DFD1" stroke-opacity="0.22" stroke-width="1.2"/>
+    <circle cx="94" cy="112" r="36" stroke="#D94E28" stroke-opacity="0.8" stroke-width="1.5"/>
+    <circle cx="94" cy="112" r="14" fill="#D94E28"/>
+    <!-- Satellite nodes -->
+    <circle cx="52" cy="78" r="7" fill="#FAF7F1"/>
+    <circle cx="136" cy="84" r="6" fill="#3D8E6D"/>
+    <circle cx="62" cy="148" r="6" fill="#E3B372"/>
+    <circle cx="132" cy="146" r="8" fill="#FAF7F1"/>
+    <line x1="57" y1="83" x2="84" y2="103" stroke="#FAF7F1" stroke-opacity="0.45" stroke-width="1.2"/>
+    <line x1="131" y1="88" x2="105" y2="105" stroke="#3D8E6D" stroke-opacity="0.7" stroke-width="1.2"/>
+    <line x1="67" y1="143" x2="85" y2="122" stroke="#E3B372" stroke-opacity="0.7" stroke-width="1.2"/>
+    <line x1="126" y1="141" x2="104" y2="122" stroke="#FAF7F1" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <!-- Groundedness Gauge -->
+    <rect x="20" y="192" width="148" height="44" rx="6" fill="#2B2F36"/>
+    <text x="32" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#CFC7BA">CITATION SCORE</text>
+    <text x="156" y="210" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#5FC39A">96.4%</text>
+    <rect x="32" y="220" width="124" height="5" rx="2.5" fill="#3C414A"/>
+    <rect x="32" y="220" width="118" height="5" rx="2.5" fill="#3D8E6D"/>
+  </g>
+
+  <!-- Connector Paths right -->
+  <path d="M494 216 C 526 216, 534 182, 566 182" stroke="#202328" stroke-width="1.6"/>
+  <path d="M494 252 C 526 252, 534 304, 566 304" stroke="#D94E28" stroke-width="1.6"/>
+
+  <!-- Right column: Structured Product Spec -->
+  <g transform="translate(566, 106)">
+    <text x="0" y="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1" fill="#7D7871">03 / PRD BRIEF</text>
+    <rect x="0" y="24" width="182" height="114" rx="8" fill="#FAF7F1" stroke="#D5CCBE" stroke-width="1.4"/>
+    <text x="16" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#D94E28">OPPORTUNITY #01</text>
+    <rect x="16" y="60" width="146" height="8" rx="4" fill="#202328"/>
+    <rect x="16" y="76" width="124" height="6" rx="3" fill="#7D7871" fill-opacity="0.6"/>
+    <rect x="16" y="88" width="136" height="6" rx="3" fill="#7D7871" fill-opacity="0.6"/>
+    <rect x="16" y="108" width="54" height="16" rx="4" fill="#E8F2ED"/>
+    <text x="43" y="120" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#2E6B52">P0 · 18 CIT</text>
+
+    <rect x="0" y="152" width="182" height="104" rx="8" fill="#FAF7F1" stroke="#D5CCBE" stroke-width="1.4"/>
+    <text x="16" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#2E6B52">TTV REDUCTION</text>
+    <text x="16" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" fill="#202328">4.2h → 18m</text>
+    <rect x="16" y="226" width="148" height="6" rx="3" fill="#E6DFD3"/>
+    <rect x="16" y="226" width="118" height="6" rx="3" fill="#D94E28"/>
+  </g>
+</svg>

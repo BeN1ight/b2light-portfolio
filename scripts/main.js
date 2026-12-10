@@ -1,0 +1,1187 @@
+/* ==========================================================================
+   B2light — Apple Liquid Glass Interactive Engine & Real b2light.top Registry
+   ========================================================================== */
+
+const B2LIGHT_DATA = {
+  timeline: [
+    {
+      range: "2016.09 – 2020.06",
+      copy: "<strong>河北工业大学 · 工业设计工学学士</strong>：专业排名 6/51，获三好学生、英语六级及计算机二级，系统夯实产品系统设计、人机工程学、设计心理学与计算机编程基础。",
+      kpi: "工科审美 + 设计心理学筑基",
+      progress: 0.25
+    },
+    {
+      range: "2020.09 – 2023.01",
+      copy: "<strong>华东理工大学 · 工业设计工程硕士</strong>：专业排名 3/68（上海市优秀毕业生、一等奖学金），发表 2 篇 EI + 2 篇北大核心，申请 13 项专利软著，斩获美国星火金奖等 250+ 项国际/国家设计荣誉。",
+      kpi: "4 篇核心论文 · 250+ 奖项",
+      progress: 0.52
+    },
+    {
+      range: "2021.09 – 2022.11",
+      copy: "<strong>蔚来汽车 · NIO Power System 产品经理（实习）</strong>：横跨加电 App (C端) 与能源云 (B端) 产研，并主导加电虚拟人 2D/3D 交互、换电站主驾大屏体验及万人专员社区落地。",
+      kpi: "车-站-App 软硬件全触点",
+      progress: 0.78
+    },
+    {
+      range: "2022.12 – 至今",
+      copy: "<strong>京东物流 · 物流科技业务部 产品经理（23届 JDS）</strong>：0→1 主导数字化教学平台、证书系统与生态课程创作平台，推进 AI 文生文接入、115 项设计规范及大模型/AGV 教材出版。",
+      kpi: "0→1 商业闭环 + AI 落地",
+      progress: 1
+    }
+  ],
+
+  experiences: {
+    jd: {
+      title: "京东 · 京东物流-规划事业部-物流科技业务部（产品经理 · 23届JDS）",
+      period: "2022.12 – 至今",
+      url: "projects/jd.html",
+      items: [
+        {
+          name: "数字化教学平台（微信小程序 / H5 / PC）",
+          desc: "从 0 到 1 完成数字化教学平台搭建，覆盖分销、个人中心、课程编辑、数据看板、用户注册、课程创建、O2O 班课、移动工作台、AI 文生文接入、会员、直播、教师管理、社区、智能客服、随堂练习、资料下载、新建租户、分销团队、课程问答、学习日历、畅销榜、作业与考试管理、订单支付与课程评价。主导 RBAC 账号权限管理、多租户资源中心及交付工作台版本自定义。"
+        },
+        {
+          name: "证书系统（ToB）",
+          desc: "从 0 到 1 建设证书系统以推动考证业务提效，预制多款证书模板，支持通用字段配置、参训学员批量导入与证书导出，以及用户端扫码/登录校验预览。"
+        },
+        {
+          name: "生态课程创作平台",
+          desc: "实现模板化线上课程创作与标准输出，打通资源中台标签体系实现资源智能推荐与准确调用；设计“任务广场”悬赏机制，沉淀高校老师与企业资深工程师经验。"
+        },
+        {
+          name: "UI/UX 规范、课程专著与 3D/VI 体系化建设",
+          desc: "制定 PC & 移动端共 115 项教育自研系统设计规范；参编《大模型时代的人工智能基础与实践》与《地狼 AGV 智能生产管理》；输出 257 张解决方案 VI 视觉、20 本书封面与 82 个产业学院 3D 模型元素。"
+        }
+      ]
+    },
+    nio: {
+      title: "蔚来 · User & Services - NIO Power System（产品经理 · 实习）",
+      period: "2021.09 – 2022.11",
+      url: "projects/nio.html",
+      items: [
+        {
+          name: "蔚来充换电 C 端产品（加电 App / 蔚来 App 及海外版）",
+          desc: "负责补能地图、资源路书、路径规划、补能旅程、拉新邀请与社区等用户端模块的产品规划与 PRD 撰写，组织可用性测试与设计走查。"
+        },
+        {
+          name: "蔚来充换电 B 端能源云产品",
+          desc: "深入物联平台、数据平台、算法平台、能量全生命周期管理系统及能量辅助仿真决策系统，主导 UX/UI 体验重构与操作效率提升。"
+        },
+        {
+          name: "蔚来加电虚拟人项目（2022.1 – 2022.8）",
+          desc: "定义虚拟人人设定位并联动设计研发完成 2D/3D 可交互模型与动效，实现加电 App 与换电站硬件大屏端的多触点情感化陪伴引导。"
+        },
+        {
+          name: "换电站主驾侧交互大屏（2021.9 – 2021.12）",
+          desc: "开展实地人机调研与用户访谈，在大屏端输出换电关键状态感知、异常安抚推送及视觉/语音反馈设计。"
+        },
+        {
+          name: "万人级道路服务专员社区 & 实验中心 ESP 考勤管理",
+          desc: "从 0 到 1 搭建飞书小程序 + PowerGO 专员社区，以及覆盖排班、人员分配、打卡与审批流的 ESP 考勤管理系统。"
+        }
+      ]
+    }
+  },
+
+  projects: [
+    {
+      id: "jingyi-school",
+      category: "software",
+      categoryLabel: "软件与互联网产品",
+      year: "2023–2024",
+      title: "鲸益学堂",
+      summary: "从 0 到 1 打造的 ToB/ToC 数字化教学与知识付费平台，串联课程学习、直播考试、黄金付费转化、二级分销与 AI 助教能力。",
+      tags: ["小程序 / H5 / PC", "商业化付费", "RBAC 多租户"],
+      url: "projects/jingyi-academy.html",
+      thumb: "assets/projects/jingyi-academy/cover.webp",
+      imageCount: 19,
+      themeColor: "#0071e3",
+      artType: "edtech",
+      highlights: [
+        "打通注册登录 → 课程试听 → 拼团/秒杀/会员 → 支付 → 证书核验的商业化黄金链路。",
+        "接入多租户资质配置与交付工作台，适配院校及政企定制化部署诉求。",
+        "引入 AI 文生文与智能客服能力，辅助教研课程生成与学员即时答疑。"
+      ]
+    },
+    {
+      id: "power-swap",
+      category: "software",
+      categoryLabel: "软件与互联网产品",
+      year: "2022",
+      title: "共享换电站体验设计",
+      summary: "结合在线评论数据挖掘、Kano 模型、QFD 与情境化 FBS 模型的软硬件一体化换电体验设计（获硕士学位研究与实操验证）。",
+      tags: ["NIO Power", "Kano / QFD", "大屏人机交互"],
+      url: "projects/swap-station.html",
+      thumb: "assets/projects/swap-station/cover.webp",
+      imageCount: 40,
+      themeColor: "#1b7f5a",
+      artType: "power",
+      highlights: [
+        "从线上评论提炼车主在排队、进站、换电中与异常时刻的显隐性焦虑点。",
+        "完成换电站主驾侧交互大屏状态可视化、换电动画与安抚语音联动设计。",
+        "形成《在线评论驱动的共享换电站用户体验设计研究》系统化方法论产出。"
+      ]
+    },
+    {
+      id: "vertical-farm",
+      category: "software",
+      categoryLabel: "软件与互联网产品",
+      year: "2021",
+      title: "垂直农场管理系统（概念）",
+      summary: "面向都市集约化立体农业的物联网中控台与设备协同管理系统，覆盖环境光温湿监控、自动灌溉排程与产线异常预警。",
+      tags: ["B 端管理系统", "IoT 数据可视化", "智慧农业"],
+      url: "projects/vertical-farm.html",
+      thumb: "assets/projects/vertical-farm/cover.webp",
+      imageCount: 23,
+      themeColor: "#1b7f5a",
+      artType: "farm",
+      highlights: [
+        "以层架式空间拓扑视图降低大型立体农场巡检与调控认知负荷。",
+        "打通自动拖拉机演示视频与农艺排产数据看板。"
+      ]
+    },
+    {
+      id: "lvji-app",
+      category: "software",
+      categoryLabel: "软件与互联网产品",
+      year: "2021",
+      title: "旅记 APP（概念）",
+      summary: "融合智能行程编排、同行协作记账与沿途情绪手帐的轻量化旅行规划移动应用，配套完整的交互动效设计。",
+      tags: ["ToC 移动应用", "行程规划", "交互动效"],
+      url: "projects/lvji-app.html",
+      thumb: "assets/projects/lvji-app/cover.webp",
+      imageCount: 14,
+      themeColor: "#c2591b",
+      artType: "travel",
+      highlights: [
+        "通过时间轴卡片拖拽与地图路径联动，解决多人出行规划反复沟通痛点。",
+        "配套 ProtoPie / AE 微交互动效展示，凸显流畅直观的卡片转场。"
+      ]
+    },
+    {
+      id: "xinjing-app",
+      category: "software",
+      categoryLabel: "软件与互联网产品",
+      year: "2021",
+      title: "心净 APP（概念）",
+      summary: "聚焦都市高压人群呼吸节律引导、正念冥想与情绪日记追踪的心理健康产品，追求宁静克制的视觉呼吸感。",
+      tags: ["健康心理", "情感化体验", "UI/UX 全案"],
+      url: "projects/xinjing-app.html",
+      thumb: "assets/projects/xinjing-app/cover.webp",
+      imageCount: 12,
+      themeColor: "#0071e3",
+      artType: "calm",
+      highlights: [
+        "以动态呼吸引导韵律图形替代繁琐文字指令，降低用户首次进入门槛。",
+        "构建情绪日历与正念音频场景推荐机制。"
+      ]
+    },
+    {
+      id: "concept-tractor",
+      category: "hardware",
+      categoryLabel: "智能硬件与工业设计",
+      year: "2022",
+      title: "多用型概念拖拉机",
+      summary: "基于小农户共享农机服务模式（SET / SWOT / MDM 分析）打造的模块化无人电动农机，兼顾耕作、播种与轻载运输。",
+      tags: ["工业设计", "智慧农业机器人", "专利成果"],
+      url: "projects/concept-tractor.html",
+      thumb: "assets/projects/concept-tractor/cover.webp",
+      imageCount: 20,
+      themeColor: "#c2591b",
+      artType: "hardware",
+      highlights: [
+        "对应核心研究《面向小农户的智慧农业机器人研发及共享服务》，探索农村共享农机运营模式。",
+        "快换式农具接口与高通过性造型设计。"
+      ]
+    },
+    {
+      id: "blade-harvester",
+      category: "hardware",
+      categoryLabel: "智能硬件与工业设计",
+      year: "2022",
+      title: "刀锋者多用联合收割机",
+      summary: "面向大型农业作业场景的高效节能联合收割机装备设计，强化空气动力学曲面语言与人机工程驾驶舱视野。",
+      tags: ["高端装备", "人机工程学", "工业造型"],
+      url: "projects/blade-harvester.html",
+      thumb: "assets/projects/blade-harvester/cover.webp",
+      imageCount: 11,
+      themeColor: "#1b7f5a",
+      artType: "harvester",
+      highlights: [
+        "曾在装备中国高端装备创新设计大赛斩获银奖并参展工业设计周。",
+        "优化驾驶舱全景视野与检修舱模块化开启结构。"
+      ]
+    },
+    {
+      id: "egg-earbuds",
+      category: "hardware",
+      categoryLabel: "智能硬件与工业设计",
+      year: "2020",
+      title: "鸭蛋蓝牙耳机",
+      summary: "灵感源于温润白洋淀鸭蛋形态的 TWS 真无线蓝牙耳机产品设计，探索自然有机曲线与舒适佩戴体验。",
+      tags: ["消费电子", "TWS 耳机", "CMF 工艺"],
+      url: "projects/duck-egg-earbuds.html",
+      thumb: "assets/projects/duck-egg-earbuds/cover.webp",
+      imageCount: 9,
+      themeColor: "#0071e3",
+      artType: "earbuds",
+      highlights: [
+        "兼顾单手盲操开盖手感与耳甲腔贴合人机数据。",
+        "搭配哑光陶瓷质感 CMF 与温润流线充电仓。"
+      ]
+    },
+    {
+      id: "osprey-bottle",
+      category: "hardware",
+      categoryLabel: "智能硬件与工业设计",
+      year: "2020",
+      title: "黑陶鱼鹰调味瓶",
+      summary: "将非遗黑陶工艺与鱼鹰捕鱼仿生形态结合的文创餐桌日用品设计，兼具传统工艺美学与单手倾倒实用性。",
+      tags: ["文创产品", "非遗黑陶", "日用品设计"],
+      url: "projects/osprey-bottle.html",
+      thumb: "assets/projects/osprey-bottle/cover.webp",
+      imageCount: 7,
+      themeColor: "#c2591b",
+      artType: "ceramic",
+      highlights: [
+        "获非遗文创青年设计师及多场文创礼品大赛认可。",
+        "流线型鹰喙倾倒口有效防滴漏。"
+      ]
+    },
+    {
+      id: "exhibition-boards",
+      category: "visual",
+      categoryLabel: "视觉、展板与动效",
+      year: "2022",
+      title: "展板设计合集",
+      summary: "涵盖汽车、装备、体验研究与商业方案汇报的高精度展板视觉系统（含 V-truck 等展陈视觉），服务于车展与双年展落地。",
+      tags: ["展陈视觉", "平面排版", "车展 / 双年展"],
+      url: "projects/exhibition-boards.html",
+      thumb: "assets/projects/exhibition-boards/cover.webp",
+      imageCount: 7,
+      themeColor: "#c2591b",
+      artType: "board",
+      highlights: [
+        "作品多次参展北京车展、广州车展、上海设计双年展与河北国际工业设计周。",
+        "强调远距可读性、信息层级与技术卖点视觉叙事。"
+      ]
+    },
+    {
+      id: "illustration-design",
+      category: "visual",
+      categoryLabel: "视觉、展板与动效",
+      year: "2022",
+      title: "插画与手绘设计",
+      summary: "商业插画、品牌 IP 形象及产品概念推敲手绘集锦，支撑虚拟人角色设定、营销主视觉与快速创意原型发散。",
+      tags: ["商业插画", "手绘表达", "角色视觉"],
+      url: "projects/illustrations.html",
+      thumb: "assets/projects/illustrations/cover.webp",
+      imageCount: 10,
+      themeColor: "#1b7f5a",
+      artType: "illustration",
+      highlights: [
+        "具备快速手绘推敲能力，在需求早期即可将抽象产品构想可视化。",
+        "服务于虚拟人形象、品牌传播海报及课程出版配图。"
+      ]
+    },
+    {
+      id: "other-works-motion",
+      category: "hardware",
+      categoryLabel: "智能硬件与工业设计",
+      year: "2021–2023",
+      title: "其他作品（Whale 概念汽车 / 动效视频 / 手绘）",
+      summary: "聚合 Whale 概念汽车、Power S 共享换电站动效、旅记 App 动效、漏斗与用户动机分析 MG 动画等跨媒介作品。",
+      tags: ["Whale 概念车", "MG 动画", "跨媒介动效"],
+      url: "projects/other-works.html",
+      thumb: "assets/projects/other-works/cover.webp",
+      imageCount: 10,
+      themeColor: "#0071e3",
+      artType: "motion",
+      highlights: [
+        "包含漏斗模型与用户动机分析 MG 科普动画，用动态视觉拆解产品增长逻辑。",
+        "涵盖 Whale 概念汽车交通工具造型、智能割草机、斯芬克斯拖拉机等完整归档。"
+      ]
+    }
+  ],
+
+  papers: [
+    {
+      title: "在线评论驱动的共享换电站用户体验设计研究",
+      period: "2022.04 – 2022.10",
+      pdf: "assets/papers/paper-swap-station-thesis.pdf",
+      abstract: "基于数据挖掘技术从产品特征与使用情景两方面提取显性与隐性需求，通过 Kano 模型确定需求权重，采用 QFD 转化设计要素，并借助情境化 FBS 模型提出共享换电站软硬件一体化体验策略。"
+    },
+    {
+      title: "基于大数据的多用户群需求预测方法研究",
+      period: "2021.09 – 2021.11",
+      pdf: "assets/papers/paper-hci-demand-forecasting.pdf",
+      abstract: "利用电商在线评论词频分析与 LDA 主题模型提取产品属性，结合 NLPIR 情感倾向分析、KJ 法归类感性词与 Censydiam 购买动机聚类构建多用户画像与需求评价预测模型。"
+    },
+    {
+      title: "基于卡诺模型和 TRIZ 理论的组合文具产品创新设计",
+      period: "2021.07 – 2021.09",
+      pdf: "assets/papers/paper-kano-triz-stationery.pdf",
+      abstract: "围绕文具生命周期短与操作繁琐痛点，综合访谈、KANO 问卷定量筛选关键需求，并应用 TRIZ 39 因子矛盾矩阵与 40 项发明原理构建可持续创新设计方案。"
+    },
+    {
+      title: "面向小农户的智慧农业机器人研发及共享服务",
+      period: "2021.02 – 2021.06",
+      pdf: "assets/papers/paper-smart-agri-robot.pdf",
+      abstract: "通过社会-经济-技术（SET）综合调研、SWOT 与 MDM 分析识别轻简型农机机会点，设计产品功能结构及“低价试运营+村委会合作”的农机共享服务闭环。"
+    }
+  ],
+
+  awards: [
+    "【学术与论文】EI 国际会议论文 2 篇，北大核心期刊作品 2 篇",
+    "【知识产权】申请实用新型专利 4 项、外观专利 7 项、计算机软件著作权 2 项",
+    "【国际大奖】美国星火国际设计大奖金奖等 2 项",
+    "【省级一等】2020“白玉兰杯”上海设计创新产品大赛一等奖",
+    "【省级一等】第六届“汇创青春”上海大学生文化创意作品展示活动产品设计类一等奖等 2 项",
+    "【国赛一等】第十六届中国好创意暨全国数字艺术设计大赛国赛一等奖等 2 项",
+    "【国赛一等】2021年第七届两岸新锐设计竞赛·华灿奖一等奖等 5 项",
+    "【国家级】2020年全国大学生工业设计大赛河北赛区一等奖等 5 项",
+    "【国家级】2020年山东省大学生工业设计大赛暨第十一届齐鲁工业设计大赛一等奖等 4 项",
+    "【高端装备】装备中国2020年高端装备创新设计大赛银奖 2 项",
+    "【高端装备】装备中国2019年高端装备创新设计大赛优秀奖 2 项",
+    "【国防军工】全国大学生国防军工文化创意大赛国家二等奖等 6 项",
+    "【国防军工】第二届铸剑杯纪念人民军工创建九十周年文化创意大赛全国二等奖等 4 项",
+    "【交通出行】2020实现未来汽车造型设计大赛三等奖（作品参展北京/广州车展）",
+    "【国际生态】英国生态设计奖铜奖等 5 项",
+    "【国际概念】2020CADA 国际概念艺术设计奖银奖等 16 项",
+    "【国际创意】2020新加坡金沙艺术设计大赛银奖等 8 项",
+    "【国际潮流】2020itcd 国际潮流文化设计大赛银奖等 8 项",
+    "【国际年度】第二届国际大学生艺术年度奖银奖等 12 项",
+    "【城市空间】TOPS+2020 亚洲城市空间设计大赛 Winner 4 项",
+    "【非遗文创】第二届非遗文创专题评选青年文创设计师 BEST100",
+    "【区域特色】SDGs 主题雄安礼物征集佳作奖 3 项",
+    "【区域特色】2019河北雄安新区文创和旅游商品创意设计大赛二等奖 & 雄安有礼银奖等 2 项",
+    "【创意节】第二届创新未来设计大赛二等奖等 8 项 / 未来火星生活设计大赛优秀奖",
+    "【创意节】2020红烛杯大学生艺术创意设计大赛银奖 2 项",
+    "【公益慈善】2020中国公益慈善项目大赛优秀作品奖 2 项",
+    "【环保公益】第五届 & 第六届国际环保公益设计大赛银奖共 10 项",
+    "【中英创意】BICC 中英国际创意大赛铜奖等 13 项（2021–2022）",
+    "【日本概念】第四届 2022 日本概念艺术设计奖二等奖等 4 项 / 2021CADA 铜奖 7 项",
+    "【香港当代】第二届香港当代设计奖银奖等 3 项 / 铜奖 10 项",
+    "【省市级杯赛】佛山市长杯、天府工匠杯、江门市长杯、安徽省镜湖杯、齐鲁杯、智博杯等 20+ 项",
+    "【米兰设计周】2021 米兰设计周–中国高校设计学科师生优秀作品展全国分赛区三等奖",
+    "【高校竞赛】天津市第十二/十三届、河北省第十/十一届工业与艺术设计竞赛一/二/三等奖 15+ 项",
+    "【总计规模】累计获得各类国内外专业设计竞赛荣誉 250 余项"
+  ]
+};
+
+// ==========================================================================
+// Helpers: Bespoke Editorial SVG Artworks (Zero broken image placeholders!)
+// ==========================================================================
+
+function renderProjectArtworkSVG(proj) {
+  const accent = proj.themeColor || "#0071e3";
+  const presets = {
+    edtech: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#eef4fc"/>
+        <circle cx="540" cy="60" r="140" fill="#cfe4ff" opacity="0.65"/>
+        <rect x="44" y="42" width="552" height="316" rx="22" fill="#ffffff" fill-opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+        <rect x="74" y="76" width="170" height="16" rx="8" fill="${accent}" fill-opacity="0.16"/>
+        <rect x="74" y="108" width="260" height="22" rx="11" fill="#1d1d1f" fill-opacity="0.86"/>
+        <rect x="74" y="142" width="210" height="12" rx="6" fill="#6e6e73" fill-opacity="0.45"/>
+        <g class="svg-float-card">
+          <rect x="74" y="186" width="152" height="132" rx="16" fill="#f5f8fd" stroke="#dbe7f7"/>
+          <circle cx="110" cy="222" r="16" fill="${accent}"/>
+        </g>
+        <rect x="244" y="186" width="152" height="132" rx="16" fill="#f5f8fd" stroke="#dbe7f7"/>
+        <circle cx="280" cy="222" r="16" fill="#1b7f5a"/>
+        <g class="svg-float-card" style="animation-delay: 0.35s;">
+          <rect x="414" y="186" width="152" height="132" rx="16" fill="#1d1d1f"/>
+          <rect x="436" y="212" width="108" height="14" rx="7" fill="#ffffff" fill-opacity="0.9"/>
+          <rect x="436" y="240" width="76" height="10" rx="5" fill="#ffffff" fill-opacity="0.45"/>
+          <rect x="436" y="276" width="90" height="22" rx="11" fill="${accent}"/>
+        </g>
+      </svg>`,
+    power: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#eaf5f0"/>
+        <circle cx="120" cy="340" r="150" fill="#bde8d4" opacity="0.7"/>
+        <rect x="52" y="48" width="536" height="304" rx="24" fill="#12181d"/>
+        <circle class="svg-orbit-spin" cx="200" cy="200" r="88" stroke="#32d793" stroke-width="4" stroke-dasharray="14 8"/>
+        <circle cx="200" cy="200" r="56" fill="#1b7f5a" fill-opacity="0.35" stroke="#32d793" stroke-width="2"/>
+        <path d="M206 164L176 206H202L194 236L224 194H198L206 164Z" fill="#32d793"/>
+        <g class="svg-float-card">
+          <rect x="330" y="106" width="212" height="52" rx="14" fill="#1d262e"/>
+          <rect x="348" y="124" width="110" height="14" rx="7" fill="#f5f5f7"/>
+          <rect x="330" y="176" width="212" height="52" rx="14" fill="#1d262e"/>
+          <rect x="348" y="194" width="146" height="14" rx="7" fill="#32d793"/>
+        </g>
+        <rect x="330" y="246" width="212" height="52" rx="14" fill="#1d262e"/>
+        <rect x="348" y="264" width="94" height="14" rx="7" fill="#8e9aa4"/>
+      </svg>`,
+    farm: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#edf4ee"/>
+        <rect x="44" y="44" width="552" height="312" rx="22" fill="#ffffff" fill-opacity="0.86"/>
+        <rect x="76" y="82" width="216" height="236" rx="16" fill="#1b7f5a" fill-opacity="0.09" stroke="#1b7f5a" stroke-opacity="0.25"/>
+        <rect x="100" y="112" width="168" height="34" rx="8" fill="#1b7f5a" fill-opacity="0.72"/>
+        <rect x="100" y="164" width="168" height="34" rx="8" fill="#1b7f5a" fill-opacity="0.52"/>
+        <rect x="100" y="216" width="168" height="34" rx="8" fill="#1b7f5a" fill-opacity="0.32"/>
+        <rect x="100" y="268" width="168" height="24" rx="8" fill="#1b7f5a" fill-opacity="0.18"/>
+        <path class="svg-route-draw" d="M332 256 C 378 164, 434 220, 480 132 C 508 82, 536 122, 560 98" stroke="#1b7f5a" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="480" cy="132" r="8" fill="#1b7f5a"/>
+        <rect x="332" y="280" width="228" height="38" rx="12" fill="#f4f7f4"/>
+      </svg>`,
+    travel: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#fbf2eb"/>
+        <circle cx="520" cy="310" r="140" fill="#ffd8c2" opacity="0.7"/>
+        <g class="svg-float-card">
+          <rect x="92" y="54" width="210" height="292" rx="28" fill="#ffffff" stroke="#e9ddd3" stroke-width="2"/>
+          <rect x="116" y="84" width="162" height="106" rx="16" fill="#f7e4d8"/>
+          <path class="svg-route-draw" d="M132 162 C 166 120, 214 152, 260 108" stroke="#c2591b" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="132" cy="162" r="6" fill="#c2591b"/>
+          <circle cx="260" cy="108" r="6" fill="#1d1d1f"/>
+        </g>
+        <rect x="336" y="86" width="212" height="228" rx="22" fill="#ffffff" fill-opacity="0.82"/>
+        <rect x="364" y="120" width="150" height="16" rx="8" fill="#1d1d1f"/>
+        <rect x="364" y="154" width="120" height="12" rx="6" fill="#8e8e93" fill-opacity="0.5"/>
+        <rect x="364" y="196" width="156" height="82" rx="14" fill="#fbf2eb"/>
+      </svg>`,
+    calm: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#ebf3fb"/>
+        <circle class="svg-breath-pulse" cx="320" cy="200" r="136" fill="#0071e3" fill-opacity="0.1"/>
+        <circle class="svg-breath-pulse" style="animation-delay:0.25s" cx="320" cy="200" r="96" fill="#0071e3" fill-opacity="0.16"/>
+        <circle class="svg-breath-pulse" style="animation-delay:0.5s" cx="320" cy="200" r="56" fill="#0071e3" fill-opacity="0.28"/>
+        <circle cx="320" cy="200" r="22" fill="#ffffff"/>
+      </svg>`,
+    hardware: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#f4efe9"/>
+        <rect x="64" y="64" width="512" height="272" rx="24" fill="#ffffff" fill-opacity="0.82"/>
+        <g class="svg-float-card">
+          <rect x="132" y="142" width="248" height="106" rx="22" fill="#23252a"/>
+          <rect x="158" y="112" width="108" height="44" rx="14" fill="#c2591b"/>
+        </g>
+        <circle cx="176" cy="264" r="46" fill="#1d1d1f" stroke="#d5cfc6" stroke-width="6"/>
+        <circle cx="364" cy="272" r="38" fill="#1d1d1f" stroke="#d5cfc6" stroke-width="6"/>
+        <rect x="412" y="168" width="110" height="74" rx="14" fill="#ece5dc"/>
+      </svg>`,
+    harvester: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#edf3ef"/>
+        <rect x="56" y="56" width="528" height="288" rx="24" fill="#18211d"/>
+        <g class="svg-float-card">
+          <path d="M128 242 L212 136 L448 136 L496 202 L496 254 L128 254 Z" fill="#2b3a32" stroke="#4cc491" stroke-width="2"/>
+          <polygon points="222,148 318,148 338,196 204,196" fill="#92d7b9" fill-opacity="0.35"/>
+        </g>
+        <circle cx="204" cy="268" r="38" fill="#0f1412" stroke="#4cc491" stroke-width="4"/>
+        <circle cx="428" cy="268" r="32" fill="#0f1412" stroke="#4cc491" stroke-width="4"/>
+      </svg>`,
+    earbuds: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#f2f4f8"/>
+        <circle cx="320" cy="200" r="142" fill="#ffffff" stroke="#e2e6ee" stroke-width="2"/>
+        <g class="svg-float-card">
+          <ellipse cx="268" cy="196" rx="54" ry="74" fill="#f9fafc" stroke="#cfd6e3" stroke-width="2"/>
+          <ellipse cx="372" cy="196" rx="54" ry="74" fill="#f9fafc" stroke="#cfd6e3" stroke-width="2"/>
+          <circle cx="268" cy="166" r="18" fill="#0071e3" fill-opacity="0.16"/>
+          <circle cx="372" cy="166" r="18" fill="#0071e3" fill-opacity="0.16"/>
+        </g>
+        <rect x="292" y="294" width="56" height="8" rx="4" fill="#0071e3" fill-opacity="0.55"/>
+      </svg>`,
+    ceramic: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#f4efe9"/>
+        <ellipse cx="320" cy="322" rx="140" ry="22" fill="#dfd5c8"/>
+        <g class="svg-float-card">
+          <path d="M256 312 C 236 226, 250 154, 294 114 C 316 94, 344 96, 388 124 L 352 146 C 378 202, 386 266, 364 312 Z" fill="#232225"/>
+          <path d="M294 114 C 304 94, 326 92, 342 104" stroke="#c2591b" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+    board: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#f5f3ef"/>
+        <rect class="svg-float-card" x="74" y="48" width="144" height="304" rx="14" fill="#ffffff" stroke="#ded8cf"/>
+        <rect x="248" y="48" width="144" height="304" rx="14" fill="#1d1d1f"/>
+        <rect class="svg-float-card" style="animation-delay:0.25s" x="422" y="48" width="144" height="304" rx="14" fill="#ffffff" stroke="#ded8cf"/>
+        <rect x="96" y="82" width="100" height="120" rx="10" fill="#f2e6de"/>
+        <rect x="270" y="82" width="100" height="120" rx="10" fill="#c2591b"/>
+        <rect x="444" y="82" width="100" height="120" rx="10" fill="#e8eff7"/>
+      </svg>`,
+    illustration: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#eff6f2"/>
+        <circle class="svg-float-card" cx="230" cy="196" r="98" fill="#ffd8c2"/>
+        <circle class="svg-float-card" style="animation-delay:0.3s" cx="386" cy="210" r="112" fill="#9cd9be" fill-opacity="0.72"/>
+        <path class="svg-route-draw" d="M168 278 C 244 148, 368 150, 472 266" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round"/>
+      </svg>`,
+    motion: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#edf1f7"/>
+        <rect x="64" y="64" width="512" height="272" rx="22" fill="#15171c"/>
+        <circle class="svg-breath-pulse" cx="240" cy="200" r="64" stroke="#2997ff" stroke-width="3" stroke-opacity="0.45"/>
+        <circle class="svg-breath-pulse" style="animation-delay:0.3s" cx="320" cy="200" r="64" stroke="#32d793" stroke-width="3" stroke-opacity="0.65"/>
+        <circle class="svg-breath-pulse" style="animation-delay:0.6s" cx="400" cy="200" r="64" stroke="#ff9f43" stroke-width="3" stroke-opacity="0.8"/>
+        <polygon points="308,176 308,224 348,200" fill="#ffffff"/>
+      </svg>`
+  };
+  return presets[proj.artType] || presets.edtech;
+}
+
+// ==========================================================================
+// Top-Layer Modal Manager (Modern Web Guidance Dialog + Fallback Exit)
+// ==========================================================================
+
+function canTransitionDisplay() {
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  const supported = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supported;
+}
+
+function supportsTopLayerExit() {
+  return window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay();
+}
+
+async function closeTopLayerDialog(dialog) {
+  if (!dialog.open) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute("data-closing", "");
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((resolve) => setTimeout(resolve, 600))
+      ]);
+    }
+    if (!dialog.hasAttribute("data-closing")) return;
+    dialog.removeAttribute("data-closing");
+  }
+  dialog.close();
+}
+
+function wireDialogAccessibility(dialog) {
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeTopLayerDialog(dialog);
+  });
+
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    let pressedOutside = false;
+    const isOutside = (event) => {
+      const rect = dialog.getBoundingClientRect();
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      );
+    };
+    dialog.addEventListener("pointerdown", (e) => {
+      pressedOutside = isOutside(e);
+    });
+    dialog.addEventListener("pointerup", (e) => {
+      if (pressedOutside && isOutside(e)) closeTopLayerDialog(dialog);
+    });
+  }
+}
+
+// ==========================================================================
+// Application State & Initialization
+// ==========================================================================
+
+let currentFilter = "software";
+let directJumpMode = true; // true: card click -> local projects/<slug>.html; false: open quick-view glass modal
+
+function showToast(message) {
+  const toast = document.getElementById("glass-toast");
+  toast.textContent = message;
+  toast.classList.add("is-shown");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => {
+    toast.classList.remove("is-shown");
+  }, 2400);
+}
+
+function copyText(text, label) {
+  const legacyCopy = () => {
+    const host = document.querySelector("dialog[open]") || document.body;
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.cssText = "position:fixed;left:-9999px;top:-9999px;opacity:0;";
+    host.appendChild(textarea);
+    let ok = false;
+    try {
+      textarea.focus();
+      textarea.select();
+      ok = document.execCommand("copy");
+    } catch (_) {
+      ok = false;
+    } finally {
+      textarea.remove();
+    }
+    showToast(ok ? `已复制${label}：${text}` : `${label}：${text}`);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(`已复制${label}：${text}`);
+    }).catch(legacyCopy);
+  } else {
+    legacyCopy();
+  }
+}
+
+// Cursor-tracked specular glass glare & subtle 3D tilt
+function attachGlassPointerEffects(root = document) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cards = root.querySelectorAll(".glass-interactive");
+  cards.forEach((card) => {
+    if (card.dataset.glareBound === "1") return;
+    card.dataset.glareBound = "1";
+
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty("--mx", `${x}px`);
+      card.style.setProperty("--my", `${y}px`);
+
+      if (!reducedMotion && card.classList.contains("project-card")) {
+        const px = (x / rect.width - 0.5) * 2;
+        const py = (y / rect.height - 0.5) * 2;
+        card.style.transform = `perspective(900px) rotateX(${(-py * 2.2).toFixed(2)}deg) rotateY(${(px * 2.4).toFixed(2)}deg) translateY(-4px)`;
+      }
+    });
+
+    card.addEventListener("pointerleave", () => {
+      if (card.classList.contains("project-card")) {
+        card.style.transform = "";
+      }
+    });
+  });
+}
+
+function updateSegmentedIndicator() {
+  const control = document.getElementById("project-segmented-control");
+  const indicator = document.getElementById("segmented-indicator");
+  const activeBtn = control.querySelector('.segment-btn[aria-selected="true"]');
+  if (!control || !indicator || !activeBtn) return;
+
+  indicator.style.width = `${activeBtn.offsetWidth}px`;
+  indicator.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+}
+
+function renderProjects(filter = "software") {
+  const grid = document.getElementById("projects-grid");
+  const list =
+    filter === "all"
+      ? B2LIGHT_DATA.projects
+      : B2LIGHT_DATA.projects.filter((p) => p.category === filter);
+
+  grid.innerHTML = list
+    .map((proj, idx) => {
+      const tagsHtml = proj.tags
+        .map((t) => `<span class="project-tag">${t}</span>`)
+        .join("");
+      const thumbImg = proj.thumb
+        ? `<img class="project-real-thumb" src="${proj.thumb}" alt="${proj.title}" loading="lazy" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'" />`
+        : "";
+      const hudText = proj.tags.slice(0, 2).join(" · ");
+      const countBadge = proj.imageCount ? ` · ${proj.imageCount}P 详图` : "";
+
+      return `
+        <article class="project-card glass-surface glass-interactive reveal-item is-visible" data-project-id="${proj.id}" style="--reveal-delay: ${idx * 40}ms;" tabindex="0" role="article">
+          <div class="project-media-wrap">
+            <span class="project-live-pill"><span class="project-live-dot" aria-hidden="true"></span><span>LIVE PREVIEW</span></span>
+            ${renderProjectArtworkSVG(proj)}
+            ${thumbImg}
+            <div class="project-hover-hud">
+              <span>${hudText}</span>
+              <span style="color: var(--accent-blue); font-weight: 600;">高清详情${countBadge} →</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta-row">
+                <span class="project-cat-tag">${proj.categoryLabel}</span>
+                <span class="project-year">${proj.year}</span>
+              </div>
+              <h3 class="project-title">${proj.title}</h3>
+              <p class="project-summary">${proj.summary}</p>
+              <div class="project-tags">${tagsHtml}</div>
+            </div>
+            <div class="project-footer">
+              <a href="${proj.url}" class="project-jump-link" data-jump-link>
+                查看高清详情 →
+              </a>
+              <button type="button" class="project-preview-btn" data-preview-id="${proj.id}">
+                毛玻璃速览
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  grid.querySelectorAll(".project-real-thumb").forEach((img) => {
+    if (img.complete && img.naturalWidth > 0) img.classList.add("is-loaded");
+  });
+
+  attachGlassPointerEffects(grid);
+
+  grid.querySelectorAll(".project-card").forEach((card) => {
+    const id = card.dataset.projectId;
+    const proj = B2LIGHT_DATA.projects.find((p) => p.id === id);
+    if (!proj) return;
+
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("[data-preview-id]")) {
+        e.preventDefault();
+        openProjectDetailModal(proj);
+        return;
+      }
+      if (e.target.closest("[data-jump-link]")) {
+        return; // Let the anchor navigate cleanly to projects/<slug>.html
+      }
+      if (directJumpMode) {
+        window.location.href = proj.url;
+      } else {
+        openProjectDetailModal(proj);
+      }
+    });
+
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (directJumpMode) {
+          window.location.href = proj.url;
+        } else {
+          openProjectDetailModal(proj);
+        }
+      }
+    });
+  });
+}
+
+function renderPapers() {
+  const container = document.getElementById("papers-grid");
+  container.innerHTML = B2LIGHT_DATA.papers
+    .map(
+      (paper, i) => `
+      <article class="paper-card glass-surface glass-interactive reveal-item" style="--reveal-delay: ${i * 50}ms;">
+        <div>
+          <div class="project-meta-row" style="margin-bottom: 8px;">
+            <span class="project-cat-tag">学术论文</span>
+            <span class="project-year">${paper.period}</span>
+          </div>
+          <h3 class="paper-title">${paper.title}</h3>
+          <p class="paper-abstract" style="margin-top: 8px;">${paper.abstract}</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+          <button type="button" class="project-preview-btn" data-paper-idx="${i}">展开完整摘要</button>
+          ${paper.pdf ? `<a href="${paper.pdf}" target="_blank" rel="noopener noreferrer" class="project-jump-link">打开论文 PDF ↗</a>` : ""}
+        </div>
+      </article>
+    `
+    )
+    .join("");
+
+  container.querySelectorAll("[data-paper-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const paper = B2LIGHT_DATA.papers[Number(btn.dataset.paperIdx)];
+      openPaperModal(paper);
+    });
+  });
+  attachGlassPointerEffects(container);
+}
+
+function openExperienceModal(key) {
+  const exp = B2LIGHT_DATA.experiences[key];
+  const dialog = document.getElementById("detail-dialog");
+  document.getElementById("detail-dialog-title").textContent = exp.title;
+  document.getElementById("detail-dialog-body").innerHTML = `
+    <p style="margin-top: 0; font-family: var(--font-mono); font-size: 13px; color: var(--text-tertiary);">在职周期：${exp.period}</p>
+    <div class="modal-sub-list">
+      ${exp.items
+        .map(
+          (item) => `
+        <div class="modal-sub-item">
+          <h4>${item.name}</h4>
+          <p>${item.desc}</p>
+        </div>`
+        )
+        .join("")}
+    </div>
+    <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <a href="${exp.url}" class="btn-primary-apple">
+        进入本地完整项目合集页 →
+      </a>
+    </div>
+  `;
+  dialog.showModal();
+}
+
+function openProjectDetailModal(proj) {
+  const dialog = document.getElementById("detail-dialog");
+  document.getElementById("detail-dialog-title").textContent = `${proj.title} · 项目要点速览`;
+  const thumbHtml = proj.thumb
+    ? `<img class="project-real-thumb" src="${proj.thumb}" alt="${proj.title}" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'" />`
+    : "";
+
+  document.getElementById("detail-dialog-body").innerHTML = `
+    <div class="project-media-wrap" style="border-radius: 18px; border: 1px solid var(--glass-border-outer); margin-bottom: 18px;">
+      ${renderProjectArtworkSVG(proj)}
+      ${thumbHtml}
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+      <span class="project-cat-tag">${proj.categoryLabel}</span>
+      <span class="project-year">${proj.year}</span>
+      ${proj.tags.map((t) => `<span class="project-tag">${t}</span>`).join("")}
+    </div>
+    <p style="font-size: 15px; line-height: 1.7; color: var(--text-secondary); margin: 0 0 18px;">${proj.summary}</p>
+    <div class="modal-sub-list">
+      ${proj.highlights
+        .map(
+          (h, i) => `
+        <div class="modal-sub-item">
+          <h4>核心看点 0${i + 1}</h4>
+          <p>${h}</p>
+        </div>`
+        )
+        .join("")}
+    </div>
+    <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+      <a href="${proj.url}" class="btn-primary-apple">
+        进入完整项目详情页 →
+      </a>
+      <span style="font-size: 12.5px; color: var(--text-tertiary);">全站已完整本地化，支持长图沉浸连看与高清放大</span>
+    </div>
+  `;
+  dialog.showModal();
+}
+
+function openPaperModal(paper) {
+  const dialog = document.getElementById("detail-dialog");
+  document.getElementById("detail-dialog-title").textContent = paper.title;
+  document.getElementById("detail-dialog-body").innerHTML = `
+    <p style="margin-top: 0; font-family: var(--font-mono); font-size: 13px; color: var(--accent-blue);">发表 / 研究时间：${paper.period}</p>
+    <div class="modal-sub-item">
+      <h4>研究背景与核心方法摘要</h4>
+      <p style="font-size: 15px; line-height: 1.75;">${paper.abstract}</p>
+    </div>
+    <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+      ${paper.pdf ? `<a href="${paper.pdf}" target="_blank" rel="noopener noreferrer" class="btn-primary-apple">查看 / 下载论文 PDF ↗</a>` : ""}
+    </div>
+  `;
+  dialog.showModal();
+}
+
+function renderAwardsList(query = "") {
+  const q = query.trim().toLowerCase();
+  const filtered = q
+    ? B2LIGHT_DATA.awards.filter((item) => item.toLowerCase().includes(q))
+    : B2LIGHT_DATA.awards;
+
+  document.getElementById("awards-count-hint").textContent = q
+    ? `匹配到 ${filtered.length} 条记录（总计 250 余项奖项与专利）`
+    : `共收录 ${filtered.length} 组核心分类荣誉清单（合计 250+ 项获奖与知识产权成果）`;
+
+  document.getElementById("awards-list").innerHTML = filtered.length
+    ? filtered.map((item) => `<div class="award-row">${item}</div>`).join("")
+    : `<div class="award-row" style="grid-column: 1 / -1;">未找到包含 “${query}” 的荣誉条目，请尝试输入：星火、白玉兰、专利、EI、一等奖。</div>`;
+}
+
+function renderCmdResults(query = "") {
+  const q = query.trim().toLowerCase();
+  const items = [
+    {
+      title: "京东 · 物流科技业务部产研经历",
+      sub: "2022.12–至今 · 数字化教学/证书/创作平台（本地合集页）",
+      action: () => { window.location.href = B2LIGHT_DATA.experiences.jd.url; }
+    },
+    {
+      title: "蔚来 · NIO Power System 产研经历",
+      sub: "2021.09–2022.11 · 加电 App/能源云/虚拟人/换电大屏（本地合集页）",
+      action: () => { window.location.href = B2LIGHT_DATA.experiences.nio.url; }
+    },
+    ...B2LIGHT_DATA.projects.map((p) => ({
+      title: p.title,
+      sub: `${p.categoryLabel} · 进入高清详情页`,
+      action: () => { window.location.href = p.url; }
+    }))
+  ];
+
+  const matched = q
+    ? items.filter(
+        (it) => it.title.toLowerCase().includes(q) || it.sub.toLowerCase().includes(q)
+      )
+    : items;
+
+  const box = document.getElementById("cmd-results");
+  box.innerHTML = matched
+    .map(
+      (it, idx) => `
+      <button type="button" class="cmd-item" data-cmd-idx="${idx}" style="width: 100%; text-align: left; border: 1px solid var(--glass-border-outer);">
+        <div>
+          <div style="font-weight: 600; font-size: 14.5px;">${it.title}</div>
+          <div style="font-size: 12.5px; color: var(--text-tertiary);">${it.sub}</div>
+        </div>
+        <span style="font-size: 13px; color: var(--accent-blue); font-weight: 600;">打开 →</span>
+      </button>
+    `
+    )
+    .join("");
+
+  box.querySelectorAll("[data-cmd-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      closeTopLayerDialog(document.getElementById("cmd-dialog"));
+      matched[Number(btn.dataset.cmdIdx)].action();
+    });
+  });
+}
+
+const safeStorage = {
+  get(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch {
+      /* Sandboxed iframe without allow-same-origin: ignore cleanly */
+    }
+  }
+};
+
+function initScrollObservers() {
+  // Shrinking floating Liquid Glass nav
+  const nav = document.getElementById("apple-glass-nav");
+  const onScroll = () => {
+    nav.classList.toggle("is-scrolled", window.scrollY > 36);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Fail-safe reveal animations: keep anything already in/above viewport visible immediately
+  const reveals = Array.from(document.querySelectorAll(".reveal-item"));
+  reveals.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 0.96) {
+      el.classList.add("is-visible");
+    }
+  });
+
+  document.documentElement.classList.add("js-ready");
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.04, rootMargin: "0px 0px 40px 0px" }
+    );
+    reveals.forEach((el) => {
+      if (!el.classList.contains("is-visible")) observer.observe(el);
+    });
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  // Safety sweep so no element can remain hidden in constrained/short containers
+  setTimeout(() => {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }, 1200);
+
+  // Active section spy for floating nav links
+  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            navLinks.forEach((l) => {
+              l.classList.toggle("is-active", l.getAttribute("href") === id);
+            });
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    sections.forEach((sec) => spy.observe(sec));
+  }
+}
+
+function selectTimelineNode(index) {
+  const nodes = document.querySelectorAll(".timeline-node-btn");
+  const item = B2LIGHT_DATA.timeline[index];
+  if (!item || !nodes.length) return;
+
+  nodes.forEach((n, i) => {
+    n.setAttribute("aria-selected", i === index ? "true" : "false");
+  });
+  document.getElementById("timeline-active-range").textContent = item.range;
+  document.getElementById("timeline-detail-copy").innerHTML = item.copy;
+  document.getElementById("timeline-detail-kpi").textContent = item.kpi;
+  const bar = document.getElementById("timeline-progress-bar");
+  if (bar) bar.style.transform = `scaleX(${item.progress})`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Restore theme preference safely (works inside sandboxed iframes too)
+  const savedTheme = safeStorage.get("b2light_theme");
+  if (savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+
+  // Render content first before enabling reveal class
+  selectTimelineNode(3);
+  document.querySelectorAll(".timeline-node-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectTimelineNode(Number(btn.dataset.tlIdx));
+    });
+  });
+
+  renderProjects("software");
+  renderPapers();
+  renderAwardsList();
+  renderCmdResults();
+  attachGlassPointerEffects(document);
+  initScrollObservers();
+  requestAnimationFrame(updateSegmentedIndicator);
+  window.addEventListener("resize", updateSegmentedIndicator);
+
+  // Segmented control filtering
+  const segBtns = document.querySelectorAll(".segment-btn");
+  segBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      segBtns.forEach((b) => b.setAttribute("aria-selected", "false"));
+      btn.setAttribute("aria-selected", "true");
+      currentFilter = btn.dataset.filter;
+      updateSegmentedIndicator();
+      renderProjects(currentFilter);
+    });
+  });
+
+  // Link Mode toggle
+  document.getElementById("btn-link-mode").addEventListener("click", () => {
+    directJumpMode = !directJumpMode;
+    document.getElementById("link-mode-text").textContent = directJumpMode
+      ? "卡片点击：直达项目详情页"
+      : "卡片点击：先看毛玻璃速览";
+    showToast(
+      directJumpMode
+        ? "已切换：点击作品卡片直接进入本地高清项目详情页"
+        : "已切换：点击作品卡片优先打开毛玻璃速览弹窗"
+    );
+  });
+
+  // Theme toggle
+  document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (isDark) {
+      document.documentElement.removeAttribute("data-theme");
+      safeStorage.set("b2light_theme", "light");
+      showToast("已切换至浅色银白液态玻璃主题");
+    } else {
+      document.documentElement.setAttribute("data-theme", "dark");
+      safeStorage.set("b2light_theme", "dark");
+      showToast("已切换至深空钛金属液态玻璃主题");
+    }
+  });
+
+  // Ambient motion pause/play (WCAG 2.2.2)
+  document.getElementById("btn-ambient-motion").addEventListener("click", () => {
+    const paused = document.body.classList.toggle("ambient-paused");
+    document.getElementById("ambient-motion-label").textContent = paused
+      ? "开启流光"
+      : "暂停流光";
+  });
+
+  // Print resume
+  document.getElementById("btn-print-resume").addEventListener("click", () => {
+    window.print();
+  });
+
+  // Modals & Dialogs
+  const detailDialog = document.getElementById("detail-dialog");
+  const awardsDialog = document.getElementById("awards-dialog");
+  const cmdDialog = document.getElementById("cmd-dialog");
+  const wpDialog = document.getElementById("wp-bridge-dialog");
+
+  [detailDialog, awardsDialog, cmdDialog, wpDialog].forEach(wireDialogAccessibility);
+
+  document.getElementById("btn-jd-modal").addEventListener("click", () => openExperienceModal("jd"));
+  document.getElementById("btn-nio-modal").addEventListener("click", () => openExperienceModal("nio"));
+  document.getElementById("btn-open-awards").addEventListener("click", () => awardsDialog.showModal());
+
+  document.getElementById("btn-close-detail").addEventListener("click", () => closeTopLayerDialog(detailDialog));
+  document.getElementById("btn-close-awards").addEventListener("click", () => closeTopLayerDialog(awardsDialog));
+  document.getElementById("btn-close-cmd").addEventListener("click", () => closeTopLayerDialog(cmdDialog));
+  document.getElementById("btn-close-wp").addEventListener("click", () => closeTopLayerDialog(wpDialog));
+
+  // Awards live search
+  document.getElementById("awards-search-input").addEventListener("input", (e) => {
+    renderAwardsList(e.target.value);
+  });
+
+  // Command palette ⌘K
+  const openCmd = () => {
+    renderCmdResults("");
+    const cmdInput = document.getElementById("cmd-search-input");
+    cmdInput.value = "";
+    cmdDialog.showModal();
+    requestAnimationFrame(() => cmdInput.focus());
+  };
+  document.getElementById("btn-cmd-k").addEventListener("click", openCmd);
+  document.getElementById("cmd-search-input").addEventListener("input", (e) => {
+    renderCmdResults(e.target.value);
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdDialog.open) closeTopLayerDialog(cmdDialog);
+      else openCmd();
+    }
+  });
+
+  // Standalone static deployment snippet (Vercel / Cloudflare Pages / GitHub Pages)
+  const wpBox = document.getElementById("wp-snippet-box");
+  wpBox.value = `# 1. 一键部署至 Vercel（已内置 vercel.json，支持无 .html 后缀干净路径）
+npx vercel --prod
+
+# 2. 或部署至 Cloudflare Pages（已内置 _redirects，自动 301 重定向原中文历史路径）
+npx wrangler pages deploy . --project-name=b2light-portfolio
+
+# 3. 本地双击免服务器浏览：
+# 直接使用 Chrome / Safari / Edge 打开目录中的 index.html 即可畅览全部 33 个详情页与高清 WebP 图集。`;
+
+  document.getElementById("btn-wp-export").addEventListener("click", () => wpDialog.showModal());
+  document.getElementById("btn-copy-wp-snippet").addEventListener("click", () => {
+    copyText(wpBox.value, "纯静态部署命令");
+  });
+
+  // One-click Contact Copy
+  document.getElementById("btn-copy-phone").addEventListener("click", () => copyText("152-2728-8708", "手机号"));
+  document.getElementById("btn-copy-email").addEventListener("click", () => copyText("15227288708@163.com", "邮箱"));
+  document.getElementById("btn-copy-wechat").addEventListener("click", () => copyText("b2light", "微信号"));
+});

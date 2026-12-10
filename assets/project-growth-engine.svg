@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#F2ECE1"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#FDFBF7" stroke="#DCD4C6" stroke-width="1.5"/>
+
+  <line x1="24" y1="76" x2="776" y2="76" stroke="#E6DFD3" stroke-width="1"/>
+  <circle cx="52" cy="50" r="5" fill="#2E6B52"/>
+  <circle cx="70" cy="50" r="5" fill="#D94E28"/>
+  <text x="92" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.4" fill="#6B6863">PLG EXPERIMENTATION · ONBOARDING FUNNEL</text>
+  <rect x="628" y="38" width="128" height="24" rx="12" fill="#E7F2EC"/>
+  <text x="692" y="54" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#235741">+38.5% ACTIVATION</text>
+
+  <!-- Stepped Conversion Terraces (Left/Center) -->
+  <g transform="translate(56, 108)">
+    <text x="0" y="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1" fill="#7D7871">FUNNEL ARCHITECTURE (BEFORE VS AFTER)</text>
+
+    <!-- Stage 1 -->
+    <rect x="0" y="28" width="380" height="52" rx="6" fill="#EFE9DE"/>
+    <rect x="0" y="28" width="380" height="52" rx="6" stroke="#D5CCBE" stroke-width="1"/>
+    <text x="16" y="50" font-family="sans-serif" font-size="12" font-weight="600" fill="#202328">01 · 注册与场景选择 (Intent Capture)</text>
+    <text x="16" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#6B6863">Baseline 68% → Variant B 89%</text>
+    <text x="364" y="58" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" fill="#2E6B52">89.0%</text>
+
+    <!-- Stage 2 -->
+    <rect x="0" y="94" width="320" height="52" rx="6" fill="#F8F3EA" stroke="#D5CCBE" stroke-width="1"/>
+    <rect x="0" y="94" width="246" height="52" rx="6" fill="#E8F1EC"/>
+    <text x="16" y="116" font-family="sans-serif" font-size="12" font-weight="600" fill="#202328">02 · 模板预填与首份产出 (First Value)</text>
+    <text x="16" y="134" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#6B6863">TTV 42min → 6.5min</text>
+    <text x="304" y="124" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" fill="#2E6B52">71.4%</text>
+
+    <!-- Stage 3 -->
+    <rect x="0" y="160" width="268" height="52" rx="6" fill="#F8F3EA" stroke="#D5CCBE" stroke-width="1"/>
+    <rect x="0" y="160" width="194" height="52" rx="6" fill="#F6E5DF"/>
+    <text x="16" y="182" font-family="sans-serif" font-size="12" font-weight="600" fill="#202328">03 · 团队协作邀请 (Viral Loop)</text>
+    <text x="16" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#6B6863">K-factor 0.24 → 0.51</text>
+    <text x="252" y="190" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" fill="#D94E28">54.2%</text>
+
+    <!-- Stage 4 -->
+    <rect x="0" y="226" width="220" height="52" rx="6" fill="#202328"/>
+    <text x="16" y="248" font-family="sans-serif" font-size="12" font-weight="600" fill="#FDFBF7">04 · 14日自助付费转化</text>
+    <text x="16" y="266" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#C4BCB0">PQL Triggered Paywall</text>
+    <text x="204" y="256" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" fill="#E88D67">11.8%</text>
+  </g>
+
+  <!-- Right Panel: Cohort Retention Curve -->
+  <g transform="translate(476, 108)">
+    <text x="0" y="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1" fill="#7D7871">COHORT RETENTION CURVE</text>
+    <rect x="0" y="28" width="268" height="250" rx="10" fill="#FAF7F1" stroke="#DFD7CA" stroke-width="1.2"/>
+
+    <!-- Horizontal grid ticks -->
+    <line x1="24" y1="80" x2="244" y2="80" stroke="#E9E2D6" stroke-width="1"/>
+    <line x1="24" y1="130" x2="244" y2="130" stroke="#E9E2D6" stroke-width="1"/>
+    <line x1="24" y1="180" x2="244" y2="180" stroke="#E9E2D6" stroke-width="1"/>
+    <line x1="24" y1="230" x2="244" y2="230" stroke="#D5CCBE" stroke-width="1.2"/>
+
+    <!-- Baseline curve -->
+    <path d="M24 72 C 70 148, 120 198, 244 214" stroke="#ABA498" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+    <!-- Experiment curve -->
+    <path d="M24 72 C 72 108, 124 134, 244 136" stroke="#D94E28" stroke-width="3" fill="none"/>
+    <circle cx="24" cy="72" r="4" fill="#202328"/>
+    <circle cx="132" cy="126" r="4" fill="#D94E28"/>
+    <circle cx="244" cy="136" r="5" fill="#2E6B52"/>
+
+    <!-- Labels -->
+    <text x="24" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#7D7871">W1</text>
+    <text x="128" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#7D7871">W4</text>
+    <text x="228" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#7D7871">W12</text>
+
+    <rect x="136" y="48" width="108" height="26" rx="4" fill="#E8F1EC"/>
+    <text x="190" y="65" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#2E6B52">NDR 124% (+19pt)</text>
+  </g>
+</svg>

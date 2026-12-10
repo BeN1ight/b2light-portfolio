@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B2light — 产品经理个人主页与作品集 | Apple Liquid Glass</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231d1d1f'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='28' font-weight='700' fill='%23f5f5f7'%3EB2%3C/text%3E%3C/svg%3E" />
+  <meta
+    name="description"
+    content="B2light 个人官网：京东物流科技（23届JDS）及原蔚来 NIO Power 产品经理。华东理工大学工业设计工程硕士，聚焦 ToB/ToC 数字化平台、智能补能软硬件生态、AI 大模型应用与 250+ 设计荣誉作品集。"
+  />
+  <link rel="stylesheet" href="styles/index.css" />
+</head>
+<body>
+  <!-- Ambient Refractive Light Spheres -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--one"></div>
+    <div class="ambient-orb ambient-orb--two"></div>
+    <div class="ambient-orb ambient-orb--three"></div>
+  </div>
+
+  <!-- Floating Apple Liquid Glass Navigation -->
+  <header class="nav-shell">
+    <nav id="apple-glass-nav" class="glass-nav glass-surface" aria-label="主导航">
+      <a href="#hero" class="brand-mark" id="nav-brand-link">
+        <span class="brand-dot" aria-hidden="true">B2</span>
+        <span>B2light</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#hero" class="nav-link is-active">概览</a>
+        <a href="#experience" class="nav-link">产研履历</a>
+        <a href="#projects" class="nav-link">代表项目</a>
+        <a href="#academics" class="nav-link">学术与荣誉</a>
+        <a href="#skills" class="nav-link">技能矩阵</a>
+        <a href="#contact" class="nav-link">联系</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" id="btn-cmd-k" class="glass-pill-btn" aria-label="快速检索作品与页面">
+          <span>索引</span>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button type="button" id="btn-ambient-motion" class="glass-pill-btn" title="切换背景流光动效">
+          <span id="ambient-motion-label">暂停流光</span>
+        </button>
+        <button type="button" id="btn-wp-export" class="glass-pill-btn" title="Vercel / Cloudflare Pages 静态迁移与部署方案">
+          <span>部署</span>
+        </button>
+        <button type="button" id="btn-print-resume" class="glass-icon-btn" aria-label="打印或导出 PDF 简历" title="打印 / 导出 PDF 简历">
+          ⎙
+        </button>
+        <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换浅色银白与深空钛金属主题" title="切换外观主题">
+          ◐
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <!-- 01 / Hero Glass Showcase -->
+    <section id="hero" class="hero-glass glass-surface glass-interactive reveal-item is-visible">
+      <div>
+        <p class="hero-kicker">B2LIGHT.TOP · PRODUCT MANAGER PORTFOLIO</p>
+        <h1 class="hero-title">以系统思维与体验温度，构建软硬一体的数字产品</h1>
+        <p class="hero-lead">
+          你好，我是 <strong>B2light</strong>。现任<strong>京东物流科技（23届 JDS）产品经理</strong>，曾任<strong>蔚来 NIO Power 用户与服务产品经理</strong>。华东理工大学工业设计工程硕士（3/68，上海市优秀毕业生），深耕 ToB/ToC 数字化教学与交易平台、智能充换电补能生态、AI 大模型应用及多端设计系统标准化。
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" id="btn-hero-explore" class="btn-primary-apple">
+            探索代表作品（本地高清详图） ↓
+          </a>
+          <a href="#experience" id="btn-hero-exp" class="btn-secondary-glass">
+            京东 &amp; 蔚来产研履历
+          </a>
+          <a href="projects/other-works.html" id="btn-hero-oldsite" class="btn-secondary-glass">
+            全部归档与动效合集 →
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-metrics-grid" aria-label="核心履历指标">
+        <article class="metric-glass-tile">
+          <span class="metric-value">2 段大厂</span>
+          <span class="metric-label">产研核心实战</span>
+          <span class="metric-desc">京东物流科技 JDS · 蔚来 NIO Power System</span>
+        </article>
+        <article class="metric-glass-tile">
+          <span class="metric-value">4 篇论文</span>
+          <span class="metric-label">数据与体验研究</span>
+          <span class="metric-desc">EI 国际会议 2 篇 · 北大核心期刊 2 篇</span>
+        </article>
+        <article class="metric-glass-tile">
+          <span class="metric-value">13 项专利</span>
+          <span class="metric-label">产学研创新沉淀</span>
+          <span class="metric-desc">实用新型 4 项 · 外观专利 7 项 · 软著 2 项</span>
+        </article>
+        <article class="metric-glass-tile">
+          <span class="metric-value">250+ 项</span>
+          <span class="metric-label">国内外设计大奖</span>
+          <span class="metric-desc">美国星火金奖 · 上海白玉兰杯一等奖等</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 / Flagship Work Experience (京东 & 蔚来) -->
+    <section id="experience" class="section-block">
+      <div class="section-header reveal-item">
+        <div>
+          <span class="section-eyebrow">01 / CAREER &amp; PRODUCT IMPACT</span>
+          <h2 class="section-title">头部大厂产研履历</h2>
+          <p class="section-subtitle">兼顾商业化闭环、复杂 B 端多租户架构与 C 端软硬件全触点体验；点击可直达全站离线重建的项目合集页或展开毛玻璃速览。</p>
+        </div>
+      </div>
+
+      <!-- Interactive Personal Career Timeline -->
+      <div id="career-timeline" class="timeline-glass glass-surface reveal-item" aria-label="个人成长与产研时间轴">
+        <div class="timeline-head-row">
+          <h3 class="timeline-heading">INTERACTIVE TIMELINE · 跨界产研演进脉络（点击切换节点）</h3>
+          <span id="timeline-active-range" class="timeline-detail-badge">2022.12 – 至今</span>
+        </div>
+        <div class="timeline-track-rail" aria-hidden="true">
+          <div id="timeline-progress-bar" class="timeline-progress-bar"></div>
+        </div>
+        <div class="timeline-nodes" role="tablist" aria-label="职业里程碑">
+          <button type="button" id="tl-node-0" class="timeline-node-btn" role="tab" aria-selected="false" data-tl-idx="0">
+            <span class="timeline-node-year">2016 – 2020</span>
+            <span class="timeline-node-title">河北工业大学</span>
+            <span class="timeline-node-sub">工业设计学士 · 6/51</span>
+          </button>
+          <button type="button" id="tl-node-1" class="timeline-node-btn" role="tab" aria-selected="false" data-tl-idx="1">
+            <span class="timeline-node-year">2020 – 2023</span>
+            <span class="timeline-node-title">华东理工大学</span>
+            <span class="timeline-node-sub">硕士 3/68 · 250+设计大奖</span>
+          </button>
+          <button type="button" id="tl-node-2" class="timeline-node-btn" role="tab" aria-selected="false" data-tl-idx="2">
+            <span class="timeline-node-year">2021.09 – 2022.11</span>
+            <span class="timeline-node-title">蔚来 · NIO Power</span>
+            <span class="timeline-node-sub">C端补能 · 能源云 · 虚拟人</span>
+          </button>
+          <button type="button" id="tl-node-3" class="timeline-node-btn" role="tab" aria-selected="true" data-tl-idx="3">
+            <span class="timeline-node-year">2022.12 – 至今</span>
+            <span class="timeline-node-title">京东物流科技 (JDS)</span>
+            <span class="timeline-node-sub">0→1 教学/证书/AI 应用</span>
+          </button>
+        </div>
+        <div id="timeline-detail-strip" class="timeline-detail-strip">
+          <p id="timeline-detail-copy" class="timeline-detail-copy"></p>
+          <span id="timeline-detail-kpi" class="timeline-detail-badge"></span>
+        </div>
+      </div>
+
+      <div class="experience-grid">
+        <!-- 京东 -->
+        <article class="exp-card glass-surface glass-interactive reveal-item">
+          <div>
+            <div class="exp-card-top">
+              <div class="exp-company-badge">
+                <div class="exp-monogram exp-monogram--jd" aria-hidden="true">JD</div>
+                <div>
+                  <h3 class="exp-company-name">京东物流 · 物流科技业务部</h3>
+                  <p class="exp-role-line">规划事业部 · 产品经理（23届 JDS）</p>
+                </div>
+              </div>
+              <span class="exp-period">2022.12 – 至今</span>
+            </div>
+
+            <ul class="exp-highlights" style="margin-top: 20px;">
+              <li><strong>0→1 数字化教学平台（小程序 / H5 / PC）</strong>：覆盖课程学习、直播、考试、问答、作业与黄金付费流程；搭建二级分销、会员、拼团、秒杀、AI 文生文接入与 RBAC 多租户权限架构。</li>
+              <li><strong>0→1 证书系统 &amp; 生态课程创作平台</strong>：支持模板批量签发与扫码验真；打通资源中台标签体系与“任务广场”悬赏机制，高效沉淀高校与工程师课程资产。</li>
+              <li><strong>自研 UI/UX 设计规范 &amp; 3D/VI 基建</strong>：制定 PC &amp; 移动 115 项设计标准，主导 257 张解决方案 VI 视觉与 82 个产业学院 3D 模型元素建设。</li>
+              <li><strong>大模型与智能物流教材编写</strong>：参与撰写《大模型时代的人工智能基础与实践》与《地狼 AGV 智能生产管理》。</li>
+            </ul>
+          </div>
+
+          <div class="exp-actions">
+            <a href="projects/jd.html" id="link-jd-origin" class="btn-primary-apple">
+              查看京东产研项目集 →
+            </a>
+            <button type="button" id="btn-jd-modal" class="btn-secondary-glass">
+              毛玻璃全景速览
+            </button>
+          </div>
+        </article>
+
+        <!-- 蔚来 -->
+        <article class="exp-card glass-surface glass-interactive reveal-item" style="--reveal-delay: 80ms;">
+          <div>
+            <div class="exp-card-top">
+              <div class="exp-company-badge">
+                <div class="exp-monogram exp-monogram--nio" aria-hidden="true">NIO</div>
+                <div>
+                  <h3 class="exp-company-name">蔚来汽车 · NIO Power System</h3>
+                  <p class="exp-role-line">User &amp; Services · 产品经理（实习）</p>
+                </div>
+              </div>
+              <span class="exp-period">2021.09 – 2022.11</span>
+            </div>
+
+            <ul class="exp-highlights" style="margin-top: 20px;">
+              <li><strong>充换电 C 端与海外版产品（加电 App / 蔚来 App）</strong>：主导补能地图、资源路书、路径规划、补能旅程与拉新邀请等核心场景 PRD 规划与可用性验证。</li>
+              <li><strong>充换电 B 端能源云平台</strong>：参与物联平台、数据平台、算法平台、能量全生命周期管理系统与仿真决策系统的 UX/UI 优化与产品规划。</li>
+              <li><strong>加电虚拟人 &amp; 换电站主驾交互大屏</strong>：统筹 2D/3D 虚拟人形象与换电状态大屏动效、异常安抚推送及语音提示，打通手机—车机—换电站人机交互体验。</li>
+              <li><strong>万人级道路服务专员社区 &amp; ESP 排班系统</strong>：0→1 搭建飞书小程序 + PowerGO B 端协同工作台，支撑排班、考勤、审批全流程闭环。</li>
+            </ul>
+          </div>
+
+          <div class="exp-actions">
+            <a href="projects/nio.html" id="link-nio-origin" class="btn-primary-apple">
+              查看蔚来产研项目集 →
+            </a>
+            <button type="button" id="btn-nio-modal" class="btn-secondary-glass">
+              毛玻璃全景速览
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 / Featured Projects Grid (All rebuilt static detail subpages) -->
+    <section id="projects" class="section-block">
+      <div class="section-header reveal-item">
+        <div>
+          <span class="section-eyebrow">02 / SELECTED PORTFOLIO &amp; SUBPAGES</span>
+          <h2 class="section-title">核心产品项目与作品详情导航</h2>
+          <p class="section-subtitle">全站 33 个项目详情页与 300+ 张高清设计详图已全部本地化重建，完全脱离旧 WordPress 站点；点击卡片直接进入全站统一液态玻璃高清详情页。</p>
+        </div>
+      </div>
+
+      <div class="projects-toolbar reveal-item">
+        <div id="project-segmented-control" class="segmented-control" role="tablist" aria-label="作品分类筛选">
+          <div id="segmented-indicator" class="segmented-indicator" aria-hidden="true"></div>
+          <button type="button" id="seg-software" class="segment-btn" role="tab" aria-selected="true" data-filter="software">核心产品与产研实战 (5)</button>
+          <button type="button" id="seg-hardware" class="segment-btn" role="tab" aria-selected="false" data-filter="hardware">智能硬件与工业设计 (5)</button>
+          <button type="button" id="seg-visual" class="segment-btn" role="tab" aria-selected="false" data-filter="visual">视觉、展板与动效 (2)</button>
+          <button type="button" id="seg-all" class="segment-btn" role="tab" aria-selected="false" data-filter="all">全部作品合集 (12)</button>
+        </div>
+
+        <button type="button" id="btn-link-mode" class="glass-surface link-mode-toggle" title="切换点击卡片的默认交互方式">
+          <span class="link-mode-dot" aria-hidden="true"></span>
+          <span id="link-mode-text">卡片点击：直达项目详情页</span>
+        </button>
+      </div>
+
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <!-- 04 / Education, Academic Papers & 250+ Honors -->
+    <section id="academics" class="section-block">
+      <div class="section-header reveal-item">
+        <div>
+          <span class="section-eyebrow">03 / ACADEMICS, PATENTS &amp; 250+ HONORS</span>
+          <h2 class="section-title">教育背景、学术研究与设计荣誉</h2>
+          <p class="section-subtitle">工业设计工程工学背景与数据挖掘方法论结合，将感性工学、Kano/QFD、TRIZ 与大数据情感分析应用于真实产品决策。</p>
+        </div>
+      </div>
+
+      <div class="edu-grid">
+        <article class="edu-card glass-surface reveal-item">
+          <div class="edu-top">
+            <h3 class="edu-school">华东理工大学</h3>
+            <span class="edu-rank">专业排名 3 / 68 · 一等奖学金</span>
+          </div>
+          <p class="edu-degree">2020.09 – 2023.01 · 工业设计工程（机械）· 工学硕士</p>
+          <p class="edu-detail">
+            <strong>荣誉：</strong>上海市优秀毕业生、优秀学生（专业前 5%）。<br />
+            <strong>研究方向：</strong>用户研究、交互与体验设计、感性工学、大数据需求预测；主修设计管理、体验设计、人机工学与艺术工学研究。
+          </p>
+        </article>
+
+        <article class="edu-card glass-surface reveal-item" style="--reveal-delay: 80ms;">
+          <div class="edu-top">
+            <h3 class="edu-school">河北工业大学</h3>
+            <span class="edu-rank">专业排名 6 / 51 · 三好学生</span>
+          </div>
+          <p class="edu-degree">2016.09 – 2020.06 · 工业设计 · 工学学士</p>
+          <p class="edu-detail">
+            <strong>荣誉：</strong>三好学生（专业前 10%）、英语六级、计算机二级证书。<br />
+            <strong>核心训练：</strong>产品系统设计、用户研究、设计心理学、服务设计、人机工程学、产品语义学及计算机程序设计。
+          </p>
+        </article>
+      </div>
+
+      <div id="papers-grid" class="papers-grid"></div>
+
+      <div class="honors-banner glass-surface reveal-item">
+        <div style="flex: 1; min-width: 260px;">
+          <span class="section-eyebrow" style="margin-bottom: 4px;">AWARDS &amp; INTELLECTUAL PROPERTY VAULT</span>
+          <h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em;">累计获得国内外设计奖项 250 余项 · 专利软著 13 项</h3>
+          <div class="honors-headline-list">
+            <span class="honor-chip">美国星火国际设计大奖金奖 ×2</span>
+            <span class="honor-chip">上海“白玉兰杯”一等奖</span>
+            <span class="honor-chip">汇创青春上海一等奖 ×2</span>
+            <span class="honor-chip">两岸新锐华灿奖一等奖 ×5</span>
+            <span class="honor-chip">中国好创意国赛一等奖 ×2</span>
+            <span class="honor-chip">EI 论文 2 篇 · 北大核心 2 篇</span>
+          </div>
+        </div>
+        <button type="button" id="btn-open-awards" class="btn-primary-apple">
+          浏览全部 250+ 项荣誉与专利清单 →
+        </button>
+      </div>
+    </section>
+
+    <!-- 05 / Skills & Contact -->
+    <section id="skills" class="section-block">
+      <div class="section-header reveal-item">
+        <div>
+          <span class="section-eyebrow">04 / CAPABILITIES &amp; TOOLSTACK</span>
+          <h2 class="section-title">产品、数据与全栈设计能力矩阵</h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-card glass-surface reveal-item">
+          <h3>产品架构与商业闭环</h3>
+          <p>擅长从 0→1 梳理系统流程图、RBAC 多租户权限架构与复杂交易链路（分销/会员/拼团），撰写高可执行度 PRD 并高效推动研发与 UAT 上线。</p>
+          <div class="tool-chips">
+            <span class="tool-chip">PRD &amp; 流程图</span>
+            <span class="tool-chip">RBAC 多租户</span>
+            <span class="tool-chip">ToB / ToC 闭环</span>
+            <span class="tool-chip">UAT 全流程管理</span>
+          </div>
+        </article>
+
+        <article class="skill-card glass-surface reveal-item" style="--reveal-delay: 70ms;">
+          <h3>数据洞察、用户研究与技术协同</h3>
+          <p>融合 Kano、QFD、TRIZ 与 LDA/NLP 情感分析挖掘显隐性需求；掌握 Python 数据爬取清洗与基础 HTML/前端协作，精准驱动指标迭代。</p>
+          <div class="tool-chips">
+            <span class="tool-chip">Python 爬虫</span>
+            <span class="tool-chip">HTML / 前端协同</span>
+            <span class="tool-chip">Kano &amp; QFD</span>
+            <span class="tool-chip">可用性测试</span>
+          </div>
+        </article>
+
+        <article class="skill-card glass-surface reveal-item" style="--reveal-delay: 140ms;">
+          <h3>UI/UX、动效与 3D 空间表达</h3>
+          <p>能独立输出高保真 UI 规范与交互动效，并兼备工业设计级 3D 建模与 VI 展板能力，大幅缩短需求从概念验证到商业交付的周期。</p>
+          <div class="tool-chips">
+            <span class="tool-chip">Figma / Sketch</span>
+            <span class="tool-chip">ProtoPie / AE / PR</span>
+            <span class="tool-chip">Rhino / C4D / 3ds Max</span>
+            <span class="tool-chip">PS / AI</span>
+          </div>
+        </article>
+      </div>
+
+      <div id="contact" class="contact-glass glass-surface reveal-item">
+        <div>
+          <span class="section-eyebrow" style="margin-bottom: 4px;">05 / GET IN TOUCH</span>
+          <h2 class="section-title" style="font-size: clamp(24px, 3vw, 32px);">欢迎交流产品机会、AI 创新与体验设计</h2>
+          <p class="section-subtitle" style="margin-top: 6px;">点击右侧胶囊即可一键复制联系方式，或直接访问原站查看完整历史图文合集。</p>
+        </div>
+        <div class="contact-actions">
+          <button type="button" id="btn-copy-phone" class="copy-pill">
+            <span>电话：152-2728-8708</span>
+          </button>
+          <button type="button" id="btn-copy-email" class="copy-pill">
+            <span>邮箱：15227288708@163.com</span>
+          </button>
+          <button type="button" id="btn-copy-wechat" class="copy-pill">
+            <span>微信：b2light</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 B2light · 全站纯静态独立作品集（已完整离线化，无外部原站依赖）</span>
+    <span><a href="projects/jd.html" style="text-decoration: underline;">京东产研</a> · <a href="projects/nio.html" style="text-decoration: underline;">蔚来产研</a> · <a href="projects/other-works.html" style="text-decoration: underline;">更多作品</a></span>
+  </footer>
+
+  <!-- Project / Experience / Paper Quick-View Dialog -->
+  <dialog id="detail-dialog" class="glass-dialog" closedby="any" aria-labelledby="detail-dialog-title">
+    <div class="dialog-head">
+      <h2 id="detail-dialog-title" class="dialog-title">详情速览</h2>
+      <button type="button" id="btn-close-detail" class="dialog-close-btn" aria-label="关闭窗口">✕</button>
+    </div>
+    <div id="detail-dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <!-- 250+ Awards & Patents Search Dialog -->
+  <dialog id="awards-dialog" class="glass-dialog" closedby="any" aria-labelledby="awards-dialog-title">
+    <div class="dialog-head">
+      <h2 id="awards-dialog-title" class="dialog-title">荣誉奖项、专利与学术成果库（250+ 项）</h2>
+      <button type="button" id="btn-close-awards" class="dialog-close-btn" aria-label="关闭窗口">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="awards-search-bar">
+        <input type="search" id="awards-search-input" class="glass-input" placeholder="输入关键词搜索，例如：星火、白玉兰、专利、EI、上海、一等奖…" aria-label="搜索荣誉与专利" />
+      </div>
+      <div id="awards-count-hint" style="font-size: 13px; color: var(--text-tertiary); margin-bottom: 12px;"></div>
+      <div id="awards-list" class="awards-list"></div>
+    </div>
+  </dialog>
+
+  <!-- Quick Command Jump Dialog (⌘K) -->
+  <dialog id="cmd-dialog" class="glass-dialog" closedby="any" aria-labelledby="cmd-dialog-title">
+    <div class="dialog-head">
+      <h2 id="cmd-dialog-title" class="dialog-title">快速索引跳转 (⌘K)</h2>
+      <button type="button" id="btn-close-cmd" class="dialog-close-btn" aria-label="关闭索引窗口">✕</button>
+    </div>
+    <div class="dialog-body">
+      <input type="search" id="cmd-search-input" class="glass-input" style="width: 100%;" placeholder="搜索项目名称、京东、蔚来、论文或设计作品…" aria-label="快速检索作品与经历" />
+      <div id="cmd-results" class="cmd-list"></div>
+    </div>
+  </dialog>
+
+  <!-- Vercel / Cloudflare Pages Standalone Static Deploy Dialog -->
+  <dialog id="wp-bridge-dialog" class="glass-dialog" closedby="any" aria-labelledby="wp-bridge-title">
+    <div class="dialog-head">
+      <h2 id="wp-bridge-title" class="dialog-title">纯静态全站部署与域名切换指南（已完全脱离 WordPress）</h2>
+      <button type="button" id="btn-close-wp" class="dialog-close-btn" aria-label="关闭方案窗口">✕</button>
+    </div>
+    <div class="dialog-body">
+      <p style="margin-top: 0; color: var(--text-secondary); font-size: 14px;">
+        全站 33 个项目详情页、300+ 张优化后 WebP 详图及 4 篇学术论文 PDF 已完整纳入本目录（<code>/projects/</code> 与 <code>/assets/</code>），并内置 <code>vercel.json</code> 与 <code>_redirects</code>。无需任何后端或保留旧站，即可随时直接托管上线并下线旧 WordPress。
+      </p>
+      <div class="modal-sub-list" style="margin-bottom: 16px;">
+        <div class="modal-sub-item">
+          <h4>架构优势：彻底告别 WordPress 与数据库运维</h4>
+          <p>首页、产研项目集与全部图文详情页均采用统一的 Apple Liquid Glass 静态架构与离线高清资产，零外链依赖，支持双击 <code>index.html</code> 本地浏览或全球 CDN 秒级加载。</p>
+        </div>
+        <div class="modal-sub-item">
+          <h4>历史网址零死链重定向（已内置 _redirects）</h4>
+          <p><code>_redirects</code> 已预置原中文路径向新静态路由（<code>/projects/*.html</code>）的 301 跳转；在 Vercel、Cloudflare Pages 或 GitHub Pages 一键发布并绑定域名后即可放心关停旧服务器。</p>
+        </div>
+      </div>
+      <label for="wp-snippet-box" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px;">纯静态一键部署命令参考：</label>
+      <textarea id="wp-snippet-box" class="wp-code-box" readonly></textarea>
+      <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+        <button type="button" id="btn-copy-wp-snippet" class="btn-primary-apple">复制静态部署命令</button>
+        <a href="projects/jd.html" class="btn-secondary-glass">浏览本地重建的京东项目集 →</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="glass-toast" class="glass-toast glass-surface" role="status" aria-live="polite"></div>
+
+  <script src="scripts/main.js"></script>
+</body>
+</html>
