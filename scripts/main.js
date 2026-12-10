@@ -1119,11 +1119,6 @@ document.addEventListener("DOMContentLoaded", () => {
       : "暂停流光";
   });
 
-  // Print resume
-  document.getElementById("btn-print-resume").addEventListener("click", () => {
-    window.print();
-  });
-
   // Modals & Dialogs
   const detailDialog = document.getElementById("detail-dialog");
   const awardsDialog = document.getElementById("awards-dialog");
