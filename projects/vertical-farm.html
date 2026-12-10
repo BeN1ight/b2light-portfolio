@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../styles/index.css" />
   <link rel="stylesheet" href="../styles/detail.css" />
 </head>
-<body>
+<body class="detail-fullscreen-gallery">
   <div class="ambient-backdrop" aria-hidden="true">
     <div class="ambient-orb ambient-orb--one"></div>
     <div class="ambient-orb ambient-orb--two"></div>
@@ -22,6 +22,7 @@
         <a href="../index.html" class="crumb-pill">← 返回首页</a><span class="crumb-current">垂直农场管理系统（概念）</span>
       </div>
       <div class="nav-actions">
+        <a href="https://www.bilibili.com/video/BV1hg4y1i7zd/" target="_blank" rel="noopener noreferrer" class="glass-pill-btn">B 站演示 ↗</a>
         <button type="button" id="btn-ambient-motion" class="glass-pill-btn" aria-label="暂停或恢复背景光球流动">
           <span aria-hidden="true">✦</span>
           <span id="ambient-motion-label">暂停流光</span>
@@ -34,45 +35,6 @@
     </nav>
   </header>
   <main class="detail-page-main">
-    <section class="detail-hero glass-surface glass-interactive">
-      <div class="detail-meta-strip">
-        <span class="detail-badge detail-badge--blue">智慧农业物联网 · 软件与产品方案</span>
-        <span class="detail-badge detail-badge--neutral">2021</span>
-        <span class="detail-badge detail-badge--emerald">离线高清归档 · 共 23 页详图</span>
-      </div>
-      <h1 class="detail-title">垂直农场管理系统（概念）</h1>
-      <p class="detail-subtitle">立足城市立体化农业与智慧物联网设备，结合 Kano &amp; TRIZ 创新方法搭建端到端智能温控光照、水肥调度与可视化生产决策 SaaS 后台。</p>
-      <div class="detail-highlights-grid">
-        <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 01</span>
-          构建光照周期、温湿度、EC 值与营养液配比实时监测面板，异常阈值越界即时自动调节并推送预警。
-        </div>
-        <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 02</span>
-          以作物生长阶段为轴配置标准农事配方，大幅降低新手种植者参与高附加值立体种植的经验门槛。
-        </div>
-        <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 03</span>
-          融合设备巡检机器人状态地图，实现农业设施群从单棚看护向标准化工厂级管理升级。
-        </div>
-      </div>
-      <div class="detail-toolbar">
-        <div class="detail-tags-row">
-          <span class="project-tag">智慧物联网 SaaS</span>
-<span class="project-tag">Kano + TRIZ</span>
-<span class="project-tag">环境遥测控制</span>
-<span class="project-tag">农业数字看板</span>
-        </div>
-        <a href="https://www.bilibili.com/video/BV1hg4y1i7zd/" target="_blank" rel="noopener noreferrer" class="btn-primary-apple">观看垂直农场概念演示视频（B 站） ↗</a>
-        
-        <div class="detail-action-row">
-          <div class="detail-mode-group" role="group" aria-label="详图排版模式">
-            <button type="button" class="mode-pill-btn" data-gallery-mode="seamless" aria-pressed="true">沉浸长图连看</button>
-            <button type="button" class="mode-pill-btn" data-gallery-mode="cards" aria-pressed="false">玻璃卡片分段</button>
-          </div>
-        </div>
-      </div>
-    </section>
     <section class="detail-gallery-wrap" aria-label="项目完整高清图集">
       <div id="detail-gallery" class="detail-gallery detail-gallery--seamless">
         <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 1 页详情图">

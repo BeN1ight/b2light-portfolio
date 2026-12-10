@@ -88,8 +88,10 @@ function attachGlassPointerEffects() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Sync theme with homepage
-  if (safeStorage.get("b2light_theme") === "dark") {
+  // Sync theme with homepage (default to dark unless explicitly set to light)
+  if (safeStorage.get("b2light_theme") === "light") {
+    document.documentElement.removeAttribute("data-theme");
+  } else {
     document.documentElement.setAttribute("data-theme", "dark");
   }
 
@@ -156,7 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
     modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.galleryMode === mode)));
   };
 
-  if (gallery && modeBtns.length) {
+  if (gallery && modeBtns.length && !document.body.classList.contains("detail-fullscreen-gallery")) {
     const savedMode = safeStorage.get("b2light_gallery_mode");
     if (savedMode === "cards" || savedMode === "seamless") applyGalleryMode(savedMode);
     modeBtns.forEach((btn) => {

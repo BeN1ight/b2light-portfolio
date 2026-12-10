@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../styles/index.css" />
   <link rel="stylesheet" href="../styles/detail.css" />
 </head>
-<body>
+<body class="detail-fullscreen-gallery">
   <div class="ambient-backdrop" aria-hidden="true">
     <div class="ambient-orb ambient-orb--one"></div>
     <div class="ambient-orb ambient-orb--two"></div>
@@ -22,6 +22,7 @@
         <a href="../index.html" class="crumb-pill">← 返回首页</a><a href="nio.html" class="crumb-pill">← 蔚来 NIO Power 项目集</a><span class="crumb-current">共享换电站体验设计（硕士重点课题）</span>
       </div>
       <div class="nav-actions">
+        <a href="https://www.bilibili.com/video/BV1hG4y1s7jf/" target="_blank" rel="noopener noreferrer" class="glass-pill-btn">B 站演示 ↗</a>
         <button type="button" id="btn-ambient-motion" class="glass-pill-btn" aria-label="暂停或恢复背景光球流动">
           <span aria-hidden="true">✦</span>
           <span id="ambient-motion-label">暂停流光</span>
@@ -34,45 +35,6 @@
     </nav>
   </header>
   <main class="detail-page-main">
-    <section class="detail-hero glass-surface glass-interactive">
-      <div class="detail-meta-strip">
-        <span class="detail-badge detail-badge--blue">软硬件生态体验设计 · 学术+产业联动</span>
-        <span class="detail-badge detail-badge--neutral">2021 – 2022</span>
-        <span class="detail-badge detail-badge--emerald">离线高清归档 · 共 40 页详图</span>
-      </div>
-      <h1 class="detail-title">共享换电站体验设计（硕士重点课题）</h1>
-      <p class="detail-subtitle">结合在线评论 LDA 情感挖掘与用户旅程推演，涵盖站端交互动画、移动 App 预约换电与软硬件一体协同服务（含 40 张完整推演详图与动态演示视频）。</p>
-      <div class="detail-highlights-grid">
-        <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 01</span>
-          抓取并分析海量真实电动车用户在线评论，提炼排队透明化、场站识别度、防夹与异常指引等痛点。
-        </div>
-        <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 02</span>
-          重新定义手机预约-到站引导-自动化换电-离站结算全触点体验，同步输出服务蓝图与高保真界面原型。
-        </div>
-        <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 03</span>
-          附带 B 站三维动效与人机交互演示视频，全面展示未来共享补能空间设计方案。
-        </div>
-      </div>
-      <div class="detail-toolbar">
-        <div class="detail-tags-row">
-          <span class="project-tag">40 页全景详图</span>
-<span class="project-tag">LDA 情感挖掘</span>
-<span class="project-tag">App + 站端协同</span>
-<span class="project-tag">硕士学位课题</span>
-        </div>
-        <a href="https://www.bilibili.com/video/BV1hG4y1s7jf/" target="_blank" rel="noopener noreferrer" class="btn-primary-apple">观看 Power S 换电站交互动效视频（B 站） ↗</a>
-        
-        <div class="detail-action-row">
-          <div class="detail-mode-group" role="group" aria-label="详图排版模式">
-            <button type="button" class="mode-pill-btn" data-gallery-mode="seamless" aria-pressed="true">沉浸长图连看</button>
-            <button type="button" class="mode-pill-btn" data-gallery-mode="cards" aria-pressed="false">玻璃卡片分段</button>
-          </div>
-        </div>
-      </div>
-    </section>
     <section class="detail-gallery-wrap" aria-label="项目完整高清图集">
       <div id="detail-gallery" class="detail-gallery detail-gallery--seamless">
         <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 1 页详情图">

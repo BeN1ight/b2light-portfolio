@@ -1047,9 +1047,11 @@ function selectTimelineNode(index) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Restore theme preference safely (works inside sandboxed iframes too)
+  // Restore theme preference safely (default to dark unless explicitly set to light)
   const savedTheme = safeStorage.get("b2light_theme");
-  if (savedTheme === "dark") {
+  if (savedTheme === "light") {
+    document.documentElement.removeAttribute("data-theme");
+  } else {
     document.documentElement.setAttribute("data-theme", "dark");
   }
 
