@@ -719,8 +719,20 @@ dialog.lightbox-dialog[open]:where(:not([data-closing])) {
 
 /* Full-screen Edge-to-Edge Gallery Mode */
 body.detail-fullscreen-gallery .detail-nav-shell {
-  margin-top: 12px;
-  margin-bottom: 12px;
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+body.detail-fullscreen-gallery .detail-nav {
+  pointer-events: auto;
+}
+
+body.detail-fullscreen-gallery .detail-plate:first-child .plate-index-badge {
+  top: 80px;
 }
 
 body.detail-fullscreen-gallery .detail-page-main {
