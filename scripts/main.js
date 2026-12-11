@@ -697,7 +697,7 @@ function renderProjects(filter = "software") {
       return `
         <article class="project-card glass-surface glass-interactive reveal-item is-visible" data-project-id="${proj.id}" style="--reveal-delay: ${idx * 40}ms;" tabindex="0" role="article">
           <div class="project-media-wrap">
-            <span class="project-live-pill"><span class="project-live-dot" aria-hidden="true"></span><span>LIVE PREVIEW</span></span>
+            <span class="project-live-pill"><span class="project-live-dot" aria-hidden="true"></span><span>CASE STUDY</span></span>
             ${renderProjectArtworkSVG(proj)}
             ${thumbImg}
             <div class="project-hover-hud">
@@ -720,7 +720,7 @@ function renderProjects(filter = "software") {
                 查看高清详情 →
               </a>
               <button type="button" class="project-preview-btn" data-preview-id="${proj.id}">
-                毛玻璃速览
+                快速预览
               </button>
             </div>
           </div>
@@ -1116,6 +1116,21 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("awards-search-input").addEventListener("input", (e) => {
     renderAwardsList(e.target.value);
   });
+
+  // Cross-OS shortcut hint (⌘K on Mac/iOS, Ctrl K on Windows/Linux)
+  const platformStr = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "";
+  const isAppleOS = /mac|iphone|ipad|ipod/i.test(platformStr);
+  const kbdLabel = isAppleOS ? "⌘K" : "Ctrl K";
+  const kbdHintEl = document.getElementById("kbd-shortcut-hint");
+  if (kbdHintEl) kbdHintEl.textContent = kbdLabel;
+  const cmdDialogKbd = document.getElementById("cmd-dialog-kbd");
+  if (cmdDialogKbd) cmdDialogKbd.textContent = kbdLabel;
+
+  // Hero PDF resume export
+  const heroResumeBtn = document.getElementById("btn-hero-resume");
+  if (heroResumeBtn) {
+    heroResumeBtn.addEventListener("click", () => window.print());
+  }
 
   // Command palette ⌘K
   const openCmd = () => {
