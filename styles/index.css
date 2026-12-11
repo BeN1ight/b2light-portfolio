@@ -516,10 +516,10 @@ button {
 
 .hero-glass {
   border-radius: var(--radius-xl);
-  padding: clamp(24px, 4.2vw, 48px);
+  padding: clamp(24px, 3.8vw, 44px);
   display: flex;
   flex-direction: column;
-  gap: clamp(24px, 3.2vw, 36px);
+  gap: clamp(16px, 2.2vw, 24px);
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.06) 0%,
@@ -530,8 +530,8 @@ button {
 
 .hero-top-grid {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: clamp(20px, 3.4vw, 44px);
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  gap: clamp(18px, 3vw, 36px);
   align-items: center;
 }
 
@@ -547,31 +547,27 @@ button {
   perspective: 900px;
 }
 
+/* Layer 0: Multi-layer radial diffused ambient halo */
 .hero-visual-halo {
   position: absolute;
-  width: 84%;
+  width: 92%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(41, 151, 255, 0.24) 0%,
-    rgba(41, 151, 255, 0.08) 46%,
-    transparent 74%
-  );
-  filter: blur(28px);
+  background:
+    radial-gradient(circle at 46% 48%, rgba(59, 130, 246, 0.28) 0%, rgba(59, 130, 246, 0.1) 42%, transparent 72%),
+    radial-gradient(circle at 60% 56%, rgba(139, 92, 246, 0.14) 0%, transparent 64%);
+  filter: blur(60px);
   pointer-events: none;
   z-index: 0;
 }
 
 html:not([data-theme="dark"]) .hero-visual-halo {
-  background: radial-gradient(
-    circle,
-    rgba(0, 113, 227, 0.16) 0%,
-    rgba(0, 113, 227, 0.05) 48%,
-    transparent 74%
-  );
+  background:
+    radial-gradient(circle at 46% 48%, rgba(59, 130, 246, 0.14) 0%, rgba(59, 130, 246, 0.05) 44%, transparent 72%),
+    radial-gradient(circle at 60% 56%, rgba(139, 92, 246, 0.07) 0%, transparent 64%);
 }
 
+/* Layer 1: Frameless 3D Cartoon Character */
 .hero-visual-float {
   position: relative;
   z-index: 1;
@@ -598,48 +594,104 @@ html:not([data-theme="dark"]) .hero-visual-halo {
 .hero-visual-tilt {
   position: relative;
   width: 100%;
-  max-width: 370px;
-  aspect-ratio: 1 / 1;
-  margin: 0 auto;
+  max-width: 440px;
+  margin: 0 auto -10px;
   transform-style: preserve-3d;
   transition: transform 0.22s var(--ease-apple);
   will-change: transform;
 }
 
 .hero-portrait-img {
-  position: absolute;
-  inset: 0;
+  position: relative;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   pointer-events: none;
   user-select: none;
-  -webkit-mask-image:
-    radial-gradient(ellipse 78% 82% at 50% 45%, #000 58%, rgba(0, 0, 0, 0.65) 78%, transparent 98%),
-    linear-gradient(to bottom, #000 0%, #000 66%, transparent 99%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(ellipse 78% 82% at 50% 45%, #000 58%, rgba(0, 0, 0, 0.65) 78%, transparent 98%),
-    linear-gradient(to bottom, #000 0%, #000 66%, transparent 99%);
-  mask-composite: intersect;
-  transition: opacity 0.3s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  filter:
+    drop-shadow(0 24px 36px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 8px 18px rgba(59, 130, 246, 0.16));
 }
 
-html[data-theme="dark"] .hero-portrait-img--dark {
-  opacity: 1;
+html:not([data-theme="dark"]) .hero-portrait-img {
+  filter:
+    drop-shadow(0 20px 28px rgba(15, 23, 42, 0.16))
+    drop-shadow(0 6px 14px rgba(59, 130, 246, 0.12));
 }
 
-html[data-theme="dark"] .hero-portrait-img--light {
-  opacity: 0;
+/* Layer 2: Foreground Liquid Glass Floating Pills */
+.hero-float-chip {
+  position: absolute;
+  z-index: 2;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--text-primary);
+  background: rgba(30, 34, 46, 0.58);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+  overflow: hidden;
 }
 
-html:not([data-theme="dark"]) .hero-portrait-img--dark {
-  opacity: 0;
+.hero-float-chip::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  pointer-events: none;
 }
 
-html:not([data-theme="dark"]) .hero-portrait-img--light {
-  opacity: 1;
+html:not([data-theme="dark"]) .hero-float-chip {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.hero-float-chip--tl {
+  top: 8%;
+  left: 2%;
+}
+
+.hero-float-chip--br {
+  bottom: 14%;
+  right: 0%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-float-chip--tl {
+    animation: heroChipFloatA 5.4s ease-in-out infinite;
+  }
+  .hero-float-chip--br {
+    animation: heroChipFloatB 6.8s ease-in-out -1.8s infinite;
+  }
+}
+
+@keyframes heroChipFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+
+@keyframes heroChipFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 5px, 0); }
 }
 
 .hero-kicker {
@@ -734,7 +786,7 @@ html:not([data-theme="dark"]) .hero-portrait-img--light {
 
 .metric-glass-tile {
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 18px 16px;
   background-color: var(--glass-bg-elevated);
   border: 1px solid var(--glass-border);
   box-shadow: inset 0 1px 0 var(--glass-specular), 0 8px 24px rgba(15, 23, 42, 0.04);
@@ -766,9 +818,9 @@ html:not([data-theme="dark"]) .hero-portrait-img--light {
 .metric-desc {
   display: block;
   margin-top: 4px;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text-tertiary);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 /* ==========================================================================
@@ -1872,7 +1924,8 @@ dialog.glass-dialog[open]:where(:not([data-closing])) {
     gap: 24px;
   }
   .hero-visual-tilt {
-    max-width: 320px;
+    max-width: 360px;
+    margin-bottom: 0;
   }
   .hero-metrics-grid,
   .projects-grid,
@@ -1881,15 +1934,6 @@ dialog.glass-dialog[open]:where(:not([data-closing])) {
   }
   .timeline-nodes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .hero-visual-tilt {
-    max-width: 260px;
-  }
-  .hero-title {
-    font-size: clamp(24px, 6.2vw, 34px);
   }
 }
 
@@ -1916,6 +1960,27 @@ dialog.glass-dialog[open]:where(:not([data-closing])) {
   .glass-pill-btn {
     padding: 0 10px;
     font-size: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-visual-tilt {
+    max-width: 280px;
+  }
+  .hero-title {
+    font-size: clamp(24px, 6.2vw, 34px);
+  }
+  .hero-float-chip {
+    font-size: 11.5px;
+    padding: 6px 11px;
+  }
+  .hero-float-chip--tl {
+    top: 4%;
+    left: 0;
+  }
+  .hero-float-chip--br {
+    bottom: 10%;
+    right: 0;
   }
 }
 
