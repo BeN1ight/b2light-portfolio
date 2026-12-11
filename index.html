@@ -42,12 +42,6 @@
           <span>索引</span>
           <span class="kbd-hint">⌘K</span>
         </button>
-        <button type="button" id="btn-ambient-motion" class="glass-pill-btn" title="切换背景流光动效">
-          <span id="ambient-motion-label">暂停流光</span>
-        </button>
-        <button type="button" id="btn-wp-export" class="glass-pill-btn" title="Vercel / Cloudflare Pages 静态迁移与部署方案">
-          <span>部署</span>
-        </button>
         <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换浅色银白与深空钛金属主题" title="切换外观主题">
           ◐
         </button>
@@ -64,17 +58,6 @@
         <p class="hero-lead">
           你好，我是 <strong>B2light</strong>。现任<strong>京东物流科技（23届 JDS）产品经理</strong>，曾任<strong>蔚来 NIO Power 用户与服务产品经理</strong>。华东理工大学工业设计工程硕士（3/68，上海市优秀毕业生），深耕 ToB/ToC 数字化教学与交易平台、智能充换电补能生态、AI 大模型应用及多端设计系统标准化。
         </p>
-        <div class="hero-actions">
-          <a href="#projects" id="btn-hero-explore" class="btn-primary-apple">
-            探索代表作品（本地高清详图） ↓
-          </a>
-          <a href="#experience" id="btn-hero-exp" class="btn-secondary-glass">
-            京东 &amp; 蔚来产研履历
-          </a>
-          <a href="projects/other-works.html" id="btn-hero-oldsite" class="btn-secondary-glass">
-            全部归档与动效合集 →
-          </a>
-        </div>
       </div>
 
       <div class="hero-metrics-grid" aria-label="核心履历指标">
@@ -107,14 +90,14 @@
         <div>
           <span class="section-eyebrow">01 / CAREER &amp; PRODUCT IMPACT</span>
           <h2 class="section-title">头部大厂产研履历</h2>
-          <p class="section-subtitle">兼顾商业化闭环、复杂 B 端多租户架构与 C 端软硬件全触点体验；点击可直达全站离线重建的项目合集页或展开毛玻璃速览。</p>
+          <p class="section-subtitle">兼顾商业化闭环、复杂 B 端多租户架构与 C 端软硬件全触点体验。</p>
         </div>
       </div>
 
       <!-- Interactive Personal Career Timeline -->
       <div id="career-timeline" class="timeline-glass glass-surface reveal-item" aria-label="个人成长与产研时间轴">
         <div class="timeline-head-row">
-          <h3 class="timeline-heading">INTERACTIVE TIMELINE · 跨界产研演进脉络（点击切换节点）</h3>
+          <h3 class="timeline-heading">INTERACTIVE TIMELINE · 跨界产研演进脉络</h3>
           <span id="timeline-active-range" class="timeline-detail-badge">2022.12 – 至今</span>
         </div>
         <div class="timeline-track-rail" aria-hidden="true">
@@ -221,7 +204,7 @@
         <div>
           <span class="section-eyebrow">02 / SELECTED PORTFOLIO &amp; SUBPAGES</span>
           <h2 class="section-title">核心产品项目与作品详情导航</h2>
-          <p class="section-subtitle">全站 33 个项目详情页与 300+ 张高清设计详图已全部本地化重建，完全脱离旧 WordPress 站点；点击卡片直接进入全站统一液态玻璃高清详情页。</p>
+          <p class="section-subtitle">精选 ToB/ToC 核心产品实战、智能硬件工业设计与跨媒介视觉作品。</p>
         </div>
       </div>
 
@@ -233,11 +216,6 @@
           <button type="button" id="seg-visual" class="segment-btn" role="tab" aria-selected="false" data-filter="visual">视觉、展板与动效 (2)</button>
           <button type="button" id="seg-all" class="segment-btn" role="tab" aria-selected="false" data-filter="all">全部作品合集 (12)</button>
         </div>
-
-        <button type="button" id="btn-link-mode" class="glass-surface link-mode-toggle" title="切换点击卡片的默认交互方式">
-          <span class="link-mode-dot" aria-hidden="true"></span>
-          <span id="link-mode-text">卡片点击：直达项目详情页</span>
-        </button>
       </div>
 
       <div id="projects-grid" class="projects-grid"></div>
@@ -348,12 +326,8 @@
         <div>
           <span class="section-eyebrow" style="margin-bottom: 4px;">05 / GET IN TOUCH</span>
           <h2 class="section-title" style="font-size: clamp(24px, 3vw, 32px);">欢迎交流产品机会、AI 创新与体验设计</h2>
-          <p class="section-subtitle" style="margin-top: 6px;">点击右侧胶囊即可一键复制联系方式，或直接访问原站查看完整历史图文合集。</p>
         </div>
         <div class="contact-actions">
-          <button type="button" id="btn-copy-phone" class="copy-pill">
-            <span>电话：152-2728-8708</span>
-          </button>
           <button type="button" id="btn-copy-email" class="copy-pill">
             <span>邮箱：15227288708@163.com</span>
           </button>
@@ -366,7 +340,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 B2light · 全站纯静态独立作品集（已完整离线化，无外部原站依赖）</span>
+    <span>© 2026 B2light · Product Manager Portfolio</span>
     <span><a href="projects/jd.html" style="text-decoration: underline;">京东产研</a> · <a href="projects/nio.html" style="text-decoration: underline;">蔚来产研</a> · <a href="projects/other-works.html" style="text-decoration: underline;">更多作品</a></span>
   </footer>
 
@@ -403,35 +377,6 @@
     <div class="dialog-body">
       <input type="search" id="cmd-search-input" class="glass-input" style="width: 100%;" placeholder="搜索项目名称、京东、蔚来、论文或设计作品…" aria-label="快速检索作品与经历" />
       <div id="cmd-results" class="cmd-list"></div>
-    </div>
-  </dialog>
-
-  <!-- Vercel / Cloudflare Pages Standalone Static Deploy Dialog -->
-  <dialog id="wp-bridge-dialog" class="glass-dialog" closedby="any" aria-labelledby="wp-bridge-title">
-    <div class="dialog-head">
-      <h2 id="wp-bridge-title" class="dialog-title">纯静态全站部署与域名切换指南（已完全脱离 WordPress）</h2>
-      <button type="button" id="btn-close-wp" class="dialog-close-btn" aria-label="关闭方案窗口">✕</button>
-    </div>
-    <div class="dialog-body">
-      <p style="margin-top: 0; color: var(--text-secondary); font-size: 14px;">
-        全站 33 个项目详情页、300+ 张优化后 WebP 详图及 4 篇学术论文 PDF 已完整纳入本目录（<code>/projects/</code> 与 <code>/assets/</code>），并内置 <code>vercel.json</code> 与 <code>_redirects</code>。无需任何后端或保留旧站，即可随时直接托管上线并下线旧 WordPress。
-      </p>
-      <div class="modal-sub-list" style="margin-bottom: 16px;">
-        <div class="modal-sub-item">
-          <h4>架构优势：彻底告别 WordPress 与数据库运维</h4>
-          <p>首页、产研项目集与全部图文详情页均采用统一的 Apple Liquid Glass 静态架构与离线高清资产，零外链依赖，支持双击 <code>index.html</code> 本地浏览或全球 CDN 秒级加载。</p>
-        </div>
-        <div class="modal-sub-item">
-          <h4>历史网址零死链重定向（已内置 _redirects）</h4>
-          <p><code>_redirects</code> 已预置原中文路径向新静态路由（<code>/projects/*.html</code>）的 301 跳转；在 Vercel、Cloudflare Pages 或 GitHub Pages 一键发布并绑定域名后即可放心关停旧服务器。</p>
-        </div>
-      </div>
-      <label for="wp-snippet-box" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px;">纯静态一键部署命令参考：</label>
-      <textarea id="wp-snippet-box" class="wp-code-box" readonly></textarea>
-      <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
-        <button type="button" id="btn-copy-wp-snippet" class="btn-primary-apple">复制静态部署命令</button>
-        <a href="projects/jd.html" class="btn-secondary-glass">浏览本地重建的京东项目集 →</a>
-      </div>
     </div>
   </dialog>
 

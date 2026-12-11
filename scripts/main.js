@@ -820,7 +820,7 @@ function openExperienceModal(key) {
     </div>
     <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
       <a href="${exp.url}" class="btn-primary-apple">
-        进入本地完整项目合集页 →
+        查看完整项目合集 →
       </a>
     </div>
   `;
@@ -860,7 +860,6 @@ function openProjectDetailModal(proj) {
       <a href="${proj.url}" class="btn-primary-apple">
         进入完整项目详情页 →
       </a>
-      <span style="font-size: 12.5px; color: var(--text-tertiary);">全站已完整本地化，支持长图沉浸连看与高清放大</span>
     </div>
   `;
   dialog.showModal();
@@ -902,12 +901,12 @@ function renderCmdResults(query = "") {
   const items = [
     {
       title: "京东 · 物流科技业务部产研经历",
-      sub: "2022.12–至今 · 数字化教学/证书/创作平台（本地合集页）",
+      sub: "2022.12–至今 · 数字化教学 / 证书 / 创作平台",
       action: () => { window.location.href = B2LIGHT_DATA.experiences.jd.url; }
     },
     {
       title: "蔚来 · NIO Power System 产研经历",
-      sub: "2021.09–2022.11 · 加电 App/能源云/虚拟人/换电大屏（本地合集页）",
+      sub: "2021.09–2022.11 · 加电 App / 能源云 / 虚拟人 / 换电大屏",
       action: () => { window.location.href = B2LIGHT_DATA.experiences.nio.url; }
     },
     ...B2LIGHT_DATA.projects.map((p) => ({
@@ -1084,19 +1083,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Link Mode toggle
-  document.getElementById("btn-link-mode").addEventListener("click", () => {
-    directJumpMode = !directJumpMode;
-    document.getElementById("link-mode-text").textContent = directJumpMode
-      ? "卡片点击：直达项目详情页"
-      : "卡片点击：先看毛玻璃速览";
-    showToast(
-      directJumpMode
-        ? "已切换：点击作品卡片直接进入本地高清项目详情页"
-        : "已切换：点击作品卡片优先打开毛玻璃速览弹窗"
-    );
-  });
-
   // Theme toggle
   document.getElementById("btn-theme-toggle").addEventListener("click", () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -1111,21 +1097,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Ambient motion pause/play (WCAG 2.2.2)
-  document.getElementById("btn-ambient-motion").addEventListener("click", () => {
-    const paused = document.body.classList.toggle("ambient-paused");
-    document.getElementById("ambient-motion-label").textContent = paused
-      ? "开启流光"
-      : "暂停流光";
-  });
-
   // Modals & Dialogs
   const detailDialog = document.getElementById("detail-dialog");
   const awardsDialog = document.getElementById("awards-dialog");
   const cmdDialog = document.getElementById("cmd-dialog");
-  const wpDialog = document.getElementById("wp-bridge-dialog");
 
-  [detailDialog, awardsDialog, cmdDialog, wpDialog].forEach(wireDialogAccessibility);
+  [detailDialog, awardsDialog, cmdDialog].forEach(wireDialogAccessibility);
 
   document.getElementById("btn-jd-modal").addEventListener("click", () => openExperienceModal("jd"));
   document.getElementById("btn-nio-modal").addEventListener("click", () => openExperienceModal("nio"));
@@ -1134,7 +1111,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-close-detail").addEventListener("click", () => closeTopLayerDialog(detailDialog));
   document.getElementById("btn-close-awards").addEventListener("click", () => closeTopLayerDialog(awardsDialog));
   document.getElementById("btn-close-cmd").addEventListener("click", () => closeTopLayerDialog(cmdDialog));
-  document.getElementById("btn-close-wp").addEventListener("click", () => closeTopLayerDialog(wpDialog));
 
   // Awards live search
   document.getElementById("awards-search-input").addEventListener("input", (e) => {
@@ -1161,24 +1137,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Standalone static deployment snippet (Vercel / Cloudflare Pages / GitHub Pages)
-  const wpBox = document.getElementById("wp-snippet-box");
-  wpBox.value = `# 1. 一键部署至 Vercel（已内置 vercel.json，支持无 .html 后缀干净路径）
-npx vercel --prod
-
-# 2. 或部署至 Cloudflare Pages（已内置 _redirects，自动 301 重定向原中文历史路径）
-npx wrangler pages deploy . --project-name=b2light-portfolio
-
-# 3. 本地双击免服务器浏览：
-# 直接使用 Chrome / Safari / Edge 打开目录中的 index.html 即可畅览全部 33 个详情页与高清 WebP 图集。`;
-
-  document.getElementById("btn-wp-export").addEventListener("click", () => wpDialog.showModal());
-  document.getElementById("btn-copy-wp-snippet").addEventListener("click", () => {
-    copyText(wpBox.value, "纯静态部署命令");
-  });
-
   // One-click Contact Copy
-  document.getElementById("btn-copy-phone").addEventListener("click", () => copyText("152-2728-8708", "手机号"));
   document.getElementById("btn-copy-email").addEventListener("click", () => copyText("15227288708@163.com", "邮箱"));
   document.getElementById("btn-copy-wechat").addEventListener("click", () => copyText("b2light", "微信号"));
 });

@@ -112,16 +112,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Ambient flow toggle
-  const motionBtn = document.getElementById("btn-ambient-motion");
-  const motionLabel = document.getElementById("ambient-motion-label");
-  if (motionBtn && motionLabel) {
-    motionBtn.addEventListener("click", () => {
-      const paused = document.body.classList.toggle("ambient-paused");
-      motionLabel.textContent = paused ? "开启流光" : "暂停流光";
-    });
-  }
-
   // Sticky navbar elevation, reading progress & back-to-top button
   const nav = document.getElementById("detail-glass-nav");
   const progressBar = document.getElementById("detail-progress-bar");
