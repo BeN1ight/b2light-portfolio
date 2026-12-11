@@ -867,6 +867,22 @@ html:not([data-theme="dark"]) .hero-float-chip {
   letter-spacing: -0.02em;
 }
 
+.exp-card--featured {
+  grid-column: 1 / -1;
+}
+
+.exp-highlights--two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+}
+
+.exp-monogram--sohu {
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
 .exp-monogram--jd {
   background: var(--accent-amber-soft);
   color: var(--accent-amber);
@@ -907,6 +923,12 @@ html:not([data-theme="dark"]) .hero-float-chip {
   list-style: none;
   display: grid;
   gap: 10px;
+}
+
+.is-coming-soon {
+  opacity: 0.68;
+  cursor: default;
+  pointer-events: none;
 }
 
 .exp-highlights li {
@@ -1671,7 +1693,7 @@ dialog.glass-dialog[open]:where(:not([data-closing])) {
 
 .timeline-nodes {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -1943,6 +1965,7 @@ dialog.glass-dialog[open]:where(:not([data-closing])) {
     display: none;
   }
   .experience-grid,
+  .exp-highlights--two-col,
   .edu-grid,
   .papers-grid,
   .projects-grid,

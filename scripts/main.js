@@ -8,45 +8,78 @@ const B2LIGHT_DATA = {
       range: "2016.09 – 2020.06",
       copy: "<strong>河北工业大学 · 工业设计工学学士</strong>：专业排名 6/51，获三好学生、英语六级及计算机二级，系统夯实产品系统设计、人机工程学、设计心理学与计算机编程基础。",
       kpi: "工科审美 + 设计心理学筑基",
-      progress: 0.25
+      progress: 0.2
     },
     {
       range: "2020.09 – 2023.01",
       copy: "<strong>华东理工大学 · 工业设计工程硕士</strong>：专业排名 3/68（上海市优秀毕业生、一等奖学金），发表 2 篇 EI + 2 篇北大核心，申请 13 项专利软著，斩获美国星火金奖等 250+ 项国际/国家设计荣誉。",
       kpi: "4 篇核心论文 · 250+ 奖项",
-      progress: 0.52
+      progress: 0.4
     },
     {
       range: "2021.09 – 2022.11",
-      copy: "<strong>蔚来汽车 · NIO Power System 产品经理（实习）</strong>：横跨加电 App (C端) 与能源云 (B端) 产研，并主导加电虚拟人 2D/3D 交互、换电站主驾大屏体验及万人专员社区落地。",
-      kpi: "车-站-App 软硬件全触点",
+      copy: "<strong>蔚来汽车 · NIO Power System 产品经理（实习）</strong>：负责加电 App 补能地图/路书/旅程/路径规划（准确率 95%+、筛选 +32%、找站 +25%），并主导能源云 UX、虚拟人及换电大屏落地。",
+      kpi: "准确率 95%+ · 找站 +25%",
+      progress: 0.6
+    },
+    {
+      range: "2022.12 – 2025.04",
+      copy: "<strong>京东物流 · 物流科技业务部 产品经理（23届 JDS）</strong>：0→1 完成 5 个系统与 80+ 需求，推进学习平台 AI 接入与营销增长（自营月增用户 +22%、销售额 +56%、转化率 +32%）。",
+      kpi: "5 个 0→1 系统 · 转化 +32%",
       progress: 0.78
     },
     {
-      range: "2022.12 – 至今",
-      copy: "<strong>京东物流 · 物流科技业务部 产品经理（23届 JDS）</strong>：0→1 主导数字化教学平台、证书系统与生态课程创作平台，推进 AI 文生文接入、115 项设计规范及大模型/AGV 教材出版。",
-      kpi: "0→1 商业闭环 + AI 落地",
+      range: "2025.04 – 至今",
+      copy: "<strong>搜狐 · 产品经理（年度优秀员工）</strong>：统筹版权系统与差旅系统两大业务线 9 个核心项目，主导采购/权益/差旅重构与数电票落地（录入 +30%/80%+、运维 -50%/80%），落地 200 余项优化。",
+      kpi: "年度优秀员工 · 版权/差旅重构",
       progress: 1
     }
   ],
 
   experiences: {
+    sohu: {
+      title: "搜狐 · 版权系统 & 差旅系统（产品经理 · 年度优秀员工）",
+      period: "2025.04 – 至今",
+      url: null,
+      items: [
+        {
+          name: "搜狐视频版权系统 · 采购中心 & 分端权益管理",
+          desc: "将全剧库、付费分成、保底分成剧集统一纳入采购中心管理，精简菜单与供应商入驻；实现全类型剧集分端权益自主变更与合规性/权源风险校验，年省约 80 人天、信息录入效率提升 30%，运维减少 15%–50%，年规避潜在诉讼损失 50 万元+。"
+        },
+        {
+          name: "搜狐视频版权系统 · 调增调减 & 自制剧链路重构",
+          desc: "构建剧集级别金额与资产可调整机制，保证采购-合同-付款-资产-版权全链路数据一致（运维量减少约 20%）；剥离非版权核心功能，串联自制立项单、合同单与付款单。"
+        },
+        {
+          name: "企业差旅系统 · 日常差旅重构与全链路风控优化",
+          desc: "合并差旅申请入口按行程自动匹配类型并支持 PR 单后补，解决事前审批与阻塞问题（重构后运维量减少 80%）；完成订票全链路防风控拦截与高管/项目租车场景覆盖。"
+        },
+        {
+          name: "企业差旅系统 · 电子行程单与数电票自动验真",
+          desc: "快速响应国家数电票政策，支持电子发票批量上传与系统自动校验替代人工核对，ES 月结票据录入效率提升 80% 以上，员工服务中心整体提效 40%。"
+        },
+        {
+          name: "项目统筹与年度优秀员工",
+          desc: "统筹两大业务线 9 个核心项目全生命周期与 200 余项体验效率优化，获评「搜狐年度优秀员工」。"
+        }
+      ]
+    },
     jd: {
       title: "京东 · 京东物流-规划事业部-物流科技业务部（产品经理 · 23届JDS）",
-      period: "2022.12 – 至今",
+      period: "2022.12 – 2025.04",
       url: "projects/jd.html",
       items: [
         {
-          name: "数字化教学平台（微信小程序 / H5 / PC）",
-          desc: "从 0 到 1 完成数字化教学平台搭建，覆盖分销、个人中心、课程编辑、数据看板、用户注册、课程创建、O2O 班课、移动工作台、AI 文生文接入、会员、直播、教师管理、社区、智能客服、随堂练习、资料下载、新建租户、分销团队、课程问答、学习日历、畅销榜、作业与考试管理、订单支付与课程评价。主导 RBAC 账号权限管理、多租户资源中心及交付工作台版本自定义。"
+          name: "学习平台（微信小程序 / PC）",
+          desc: "0→1 完成课程学习、直播授课、学习日历（微信提醒）、RBAC 多租户账号权限及京东大模型平台端深度接入（课程文案与智能封面生成）。上线后直播使用率达 75%、学习日历 62%、智能助手使用率 75%。"
         },
         {
-          name: "证书系统（ToB）",
-          desc: "从 0 到 1 建设证书系统以推动考证业务提效，预制多款证书模板，支持通用字段配置、参训学员批量导入与证书导出，以及用户端扫码/登录校验预览。"
+          name: "营销工具与商业化增长闭环",
+          desc: "0→1 主导商品购买（微信直连/网银支付）、会员、拼团/折扣/秒杀、二级分销返佣及移动工作台。上线后自营租户月均新增用户 +22%、月销售额 +56%；累计 200+ 优化与 AB 测试，购买转化率 +32%、分销转化率 +10%。"
         },
         {
-          name: "生态课程创作平台",
-          desc: "实现模板化线上课程创作与标准输出，打通资源中台标签体系实现资源智能推荐与准确调用；设计“任务广场”悬赏机制，沉淀高校老师与企业资深工程师经验。"
+          name: "证书系统 & 生态课程创作平台",
+          desc: "0→1 建设证书模板配置、批量签发与扫码验真，以及模板化线上课程创作、“任务广场”悬赏机制与资源中台标签智能调用，共计完成 5 个系统 0→1 落地与 80+ 功能需求。"
         },
         {
           name: "UI/UX 规范、课程专著与 3D/VI 体系化建设",
@@ -60,8 +93,8 @@ const B2LIGHT_DATA = {
       url: "projects/nio.html",
       items: [
         {
-          name: "蔚来充换电 C 端产品（加电 App / 蔚来 App 及海外版）",
-          desc: "负责补能地图、资源路书、路径规划、补能旅程、拉新邀请与社区等用户端模块的产品规划与 PRD 撰写，组织可用性测试与设计走查。"
+          name: "加电 App 补能服务平台（C 端与海外版）",
+          desc: "负责补能地图、资源路书（支持近场切换 3D 导航模式）、补能旅程（地图游玩频道）与路径规划功能设计与优化；补能地图资源展示准确率提升至 95% 以上，用户筛选效率提高 32%，找站成功率提升 25%。"
         },
         {
           name: "蔚来充换电 B 端能源云产品",
@@ -802,6 +835,9 @@ function openExperienceModal(key) {
   const exp = B2LIGHT_DATA.experiences[key];
   const dialog = document.getElementById("detail-dialog");
   document.getElementById("detail-dialog-title").textContent = exp.title;
+  const actionHtml = exp.url
+    ? `<a href="${exp.url}" class="btn-primary-apple">查看完整项目合集 →</a>`
+    : `<span class="btn-secondary-glass is-coming-soon">搜狐项目图文详情页即将上线</span>`;
   document.getElementById("detail-dialog-body").innerHTML = `
     <p style="margin-top: 0; font-family: var(--font-mono); font-size: 13px; color: var(--text-tertiary);">在职周期：${exp.period}</p>
     <div class="modal-sub-list">
@@ -816,9 +852,7 @@ function openExperienceModal(key) {
         .join("")}
     </div>
     <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
-      <a href="${exp.url}" class="btn-primary-apple">
-        查看完整项目合集 →
-      </a>
+      ${actionHtml}
     </div>
   `;
   dialog.showModal();
@@ -897,8 +931,13 @@ function renderCmdResults(query = "") {
   const q = query.trim().toLowerCase();
   const items = [
     {
+      title: "搜狐 · 版权系统与差旅系统产研经历",
+      sub: "2025.04–至今 · 采购/权益/差旅重构/数电票（全景速览）",
+      action: () => { openExperienceModal("sohu"); }
+    },
+    {
       title: "京东 · 物流科技业务部产研经历",
-      sub: "2022.12–至今 · 数字化教学 / 证书 / 创作平台",
+      sub: "2022.12–2025.04 · 数字化教学 / 营销增长 / 证书 / 创作平台",
       action: () => { window.location.href = B2LIGHT_DATA.experiences.jd.url; }
     },
     {
@@ -1052,7 +1091,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Render content first before enabling reveal class
-  selectTimelineNode(3);
+  selectTimelineNode(4);
   document.querySelectorAll(".timeline-node-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       selectTimelineNode(Number(btn.dataset.tlIdx));
@@ -1101,6 +1140,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   [detailDialog, awardsDialog, cmdDialog].forEach(wireDialogAccessibility);
 
+  const sohuBtn = document.getElementById("btn-sohu-modal");
+  if (sohuBtn) sohuBtn.addEventListener("click", () => openExperienceModal("sohu"));
   document.getElementById("btn-jd-modal").addEventListener("click", () => openExperienceModal("jd"));
   document.getElementById("btn-nio-modal").addEventListener("click", () => openExperienceModal("nio"));
   document.getElementById("btn-open-awards").addEventListener("click", () => awardsDialog.showModal());
