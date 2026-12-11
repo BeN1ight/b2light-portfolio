@@ -1123,6 +1123,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const cmdDialogKbd = document.getElementById("cmd-dialog-kbd");
   if (cmdDialogKbd) cmdDialogKbd.textContent = kbdLabel;
 
+  // Lightweight 3D parallax tilt for Hero 3D portrait
+  const heroCard = document.getElementById("hero");
+  const heroTilt = document.getElementById("hero-visual-tilt");
+  const canTilt =
+    heroCard &&
+    heroTilt &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (canTilt) {
+    heroCard.addEventListener("pointermove", (e) => {
+      const rect = heroCard.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      const rotX = (-ny * 4.5).toFixed(2);
+      const rotY = (nx * 5.5).toFixed(2);
+      const tx = (nx * 6).toFixed(2);
+      const ty = (ny * 4).toFixed(2);
+      heroTilt.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translate3d(${tx}px, ${ty}px, 0)`;
+    });
+    heroCard.addEventListener("pointerleave", () => {
+      heroTilt.style.transform = "";
+    });
+  }
+
   // Command palette ⌘K
   const openCmd = () => {
     renderCmdResults("");
