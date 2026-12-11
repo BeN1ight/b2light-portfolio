@@ -692,17 +692,14 @@ function renderProjects(filter = "software") {
         ? `<img class="project-real-thumb" src="${proj.thumb}" alt="${proj.title}" loading="lazy" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'" />`
         : "";
       const hudText = proj.tags.slice(0, 2).join(" · ");
-      const countBadge = proj.imageCount ? ` · ${proj.imageCount}P 详图` : "";
 
       return `
         <article class="project-card glass-surface glass-interactive reveal-item is-visible" data-project-id="${proj.id}" style="--reveal-delay: ${idx * 40}ms;" tabindex="0" role="article">
           <div class="project-media-wrap">
-            <span class="project-live-pill"><span class="project-live-dot" aria-hidden="true"></span><span>CASE STUDY</span></span>
             ${renderProjectArtworkSVG(proj)}
             ${thumbImg}
             <div class="project-hover-hud">
               <span>${hudText}</span>
-              <span style="color: var(--accent-blue); font-weight: 600;">高清详情${countBadge} →</span>
             </div>
           </div>
           <div class="project-body">
@@ -1125,12 +1122,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (kbdHintEl) kbdHintEl.textContent = kbdLabel;
   const cmdDialogKbd = document.getElementById("cmd-dialog-kbd");
   if (cmdDialogKbd) cmdDialogKbd.textContent = kbdLabel;
-
-  // Hero PDF resume export
-  const heroResumeBtn = document.getElementById("btn-hero-resume");
-  if (heroResumeBtn) {
-    heroResumeBtn.addEventListener("click", () => window.print());
-  }
 
   // Command palette ⌘K
   const openCmd = () => {
