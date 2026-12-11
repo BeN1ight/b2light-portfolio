@@ -18,13 +18,13 @@ const B2LIGHT_DATA = {
     },
     {
       range: "2021.09 – 2022.11",
-      copy: "<strong>蔚来汽车 · NIO Power System 产品经理（实习）</strong>：负责加电 App 补能地图/路书/旅程/路径规划（准确率 95%+、筛选 +32%、找站 +25%），并主导能源云 UX、虚拟人及换电大屏落地。",
+      copy: "<strong>蔚来产品经理（实习）</strong>：负责加电 App 补能地图/路书/旅程/路径规划（准确率 95%+、筛选 +32%、找站 +25%），并主导能源云 UX、虚拟人及换电大屏落地。",
       kpi: "准确率 95%+ · 找站 +25%",
       progress: 0.6
     },
     {
       range: "2022.12 – 2025.04",
-      copy: "<strong>京东物流 · 物流科技业务部 产品经理（23届 JDS）</strong>：0→1 完成 5 个系统与 80+ 需求，推进学习平台 AI 接入与营销增长（自营月增用户 +22%、销售额 +56%、转化率 +32%）。",
+      copy: "<strong>京东产品经理（23届 JDS）</strong>：0→1 完成 5 个系统与 80+ 需求，推进学习平台 AI 接入与营销增长（自营月增用户 +22%、销售额 +56%、转化率 +32%）。",
       kpi: "5 个 0→1 系统 · 转化 +32%",
       progress: 0.78
     },
@@ -65,7 +65,7 @@ const B2LIGHT_DATA = {
       ]
     },
     jd: {
-      title: "京东 · 京东物流-规划事业部-物流科技业务部（产品经理 · 23届JDS）",
+      title: "京东 · 产品经理（23届 JDS）",
       period: "2022.12 – 2025.04",
       url: "projects/jd.html",
       items: [
@@ -88,7 +88,7 @@ const B2LIGHT_DATA = {
       ]
     },
     nio: {
-      title: "蔚来 · User & Services - NIO Power System（产品经理 · 实习）",
+      title: "蔚来 · 产品经理（实习）",
       period: "2021.09 – 2022.11",
       url: "projects/nio.html",
       items: [
@@ -936,12 +936,12 @@ function renderCmdResults(query = "") {
       action: () => { openExperienceModal("sohu"); }
     },
     {
-      title: "京东 · 物流科技业务部产研经历",
+      title: "京东 · 产研经历 (23届 JDS)",
       sub: "2022.12–2025.04 · 数字化教学 / 营销增长 / 证书 / 创作平台",
       action: () => { window.location.href = B2LIGHT_DATA.experiences.jd.url; }
     },
     {
-      title: "蔚来 · NIO Power System 产研经历",
+      title: "蔚来 · 产研经历 (实习)",
       sub: "2021.09–2022.11 · 加电 App / 能源云 / 虚拟人 / 换电大屏",
       action: () => { window.location.href = B2LIGHT_DATA.experiences.nio.url; }
     },
