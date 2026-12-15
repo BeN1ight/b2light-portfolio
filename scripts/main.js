@@ -1164,7 +1164,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const cmdDialogKbd = document.getElementById("cmd-dialog-kbd");
   if (cmdDialogKbd) cmdDialogKbd.textContent = kbdLabel;
 
-  // Lightweight 3D parallax tilt for Hero 3D portrait
+  // Smooth fade-in reveal for Hero 3D portrait
+  const heroPortraitImg = document.getElementById("hero-portrait-img");
+  if (heroPortraitImg) {
+    const markPortraitLoaded = () => {
+      heroPortraitImg.classList.add("is-loaded");
+    };
+    if (heroPortraitImg.complete && heroPortraitImg.naturalWidth > 0) {
+      markPortraitLoaded();
+    } else {
+      heroPortraitImg.addEventListener("load", markPortraitLoaded, { once: true });
+      heroPortraitImg.addEventListener("error", markPortraitLoaded, { once: true });
+      setTimeout(markPortraitLoaded, 1500);
+    }
+  }
+
+  // Lightweight rAF-throttled 3D parallax tilt for Hero 3D portrait
   const heroCard = document.getElementById("hero");
   const heroTilt = document.getElementById("hero-visual-tilt");
   const canTilt =
@@ -1174,17 +1189,47 @@ document.addEventListener("DOMContentLoaded", () => {
     window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   if (canTilt) {
-    heroCard.addEventListener("pointermove", (e) => {
-      const rect = heroCard.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    let heroRect = null;
+    let pendingRaf = 0;
+    let latestClientX = 0;
+    let latestClientY = 0;
+
+    const refreshHeroRect = () => {
+      heroRect = heroCard.getBoundingClientRect();
+    };
+
+    const applyTiltFrame = () => {
+      pendingRaf = 0;
+      if (!heroRect || heroRect.width <= 0 || heroRect.height <= 0) return;
+      const nx = ((latestClientX - heroRect.left) / heroRect.width - 0.5) * 2;
+      const ny = ((latestClientY - heroRect.top) / heroRect.height - 0.5) * 2;
       const rotX = (-ny * 4.5).toFixed(2);
       const rotY = (nx * 5.5).toFixed(2);
       const tx = (nx * 6).toFixed(2);
       const ty = (ny * 4).toFixed(2);
       heroTilt.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translate3d(${tx}px, ${ty}px, 0)`;
+    };
+
+    heroCard.addEventListener("pointerenter", refreshHeroRect);
+    window.addEventListener("resize", () => { heroRect = null; }, { passive: true });
+    window.addEventListener("scroll", () => { heroRect = null; }, { passive: true });
+
+    heroCard.addEventListener("pointermove", (e) => {
+      if (!heroRect) refreshHeroRect();
+      latestClientX = e.clientX;
+      latestClientY = e.clientY;
+      heroTilt.classList.add("is-tilting");
+      if (!pendingRaf) {
+        pendingRaf = requestAnimationFrame(applyTiltFrame);
+      }
     });
+
     heroCard.addEventListener("pointerleave", () => {
+      if (pendingRaf) {
+        cancelAnimationFrame(pendingRaf);
+        pendingRaf = 0;
+      }
+      heroTilt.classList.remove("is-tilting");
       heroTilt.style.transform = "";
     });
   }

@@ -10,7 +10,16 @@
     name="description"
     content="B2light 个人官网：现任搜狐产品经理（年度优秀员工），曾任京东（JDS）与蔚来（实习）产品经理。4 年 ToB/ToC 产研经验，华东理工大学工业设计工程硕士，深耕视频版权与差旅系统、数字化教学增长平台、智能补能生态及 AI 应用。"
   />
-  <link rel="stylesheet" href="styles/index.css?v=20261211g" />
+  <link
+    rel="preload"
+    as="image"
+    type="image/webp"
+    href="assets/hero-pm-3d-cartoon.webp?v=20261215a"
+    imagesrcset="assets/hero-pm-3d-cartoon-sm.webp?v=20261215a 480w, assets/hero-pm-3d-cartoon.webp?v=20261215a 768w"
+    imagesizes="(max-width: 768px) 320px, 470px"
+    fetchpriority="high"
+  />
+  <link rel="stylesheet" href="styles/index.css?v=20261215a" />
 </head>
 <body>
   <!-- Ambient Refractive Light Spheres -->
@@ -70,14 +79,23 @@
           <div class="hero-visual-halo" aria-hidden="true"></div>
           <div class="hero-visual-float">
             <div class="hero-visual-tilt" id="hero-visual-tilt">
-              <img
-                src="assets/hero-pm-3d-cartoon.png?v=20261211g"
-                alt="B2light 3D 卡通产品经理形象"
-                class="hero-portrait-img"
-                width="1024"
-                height="976"
-                decoding="async"
-              />
+              <picture class="hero-portrait-picture">
+                <source
+                  type="image/webp"
+                  srcset="assets/hero-pm-3d-cartoon-sm.webp?v=20261215a 480w, assets/hero-pm-3d-cartoon.webp?v=20261215a 768w"
+                  sizes="(max-width: 768px) 320px, 470px"
+                />
+                <img
+                  id="hero-portrait-img"
+                  src="assets/hero-pm-3d-cartoon.png?v=20261215a"
+                  alt="B2light 3D 卡通产品经理形象"
+                  class="hero-portrait-img"
+                  width="768"
+                  height="732"
+                  fetchpriority="high"
+                  decoding="sync"
+                />
+              </picture>
             </div>
           </div>
           <div class="hero-float-chip hero-float-chip--tl" aria-hidden="true">✨ AI &amp; 软硬一体</div>
@@ -460,6 +478,6 @@
 
   <div id="glass-toast" class="glass-toast glass-surface" role="status" aria-live="polite"></div>
 
-  <script src="scripts/main.js?v=20261211g"></script>
+  <script src="scripts/main.js?v=20261215a"></script>
 </body>
 </html>

@@ -136,6 +136,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: -1;
+  contain: strict;
   pointer-events: none;
   overflow: hidden;
   background: radial-gradient(circle at 50% 0%, var(--bg-canvas-alt), var(--bg-canvas) 70%);
@@ -520,6 +521,8 @@ button {
   display: flex;
   flex-direction: column;
   gap: clamp(16px, 2.2vw, 24px);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.06) 0%,
@@ -547,24 +550,23 @@ button {
   perspective: 900px;
 }
 
-/* Layer 0: Multi-layer radial diffused ambient halo */
+/* Layer 0: Multi-layer radial diffused ambient halo (pure gradient, zero blur filter cost) */
 .hero-visual-halo {
   position: absolute;
-  width: 92%;
+  width: 112%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 46% 48%, rgba(59, 130, 246, 0.28) 0%, rgba(59, 130, 246, 0.1) 42%, transparent 72%),
-    radial-gradient(circle at 60% 56%, rgba(139, 92, 246, 0.14) 0%, transparent 64%);
-  filter: blur(60px);
+    radial-gradient(circle at 48% 48%, rgba(59, 130, 246, 0.24) 0%, rgba(59, 130, 246, 0.1) 34%, rgba(59, 130, 246, 0.025) 54%, transparent 68%),
+    radial-gradient(circle at 58% 55%, rgba(139, 92, 246, 0.12) 0%, rgba(139, 92, 246, 0.035) 40%, transparent 68%);
   pointer-events: none;
   z-index: 0;
 }
 
 html:not([data-theme="dark"]) .hero-visual-halo {
   background:
-    radial-gradient(circle at 46% 48%, rgba(59, 130, 246, 0.14) 0%, rgba(59, 130, 246, 0.05) 44%, transparent 72%),
-    radial-gradient(circle at 60% 56%, rgba(139, 92, 246, 0.07) 0%, transparent 64%);
+    radial-gradient(circle at 48% 48%, rgba(59, 130, 246, 0.13) 0%, rgba(59, 130, 246, 0.05) 36%, rgba(59, 130, 246, 0.012) 55%, transparent 68%),
+    radial-gradient(circle at 58% 55%, rgba(139, 92, 246, 0.06) 0%, rgba(139, 92, 246, 0.02) 40%, transparent 68%);
 }
 
 /* Layer 1: Frameless 3D Cartoon Character */
@@ -574,6 +576,7 @@ html:not([data-theme="dark"]) .hero-visual-halo {
   width: 100%;
   display: flex;
   justify-content: center;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -595,19 +598,25 @@ html:not([data-theme="dark"]) .hero-visual-halo {
   position: relative;
   width: 100%;
   max-width: 470px;
+  aspect-ratio: 768 / 732;
   margin: 0 auto -10px;
   transform-style: preserve-3d;
-  transition: transform 0.22s var(--ease-apple);
+  transition: transform 0.32s var(--ease-apple);
   will-change: transform;
-  filter:
-    drop-shadow(0 24px 36px rgba(0, 0, 0, 0.45))
-    drop-shadow(0 8px 18px rgba(59, 130, 246, 0.16));
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.36));
+}
+
+.hero-visual-tilt.is-tilting {
+  transition: none;
 }
 
 html:not([data-theme="dark"]) .hero-visual-tilt {
-  filter:
-    drop-shadow(0 16px 26px rgba(15, 23, 42, 0.14))
-    drop-shadow(0 6px 14px rgba(59, 130, 246, 0.08));
+  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.13));
+}
+
+.hero-portrait-picture {
+  display: block;
+  width: 100%;
 }
 
 .hero-portrait-img {
@@ -623,6 +632,15 @@ html:not([data-theme="dark"]) .hero-visual-tilt {
   user-select: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+}
+
+.js-ready .hero-portrait-img {
+  opacity: 0;
+  transition: opacity 0.28s ease-out;
+}
+
+.js-ready .hero-portrait-img.is-loaded {
+  opacity: 1;
 }
 
 /* Layer 2: Foreground Liquid Glass Floating Pills */
