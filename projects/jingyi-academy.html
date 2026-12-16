@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>鲸益学堂 · 数字化教学平台 | B2light 产品经理作品集</title>
-  <meta name="description" content="从 0 到 1 搭建小程序 / H5 / PC 三端融合数字化教学与商业化平台，串联课程学习、直播、考试与问答主流程，并构建 RBAC 多租户权限架构与全链路营收工具。" />
+  <title>鲸益学堂 · 数字化教学平台 Case Study | B2light 产品经理作品集</title>
+  <meta name="description" content="鲸益学堂（B2B2C 数字化教学与知识付费 SaaS 平台）全流程产品设计与重构 Case Study：覆盖客户分析、体验地图、竞品矩阵、KANO 模型、设计规范、核心链路重构与 PC/移动端全端方案。" />
   <link rel="icon" type="image/jpeg" href="../assets/logo-avatar.jpg" />
   <link rel="apple-touch-icon" href="../assets/logo-avatar.jpg" />
-  <link rel="stylesheet" href="../styles/index.css" />
-  <link rel="stylesheet" href="../styles/detail.css" />
+  <link rel="preload" as="image" type="image/webp" href="../assets/projects/jingyi-academy/ui/hero-phones.webp?v=20261216a" fetchpriority="high" />
+  <link rel="stylesheet" href="../styles/index.css?v=20261215a" />
+  <link rel="stylesheet" href="../styles/detail.css?v=20261216a" />
+  <link rel="stylesheet" href="../styles/case-study.css?v=20261216b" />
 </head>
-<body class="detail-fullscreen-gallery">
+<body class="case-study-page">
   <div class="ambient-backdrop" aria-hidden="true">
     <div class="ambient-orb ambient-orb--one"></div>
     <div class="ambient-orb ambient-orb--two"></div>
@@ -20,7 +22,9 @@
   <header class="detail-nav-shell">
     <nav id="detail-glass-nav" class="detail-nav glass-surface" aria-label="详情页导航">
       <div class="detail-breadcrumbs">
-        <a href="../index.html" class="crumb-pill">← 返回首页</a><a href="jd.html" class="crumb-pill">← 京东产研项目集</a><span class="crumb-current">鲸益学堂 · 数字化教学平台</span>
+        <a href="../index.html" class="crumb-pill">← 返回首页</a>
+        <a href="jd.html" class="crumb-pill">← 京东产研项目集</a>
+        <span class="crumb-current">鲸益学堂 · 数字化教学平台</span>
       </div>
       <div class="nav-actions">
         <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换浅色银白与深空钛金属主题" title="切换外观主题">◐</button>
@@ -30,66 +34,912 @@
       </div>
     </nav>
   </header>
+
   <main class="detail-page-main">
-    <section class="detail-gallery-wrap" aria-label="项目完整高清图集">
-      <div id="detail-gallery" class="detail-gallery detail-gallery--seamless">
-        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 1 页详情图">
-          <img src="../assets/projects/jingyi-academy/01.webp" width="1920" height="1947" alt="鲸益学堂 · 数字化教学平台 — 第 01/19 页" loading="eager" decoding="async" />
-          <span class="plate-index-badge">01 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 2 页详情图">
-          <img src="../assets/projects/jingyi-academy/02.webp" width="1920" height="1665" alt="鲸益学堂 · 数字化教学平台 — 第 02/19 页" loading="eager" decoding="async" />
-          <span class="plate-index-badge">02 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 3 页详情图">
-          <img src="../assets/projects/jingyi-academy/03.webp" width="1920" height="2550" alt="鲸益学堂 · 数字化教学平台 — 第 03/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">03 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 4 页详情图">
-          <img src="../assets/projects/jingyi-academy/04.webp" width="1920" height="2312" alt="鲸益学堂 · 数字化教学平台 — 第 04/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">04 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 5 页详情图">
-          <img src="../assets/projects/jingyi-academy/05.webp" width="1920" height="4696" alt="鲸益学堂 · 数字化教学平台 — 第 05/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">05 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 6 页详情图">
-          <img src="../assets/projects/jingyi-academy/06.webp" width="1920" height="3099" alt="鲸益学堂 · 数字化教学平台 — 第 06/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">06 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 7 页详情图">
-          <img src="../assets/projects/jingyi-academy/07.webp" width="1920" height="3116" alt="鲸益学堂 · 数字化教学平台 — 第 07/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">07 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 8 页详情图">
-          <img src="../assets/projects/jingyi-academy/08.webp" width="1920" height="3323" alt="鲸益学堂 · 数字化教学平台 — 第 08/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">08 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 9 页详情图">
-          <img src="../assets/projects/jingyi-academy/09.webp" width="1920" height="4089" alt="鲸益学堂 · 数字化教学平台 — 第 09/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">09 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 10 页详情图">
-          <img src="../assets/projects/jingyi-academy/10.webp" width="1920" height="4711" alt="鲸益学堂 · 数字化教学平台 — 第 10/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">10 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 11 页详情图">
-          <img src="../assets/projects/jingyi-academy/11.webp" width="1920" height="3851" alt="鲸益学堂 · 数字化教学平台 — 第 11/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">11 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 12 页详情图">
-          <img src="../assets/projects/jingyi-academy/12.webp" width="1920" height="5431" alt="鲸益学堂 · 数字化教学平台 — 第 12/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">12 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 13 页详情图">
-          <img src="../assets/projects/jingyi-academy/13.webp" width="1920" height="5861" alt="鲸益学堂 · 数字化教学平台 — 第 13/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">13 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 14 页详情图">
-          <img src="../assets/projects/jingyi-academy/14.webp" width="1920" height="1094" alt="鲸益学堂 · 数字化教学平台 — 第 14/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">14 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 15 页详情图">
-          <img src="../assets/projects/jingyi-academy/15.webp" width="1920" height="1732" alt="鲸益学堂 · 数字化教学平台 — 第 15/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">15 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 16 页详情图">
-          <img src="../assets/projects/jingyi-academy/16.webp" width="1920" height="3666" alt="鲸益学堂 · 数字化教学平台 — 第 16/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">16 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 17 页详情图">
-          <img src="../assets/projects/jingyi-academy/17.webp" width="1920" height="2737" alt="鲸益学堂 · 数字化教学平台 — 第 17/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">17 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 18 页详情图">
-          <img src="../assets/projects/jingyi-academy/18.webp" width="1920" height="10290" alt="鲸益学堂 · 数字化教学平台 — 第 18/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">18 / 19 · 点击放大</span>
-        </figure>        <figure class="detail-plate" tabindex="0" role="button" aria-label="放大查看第 19 页详情图">
-          <img src="../assets/projects/jingyi-academy/19.webp" width="1920" height="3760" alt="鲸益学堂 · 数字化教学平台 — 第 19/19 页" loading="lazy" decoding="async" />
-          <span class="plate-index-badge">19 / 19 · 点击放大</span>
+    <!-- Hero Showcase (Screen 01 & 02) -->
+    <section class="cs-hero glass-surface" aria-label="项目概览">
+      <div>
+        <div class="cs-brand-row">
+          <div class="cs-brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M5 7.5C5 6.12 6.12 5 7.5 5H18V8.2H8.2C7.54 8.2 7 8.74 7 9.4C7 10.06 7.54 10.6 8.2 10.6H17.5C18.33 10.6 19 11.27 19 12.1V16.5C19 17.88 17.88 19 16.5 19H6V15.8H15.8C16.46 15.8 17 15.26 17 14.6C17 13.94 16.46 13.4 15.8 13.4H7.5C6.12 13.4 5 12.28 5 10.9V7.5Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div class="cs-brand-meta">
+            <span class="cs-platform-pill">PC</span>
+            <span class="cs-platform-pill">H5</span>
+            <span class="cs-platform-pill">微信小程序</span>
+            <span class="detail-badge detail-badge--neutral">2023 – 2024 · SaaS 多租户</span>
+          </div>
+        </div>
+
+        <p class="cs-hero-sub">ONLINE CLASSROOM · CASE STUDY</p>
+        <h1 class="cs-hero-title">鲸益学堂</h1>
+        <p class="cs-hero-lead">
+          鲸益学堂（SaaS，可独立部署），面向体制内外用户，聚焦知识付费、垂类电商及私域运营，致力于为用户带来简洁、高效、个性化的知识付费及实物电商一站式体验，帮助中小教育机构和学习者在 AIGC 时代，轻松享受知识带来的价值。
+        </p>
+
+        <div class="cs-hero-kpis" aria-label="核心发展指标">
+          <div class="cs-kpi-card">
+            <span class="cs-kpi-val">524<span class="cs-kpi-accent">+</span></span>
+            <span class="cs-kpi-label">上架课程</span>
+          </div>
+          <div class="cs-kpi-card">
+            <span class="cs-kpi-val">214</span>
+            <span class="cs-kpi-label">合作高等院校</span>
+          </div>
+          <div class="cs-kpi-card">
+            <span class="cs-kpi-val">16</span>
+            <span class="cs-kpi-label">入驻培训机构</span>
+          </div>
+          <div class="cs-kpi-card">
+            <span class="cs-kpi-val">75<span class="cs-kpi-accent">%</span></span>
+            <span class="cs-kpi-label">直播与 AI 使用率</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-hero-visual">
+        <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看鲸益学堂移动端界面矩阵">
+          <img
+            src="../assets/projects/jingyi-academy/ui/hero-phones.webp?v=20261216a"
+            width="920"
+            height="1438"
+            alt="鲸益学堂移动端核心界面矩阵（首页 / 商品详情 / 学习 / 我的 / 会员）"
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+          />
+          <span class="plate-index-badge">点击放大</span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Sticky Chapter Navigation -->
+    <div class="cs-toc-shell">
+      <nav class="cs-toc-nav" aria-label="章节快速跳转">
+        <a href="#sec-customer" class="cs-toc-link is-active">01 客户与市场</a>
+        <a href="#sec-uxmap" class="cs-toc-link">02 体验地图</a>
+        <a href="#sec-competitor" class="cs-toc-link">03 竞品与架构</a>
+        <a href="#sec-scheme" class="cs-toc-link">04 方案与 KANO</a>
+        <a href="#sec-spec" class="cs-toc-link">05 设计规范</a>
+        <a href="#sec-home" class="cs-toc-link">06 首页设计</a>
+        <a href="#sec-pdp" class="cs-toc-link">07 商详重构</a>
+        <a href="#sec-profile" class="cs-toc-link">08 个人中心</a>
+        <a href="#sec-screens" class="cs-toc-link">09 移动模块 &amp; PC</a>
+      </nav>
+    </div>
+
+    <!-- 01 Customer Analysis & Market Size (Screen 03) -->
+    <section id="sec-customer" class="cs-section glass-surface">
+      <div class="cs-sec-head">
+        <div>
+          <span class="cs-sec-eyebrow">01 / CUSTOMER ANALYSIS</span>
+          <h2 class="cs-sec-title">客户定位与知识付费市场趋势</h2>
+        </div>
+        <p class="cs-sec-desc">从单纯服务高校 ToB 教学扩展至中小培训机构 B2B2C 知识付费 SaaS 生态，承接千亿级增长红利。</p>
+      </div>
+
+      <div class="cs-grid-2">
+        <article class="cs-subcard">
+          <span class="cs-tag-pill">高等院校 · ToB 产教融合</span>
+          <h4>原有 ToB 核心底座</h4>
+          <p>京东物流教育数字化教学平台面向物流、供应链及相关领域企业与院校，提供集教学、培训、实训实践与认证于一体的在线教育服务，依托京东物流真实运营实践输出校园供应链创新人才培养方案。</p>
+          <div class="cs-score-list" aria-label="高等院校客户特征评分">
+            <div class="cs-score-row">
+              <span>政策要求</span>
+              <span class="cs-dots" aria-label="6 分（满分 6 分）"><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i></span>
+            </div>
+            <div class="cs-score-row">
+              <span>信息化建设</span>
+              <span class="cs-dots" aria-label="5 分（满分 6 分）"><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot"></i></span>
+            </div>
+            <div class="cs-score-row">
+              <span>渠道接触</span>
+              <span class="cs-dots" aria-label="5 分（满分 6 分）"><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot"></i></span>
+            </div>
+            <div class="cs-score-row">
+              <span>付费能力</span>
+              <span class="cs-dots" aria-label="6 分（满分 6 分）"><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i><i class="cs-dot is-on"></i></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cs-subcard">
+          <span class="cs-tag-pill">培训机构 · B2B2C SaaS 增长</span>
+          <h4>本次重点拓展新客群</h4>
+          <p>面向中小培训机构的 B2B2C 知识付费 SaaS 平台：支持学员便捷购课、全流程课程学习规划、在线考试与作业提交、问答互动等核心环节，并内置二级课程分销能力，让学习者在分享受益的同时获得额外返佣收益。</p>
+          <div class="cs-grid-2" style="margin-top: 14px; gap: 10px;">
+            <div class="cs-subcard" style="padding: 12px 14px;">
+              <strong style="font-size: 13px; color: var(--jy-red);">闭环学习链路</strong>
+              <p style="font-size: 12.5px; margin-top: 4px;">购课 → 上课/直播 → 日历提醒 → 考试/作业/问答</p>
+            </div>
+            <div class="cs-subcard" style="padding: 12px 14px;">
+              <strong style="font-size: 13px; color: var(--jy-red);">裂变商业营收</strong>
+              <p style="font-size: 12.5px; margin-top: 4px;">拼团 · 限时秒杀 · 会员权益 · 二级分销返佣</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="cs-sub-heading"><span class="cs-sub-dot"></span>2015–2025 中国知识付费市场规模及同比增速预测 <span class="cs-sub-en">/ Interactive SVG Chart</span></h3>
+      <div class="cs-chart-wrap">
+        <div class="cs-chart-header">
+          <span class="cs-chart-title">悬停或点击柱状年份查看精确数值（2024–2025 为预测值）</span>
+          <div class="cs-chart-legend">
+            <span class="cs-legend-item"><i class="cs-legend-swatch" style="background: #e1251b;"></i>市场规模（亿元）</span>
+            <span class="cs-legend-item"><i class="cs-legend-swatch" style="background: #f59e0b; border-radius: 50%;"></i>同比增速</span>
+          </div>
+        </div>
+        <div id="cs-market-tooltip" class="cs-chart-tooltip" aria-live="polite">
+          <strong>2025 年（预测）</strong><br />
+          市场规模：<strong>2808.8 亿元</strong><br />
+          同比增速：<strong>22.3%</strong>
+        </div>
+
+        <svg id="jy-market-svg" class="cs-chart-svg" viewBox="0 0 880 280" role="img" aria-label="2015至2025年中国知识付费市场规模柱状图与同比增速折线图">
+          <!-- Baseline -->
+          <line x1="40" y1="236" x2="850" y2="236" stroke="currentColor" stroke-opacity="0.16" stroke-width="1"/>
+          <!-- Growth Rate Polyline (mapped y scale roughly 40..205) -->
+          <polyline
+            fill="none"
+            stroke="#f59e0b"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            points="146,120 218,108 290,46 362,107 434,138 506,116 578,120 650,124 722,147 794,151"
+          />
+          <!-- Bars + Hit Areas (2015..2025) -->
+          <g class="cs-bar-hit" tabindex="0" data-year="2015" data-scale="15.9" data-growth="—">
+            <rect x="44" y="56" width="60" height="196" fill="transparent"/>
+            <rect class="cs-bar-rect" x="62" y="233" width="24" height="3" rx="2" fill="#e1251b"/>
+            <text x="74" y="226" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="11">15.9</text>
+            <text x="74" y="256" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11.5">2015</text>
+          </g>
+          <g class="cs-bar-hit" tabindex="0" data-year="2016" data-scale="26.5" data-growth="66.7%">
+            <rect x="116" y="56" width="60" height="196" fill="transparent"/>
+            <rect class="cs-bar-rect" x="134" y="232" width="24" height="4" rx="2" fill="#e1251b"/>
+            <circle cx="146" cy="120" r="4" fill="#f59e0b"/>
+            <text x="146" y="109" text-anchor="middle" fill="#f59e0b" font-size="10.5">66.7%</text>
+            <text x="146" y="225" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="11">26.5</text>
+            <text x="146" y="256" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11.5">2016</text>
+          </g>
+          <g class="cs-bar-hit" tabindex="0" data-year="2017" data-scale="49.1" data-growth="85.3%">
+            <rect x="188" y="56" width="60" height="196" fill="transparent"/>
+            <rect class="cs-bar-rect" x="206" y="230" width="24" height="6" rx="2" fill="#e1251b"/>
+            <circle cx="218" cy="108" r="4" fill="#f59e0b"/>
+            <text x="218" y="97" text-anchor="middle" fill="#f59e0b" font-size="10.5">85.3%</text>
+            <text x="218" y="223" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="11">49.1</text>
+            <text x="218" y="256" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11.5">2017</text>
+          </g>
+          <g class="cs-bar-hit" tabindex="0" data-year="2018" data-scale="148.3" data-growth="202.0%">
+            <rect x="260" y="30" width="60" height="222" fill="transparent"/>
+            <rect class="cs-bar-rect" x="278" y="226" width="24" height="10" rx="2" fill="#e1251b"/>
+            <circle cx="290" cy="46" r="4.5" fill="#f59e0b"/>
+            <text x="290" y="34" text-anchor="middle" fill="#f59e0b" font-weight="700" font-size="10.5">202.0%</text>
+            <text x="290" y="219" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="11">148.3</text>
+            <text x="290" y="256" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11.5">2018</text>
+          </g>
+          <g class="cs-bar-hit" tabindex="0" data-year="2019" data-scale="278.0" data-growth="87.5%">
+            <rect x="332" y="56" width="60" height="196" fill="transparent"/>
+            <rect class="cs-bar-rect" x="350" y="220" width="24" height="16" rx="2" fill="#e1251b"/>
+            <circle cx="362" cy="107" r="4" fill="#f59e0b"/>
+            <text x="362" y="96" text-anchor="middle" fill="#f59e0b" font-size="10.5">87.5%</text>
+            <text x="362" y="213" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="11">278.0</text>
+            <text x="362" y="256" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11.5">2019</text>
+          </g>
+          <g class="cs-bar-hit" tabindex="0" data-year="2020" data-scale="392.0" data-growth="41.0%">
+            <rect x="404" y="56" width="60" height="196" fill="transparent"/>
+            <rect class="cs-bar-rect" x="422" y="214" width="24" height="22" rx="2" fill="#e1251b"/>
+            <circle cx="434" cy="138" r="4" fill="#f59e0b"/>
+            <text x="434" y="128" text-anchor="middle" fill="#f59e0b" font-size="10.5">41.0%</text>
+            <text x="434" y="207" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="11">392.0</text>
+            <text x="434" y="256" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11.5">2020</text>
+          </g>
+          <g class="cs-bar-hit" tabindex="0" data-year="2021" data-scale="675.0" data-growth="72.2%">
+            <rect x="476" y="56" width="60" height="196" fill="transparent"/>
+            <rect class="cs-bar-rect" x="494" y="199" width="24" height="37" rx="3" fill="#e1251b"/>
+            <circle cx="506" cy="116" r="4" fill="#f59e0b"/>
+            <text x="506" y="106" text-anchor="middle" fill="#f59e0b" font-size="10.5">72.2%</text>
+            <text x="506" y="192" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="11">675.0</text>
+            <text x="506" y="256" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11.5">2021</text>
+          </g>
+          <g class="cs-bar-hit" tabindex="0" data-year="2022" data-scale="1126.5" data-growth="66.9%">
+            <rect x="548" y="56" width="60" height="196" fill="transparent"/>
+            <rect class="cs-bar-rect" x="566" y="176" width="24" height="60" rx="3" fill="#e1251b"/>
+            <circle cx="578" cy="120" r="4" fill="#f59e0b"/>
+            <text x="578" y="110" text-anchor="middle" fill="#f59e0b" font-size="10.5">66.9%</text>
+            <text x="578" y="169" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="11">1126.5</text>
+            <text x="578" y="256" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11.5">2022</text>
+          </g>
+          <g class="cs-bar-hit" tabindex="0" data-year="2023" data-scale="1802.7" data-growth="60.0%">
+            <rect x="620" y="56" width="60" height="196" fill="transparent"/>
+            <rect class="cs-bar-rect" x="638" y="140" width="24" height="96" rx="3" fill="#e1251b"/>
+            <circle cx="650" cy="124" r="4" fill="#f59e0b"/>
+            <text x="650" y="114" text-anchor="middle" fill="#f59e0b" font-size="10.5">60.0%</text>
+            <text x="650" y="135" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="11">1802.7</text>
+            <text x="650" y="256" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11.5">2023</text>
+          </g>
+          <g class="cs-bar-hit" tabindex="0" data-year="2024" data-scale="2296.6" data-growth="27.4%">
+            <rect x="692" y="56" width="60" height="196" fill="transparent"/>
+            <rect class="cs-bar-rect" x="710" y="114" width="24" height="122" rx="3" fill="#e1251b"/>
+            <circle cx="722" cy="147" r="4" fill="#f59e0b"/>
+            <text x="722" y="137" text-anchor="middle" fill="#f59e0b" font-size="10.5">27.4%</text>
+            <text x="722" y="106" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="11">2296.6</text>
+            <text x="722" y="256" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11.5">2024E</text>
+          </g>
+          <g class="cs-bar-hit" tabindex="0" data-year="2025" data-scale="2808.8" data-growth="22.3%">
+            <rect x="764" y="56" width="60" height="196" fill="transparent"/>
+            <rect class="cs-bar-rect" x="782" y="87" width="24" height="149" rx="3" fill="#e1251b"/>
+            <circle cx="794" cy="151" r="4" fill="#f59e0b"/>
+            <text x="794" y="141" text-anchor="middle" fill="#f59e0b" font-size="10.5">22.3%</text>
+            <text x="794" y="79" text-anchor="middle" fill="currentColor" font-weight="700" font-size="11">2808.8</text>
+            <text x="794" y="256" text-anchor="middle" fill="currentColor" opacity="0.8" font-weight="700" font-size="11.5">2025E</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 02 User Experience Map (Screen 04) -->
+    <section id="sec-uxmap" class="cs-section glass-surface">
+      <div class="cs-sec-head">
+        <div>
+          <span class="cs-sec-eyebrow">02 / USER EXPERIENCE MAP</span>
+          <h2 class="cs-sec-title">全旅程用户体验地图</h2>
+        </div>
+        <p class="cs-sec-desc">从认知到课后复访，拆解 6 个关键阶段的行为、触点与情绪波动，点击表头可聚焦单阶段机会点。</p>
+      </div>
+
+      <div class="cs-uxmap-scroll">
+        <div class="cs-uxmap-grid" role="region" aria-label="6阶段用户体验地图">
+          <!-- Row 1: Stages -->
+          <div class="cs-ux-axis">阶段</div>
+          <button type="button" class="cs-ux-stage-btn" data-stage="1" aria-pressed="true">1. 了解学堂</button>
+          <button type="button" class="cs-ux-stage-btn" data-stage="2" aria-pressed="false">2. 寻找课程</button>
+          <button type="button" class="cs-ux-stage-btn" data-stage="3" aria-pressed="false">3. 选择课程</button>
+          <button type="button" class="cs-ux-stage-btn" data-stage="4" aria-pressed="false">4. 购买课程</button>
+          <button type="button" class="cs-ux-stage-btn" data-stage="5" aria-pressed="false">5. 开始上课</button>
+          <button type="button" class="cs-ux-stage-btn" data-stage="6" aria-pressed="false">6. 课后学习</button>
+
+          <!-- Row 2: Behaviors -->
+          <div class="cs-ux-axis">行为</div>
+          <div class="cs-ux-cell is-stage-active" data-stage="1">询问朋友推荐、同类产品对比了解</div>
+          <div class="cs-ux-cell" data-stage="2">浏览首页推荐、搜索目标课程</div>
+          <div class="cs-ux-cell" data-stage="3">进入商详页、横向对比同类课程</div>
+          <div class="cs-ux-cell" data-stage="4">确认课程价格与权益信息并完成付款</div>
+          <div class="cs-ux-cell" data-stage="5">进入课程表选择已购课程开始学习</div>
+          <div class="cs-ux-cell" data-stage="6">进入学习历史回溯、继续上次进度</div>
+
+          <!-- Row 3: Touchpoints -->
+          <div class="cs-ux-axis">触点</div>
+          <div class="cs-ux-cell is-stage-active" data-stage="1">微信小程序分享卡片</div>
+          <div class="cs-ux-cell" data-stage="2">首页、搜索框、栏目分类</div>
+          <div class="cs-ux-cell" data-stage="3">课程封面、商品详情页</div>
+          <div class="cs-ux-cell" data-stage="4">订单确认页、微信收银台</div>
+          <div class="cs-ux-cell" data-stage="5">学习 Tab、课程表、我的</div>
+          <div class="cs-ux-cell" data-stage="6">学习历史、课程表、我的</div>
+
+          <!-- Row 4: Thoughts -->
+          <div class="cs-ux-axis">想法痛点</div>
+          <div class="cs-ux-cell is-stage-active" data-stage="1">“背靠大厂平台应该没问题，但首页看起来不太显眼”</div>
+          <div class="cs-ux-cell" data-stage="2">“首页分类入口不够明显，找课路径偏长”</div>
+          <div class="cs-ux-cell" data-stage="3">“详情与目录混排在一起，大段文字阅读吃力”</div>
+          <div class="cs-ux-cell" data-stage="4">“找不到客服咨询入口，优惠规则难以一眼确认”</div>
+          <div class="cs-ux-cell" data-stage="5">“课程表较方便，但容易忘记上次学到第几节”</div>
+          <div class="cs-ux-cell" data-stage="6">“遇到问题在哪提问？资料与作业入口太深”</div>
+
+          <!-- Row 5: Emotion Curve -->
+          <div class="cs-ux-axis">情感态势</div>
+          <div class="cs-ux-cell is-stage-active" data-stage="1">😊 期待 → 😐 平缓</div>
+          <div class="cs-ux-cell" data-stage="2">😕 寻找受阻（波谷）</div>
+          <div class="cs-ux-cell" data-stage="3">😊 发现好课 → 😐 阅读疲劳</div>
+          <div class="cs-ux-cell" data-stage="4">😣 决策犹豫（低谷）</div>
+          <div class="cs-ux-cell" data-stage="5">😊 上课顺畅 → 😕 续学中断</div>
+          <div class="cs-ux-cell" data-stage="6">😣 课后反馈缺失（波谷）</div>
+
+          <!-- Row 6: Opportunities -->
+          <div class="cs-ux-axis">机会点</div>
+          <div class="cs-ux-cell cs-ux-opp is-stage-active" data-stage="1">增强品牌视觉形象，提升信任背书</div>
+          <div class="cs-ux-cell cs-ux-opp" data-stage="2">升级首页视觉层级、金刚区与分类曝光</div>
+          <div class="cs-ux-cell cs-ux-opp" data-stage="3">将简介/目录重构为双 Tab 结构</div>
+          <div class="cs-ux-cell cs-ux-opp" data-stage="4">吸底固定客服/收藏/购课操作条与优惠信息</div>
+          <div class="cs-ux-cell cs-ux-opp" data-stage="5">首屏提供「上次学到」快捷续学浮条</div>
+          <div class="cs-ux-cell cs-ux-opp" data-stage="6">完善作业、考试、问答课后学习闭环</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Competitive Analysis & Platform Architecture (Screen 05) -->
+    <section id="sec-competitor" class="cs-section glass-surface">
+      <div class="cs-sec-head">
+        <div>
+          <span class="cs-sec-eyebrow">03 / COMPETITIVE ANALYSIS</span>
+          <h2 class="cs-sec-title">竞品能力对比与平台四支柱架构</h2>
+        </div>
+        <p class="cs-sec-desc">横向评估 4 家主流知识付费平台 11 项核心能力单元，提炼最适配自身业务基因的产品形态与底座架构。</p>
+      </div>
+
+      <div class="cs-table-wrap">
+        <table class="cs-comp-table">
+          <thead>
+            <tr>
+              <th>能力单元</th>
+              <th>荔枝微课</th>
+              <th>小鹅通</th>
+              <th>有赞</th>
+              <th>海豚知道</th>
+              <th class="is-highlight">鲸益学堂（借鉴落地）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>课程学习</td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td class="is-highlight"><span class="cs-check-dot"></span></td></tr>
+            <tr><td>课程直播</td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td class="is-highlight"><span class="cs-check-dot"></span></td></tr>
+            <tr><td>学习日历</td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-empty"></span></td><td class="is-highlight"><span class="cs-check-dot"></span></td></tr>
+            <tr><td>分班建群</td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-empty"></span></td><td class="is-highlight"><span class="cs-check-dot"></span></td></tr>
+            <tr><td>商品详情页</td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td class="is-highlight"><span class="cs-check-dot"></span></td></tr>
+            <tr><td>课程榜单</td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-empty"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td class="is-highlight"><span class="cs-check-dot"></span></td></tr>
+            <tr><td>作业 / 考试 / 问答</td><td><span class="cs-check-empty"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-empty"></span></td><td class="is-highlight"><span class="cs-check-dot"></span></td></tr>
+            <tr><td>积分 / 勋章</td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-empty"></span></td><td class="is-highlight"><span class="cs-check-dot"></span></td></tr>
+            <tr><td>拼团 / 秒杀 / 折扣</td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td class="is-highlight"><span class="cs-check-dot"></span></td></tr>
+            <tr><td>会员体系</td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-empty"></span></td><td class="is-highlight"><span class="cs-check-dot"></span></td></tr>
+            <tr><td>分销返佣</td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td><span class="cs-check-dot"></span></td><td class="is-highlight"><span class="cs-check-dot"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="cs-sub-heading"><span class="cs-sub-dot"></span>竞品分析结论总结 <span class="cs-sub-en">/ Summary &amp; Architecture</span></h3>
+      <div class="cs-grid-2">
+        <article class="cs-subcard">
+          <span class="cs-pillar-num">01</span>
+          <h4>产品形态</h4>
+          <p>以<strong>微信小程序</strong>作为核心高频入口，满足无需下载即点即学；同步建设 <strong>H5 页面与 PC 端</strong>作为长文/考试/机构管理辅助端，提升跨场景覆盖率与操作效率。</p>
+        </article>
+        <article class="cs-subcard">
+          <span class="cs-pillar-num">02</span>
+          <h4>业务域矩阵</h4>
+          <p>覆盖<strong>知识付费、私域运营与裂变分销</strong>三大业务域，串联购课学习、问答考试、错题收藏，并通过课程分销、二级分销商激励以及拼团、折扣、秒杀驱动增长与收益提现。</p>
+        </article>
+        <article class="cs-subcard">
+          <span class="cs-pillar-num">03</span>
+          <h4>中台能力</h4>
+          <p>依托<strong>资源中台、数据仓库、AI 中台、直播中台、交付工作台与用户中心</strong>构建，保障海量音视频资源调度、数据经营归因与大模型 AI 助教能力落地。</p>
+        </article>
+        <article class="cs-subcard">
+          <span class="cs-pillar-num">04</span>
+          <h4>技术底座能力</h4>
+          <p>包含<strong>RBAC 账号权限管理、OSS 存储、视频转码、消息触达、聚合收银台、OP 及 SaaS 工厂、异构云部署与风控管理</strong>，保障多租户隔离安全与高可用性。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 Construction Scheme, Keywords & KANO (Screen 06 & 07) -->
+    <section id="sec-scheme" class="cs-section glass-surface">
+      <div class="cs-sec-head">
+        <div>
+          <span class="cs-sec-eyebrow">04 / CONSTRUCTION SCHEME &amp; KANO</span>
+          <h2 class="cs-sec-title">四层建设方案、设计关键词与 KANO 优先级模型</h2>
+        </div>
+        <p class="cs-sec-desc">按 UX 五要素重塑产品/表现/结构/框架四层设计，并用 KANO 模型精准定义功能迭代排期。</p>
+      </div>
+
+      <h3 class="cs-sub-heading"><span class="cs-sub-dot"></span>产品建设方案 <span class="cs-sub-en">/ Product Design</span></h3>
+      <div class="cs-grid-2">
+        <article class="cs-subcard">
+          <span class="cs-tag-pill">产品层</span>
+          <h4>商业模式与教务能力双升级</h4>
+          <p>新增知识付费、私域运营和裂变分销，支持拼团折扣等商业玩法与收益提现，同时无缝融合课程、考试、作业与问答能力。</p>
+        </article>
+        <article class="cs-subcard">
+          <span class="cs-tag-pill">表现层</span>
+          <h4>现代化 UI 与跨端响应式体验</h4>
+          <p>采用轻盈高对比界面设计，适配小程序、H5 与 PC 平台，优化信息架构与导航层级，通过用户反馈持续迭代交互细节。</p>
+        </article>
+        <article class="cs-subcard">
+          <span class="cs-tag-pill">结构层</span>
+          <h4>微服务与多租户数据隔离</h4>
+          <p>引入微服务架构提升扩展性，优化数据层保障交易与学习数据安全一致性，支撑多租户复杂经营分析与业务增长需求。</p>
+        </article>
+        <article class="cs-subcard">
+          <span class="cs-tag-pill">框架层</span>
+          <h4>三大中台高效赋能全链路</h4>
+          <p>整合资源、AI 与直播中台及统一用户体系，大幅缩短从需求到上线的交付周期，快速响应 SaaS 客户定制与市场变化。</p>
+        </article>
+      </div>
+
+      <h3 class="cs-sub-heading"><span class="cs-sub-dot"></span>设计关键词 <span class="cs-sub-en">/ Design Keywords</span></h3>
+      <div class="cs-grid-3">
+        <div class="cs-keyword-card cs-keyword-card--vitality">
+          <h4>活力</h4>
+          <span>VITALITY · 轻快动感</span>
+        </div>
+        <div class="cs-keyword-card cs-keyword-card--pro">
+          <h4>专业</h4>
+          <span>PROFESSIONAL · 严谨可信</span>
+        </div>
+        <div class="cs-keyword-card cs-keyword-card--eff">
+          <h4>高效</h4>
+          <span>EFFICIENCY · 直达结果</span>
+        </div>
+      </div>
+
+      <h3 class="cs-sub-heading"><span class="cs-sub-dot"></span>KANO 模型功能分级 <span class="cs-sub-en">/ Prioritization</span></h3>
+      <div class="cs-grid-2">
+        <article class="cs-kano-card">
+          <h4 class="cs-kano-en">Must-be Quality</h4>
+          <p class="cs-kano-zh">必备型需求 · P0 优先级</p>
+          <p class="cs-kano-features">• 课程学习、作业 / 考试 / 问答</p>
+          <p class="cs-kano-desc">用户对学习平台的基本期待，必须高稳定、零门槛满足才能避免基本体验流失。</p>
+        </article>
+        <article class="cs-kano-card cs-kano-card--perf">
+          <h4 class="cs-kano-en">Performance Quality</h4>
+          <p class="cs-kano-zh">期望型需求 · P1 优先级</p>
+          <p class="cs-kano-features">• 课程直播、学习日历、分班建群</p>
+          <p class="cs-kano-desc">做到位能够显著拉升学员留存率与完课率，应重点打磨日历提醒与直播流畅度。</p>
+        </article>
+        <article class="cs-kano-card cs-kano-card--attr">
+          <h4 class="cs-kano-en">Attractive Quality</h4>
+          <p class="cs-kano-zh">魅力型需求 · P1 商业惊喜</p>
+          <p class="cs-kano-features">• 积分 / 勋章、拼购、会员、分销</p>
+          <p class="cs-kano-desc">超出用户常规预期的惊喜点，以激励与社交裂变大幅撬动转化率与客单价增长。</p>
+        </article>
+        <article class="cs-kano-card cs-kano-card--indiff">
+          <h4 class="cs-kano-en">Indifferent Quality</h4>
+          <p class="cs-kano-zh">无差异型需求 · P2 轻量补充</p>
+          <p class="cs-kano-features">• 课程榜单</p>
+          <p class="cs-kano-desc">资源充裕时作为运营抓手提供辅助决策参考，保持轻量化呈现。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 Design Specifications (Screen 08) -->
+    <section id="sec-spec" class="cs-section glass-surface">
+      <div class="cs-sec-head">
+        <div>
+          <span class="cs-sec-eyebrow">05 / DESIGN SPECIFICATIONS</span>
+          <h2 class="cs-sec-title">色彩系统与标准化组件规范</h2>
+        </div>
+        <p class="cs-sec-desc">确立 PC &amp; 移动端统一设计语言（累计落地 115 项设计规范、257 张 VI 视觉），点击下方色卡可直接复制 HEX 色值。</p>
+      </div>
+
+      <h3 class="cs-sub-heading"><span class="cs-sub-dot"></span>主色与功能辅助色 <span class="cs-sub-en">/ Click to Copy</span></h3>
+      <div class="cs-swatch-grid">
+        <button type="button" class="cs-swatch-btn" style="background: #E1251B;" data-copy-hex="#E1251B">
+          <span class="cs-swatch-role">JD 产品主题红</span>
+          <span class="cs-swatch-hex">#E1251B</span>
+        </button>
+        <button type="button" class="cs-swatch-btn" style="background: #0075C9;" data-copy-hex="#0075C9">
+          <span class="cs-swatch-role">辅助色 · 提示词</span>
+          <span class="cs-swatch-hex">#0075C9</span>
+        </button>
+        <button type="button" class="cs-swatch-btn" style="background: #F88D28;" data-copy-hex="#F88D28">
+          <span class="cs-swatch-role">辅助色 · 警告态</span>
+          <span class="cs-swatch-hex">#F88D28</span>
+        </button>
+        <button type="button" class="cs-swatch-btn" style="background: #00A142;" data-copy-hex="#00A142">
+          <span class="cs-swatch-role">辅助色 · 成功态</span>
+          <span class="cs-swatch-hex">#00A142</span>
+        </button>
+      </div>
+
+      <h3 class="cs-sub-heading"><span class="cs-sub-dot"></span>四级文字层级中性色 <span class="cs-sub-en">/ Neutral Scale</span></h3>
+      <div class="cs-swatch-grid">
+        <button type="button" class="cs-swatch-btn" style="background: #242629;" data-copy-hex="#242629">
+          <span class="cs-swatch-role">一级主标题</span>
+          <span class="cs-swatch-hex">#242629</span>
+        </button>
+        <button type="button" class="cs-swatch-btn" style="background: #54565A;" data-copy-hex="#54565A">
+          <span class="cs-swatch-role">二级正文文案</span>
+          <span class="cs-swatch-hex">#54565A</span>
+        </button>
+        <button type="button" class="cs-swatch-btn is-light-swatch" style="background: #B1B1B1;" data-copy-hex="#B1B1B1">
+          <span class="cs-swatch-role">三级辅助说明</span>
+          <span class="cs-swatch-hex">#B1B1B1</span>
+        </button>
+        <button type="button" class="cs-swatch-btn is-light-swatch" style="background: #EDEDED;" data-copy-hex="#EDEDED">
+          <span class="cs-swatch-role">分割线 / 浅底</span>
+          <span class="cs-swatch-hex">#EDEDED</span>
+        </button>
+      </div>
+
+      <h3 class="cs-sub-heading"><span class="cs-sub-dot"></span>核心业务组件体系 <span class="cs-sub-en">/ Component Library</span></h3>
+      <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看营销卡片、评价、会员卡与订单状态组件规范">
+        <img
+          src="../assets/projects/jingyi-academy/ui/spec-components.webp?v=20261216a"
+          width="1080"
+          height="920"
+          alt="标准化业务组件体系（拼团倒计时卡、分销订单卡、课程秒杀卡、社区图文评价、会员卡片、我的订单状态）"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="plate-index-badge">点击放大</span>
+      </figure>
+    </section>
+
+    <!-- 06 Home Page Design & 4W Scenario (Screen 09, 10, 11) -->
+    <section id="sec-home" class="cs-section glass-surface">
+      <div class="cs-sec-head">
+        <div>
+          <span class="cs-sec-eyebrow">06 / HOME PAGE DESIGN</span>
+          <h2 class="cs-sec-title">首页架构设计、头部方案评估与 4W 智能续学场景</h2>
+        </div>
+        <p class="cs-sec-desc">运用十字交叉法重排首页功能权重，在首屏清晰承载导航、营销分发与「上次学到」续学闭环。</p>
+      </div>
+
+      <div class="cs-grid-2">
+        <div class="cs-subcard">
+          <h4>首页功能十字交叉法四象限</h4>
+          <p style="margin-bottom: 12px;">以<strong>用户使用频率（横轴）</strong> × <strong>用户关注度（纵轴）</strong>对 8 项首页要素定量落位：</p>
+          <svg viewBox="0 0 460 280" class="cs-chart-svg" role="img" aria-label="首页功能十字交叉法四象限图">
+            <rect x="64" y="28" width="332" height="220" rx="14" fill="currentColor" fill-opacity="0.04"/>
+            <line x1="230" y1="28" x2="230" y2="248" stroke="#e1251b" stroke-opacity="0.45" stroke-width="1.5"/>
+            <line x1="64" y1="138" x2="396" y2="138" stroke="#e1251b" stroke-opacity="0.45" stroke-width="1.5"/>
+            <text x="230" y="18" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="11.5">用户关注度高 ↑</text>
+            <text x="230" y="268" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11.5">用户关注度低 ↓</text>
+            <text x="32" y="142" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11">频次低</text>
+            <text x="428" y="142" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="11">频次高</text>
+            <!-- Top Right: High Freq + High Focus -->
+            <rect x="285" y="44" width="84" height="26" rx="13" fill="rgba(225,37,27,0.16)" stroke="#e1251b"/>
+            <text x="327" y="61" text-anchor="middle" fill="#ff6b63" font-size="12" font-weight="700">精选直播</text>
+            <rect x="255" y="78" width="76" height="26" rx="13" fill="rgba(225,37,27,0.16)" stroke="#e1251b"/>
+            <text x="293" y="95" text-anchor="middle" fill="#ff6b63" font-size="12" font-weight="700">Banner</text>
+            <rect x="304" y="106" width="84" height="26" rx="13" fill="rgba(225,37,27,0.16)" stroke="#e1251b"/>
+            <text x="346" y="123" text-anchor="middle" fill="#ff6b63" font-size="12" font-weight="700">课程榜单</text>
+            <!-- Top Left -->
+            <rect x="132" y="48" width="84" height="26" rx="13" fill="rgba(225,37,27,0.1)" stroke="#e1251b" stroke-opacity="0.7"/>
+            <text x="174" y="65" text-anchor="middle" fill="currentColor" font-size="12">课程频道</text>
+            <rect x="90" y="92" width="76" height="26" rx="13" fill="rgba(225,37,27,0.1)" stroke="#e1251b" stroke-opacity="0.7"/>
+            <text x="128" y="109" text-anchor="middle" fill="currentColor" font-size="12">选项卡</text>
+            <!-- Bottom Left & Right -->
+            <rect x="122" y="190" width="84" height="26" rx="13" fill="rgba(128,128,138,0.14)" stroke="currentColor" stroke-opacity="0.3"/>
+            <text x="164" y="207" text-anchor="middle" fill="currentColor" font-size="12">租户切换</text>
+            <rect x="240" y="156" width="84" height="26" rx="13" fill="rgba(225,37,27,0.1)" stroke="#e1251b" stroke-opacity="0.7"/>
+            <text x="282" y="173" text-anchor="middle" fill="currentColor" font-size="12">课程栏目</text>
+            <rect x="300" y="196" width="76" height="26" rx="13" fill="rgba(225,37,27,0.16)" stroke="#e1251b"/>
+            <text x="338" y="213" text-anchor="middle" fill="#ff6b63" font-size="12" font-weight="700">搜索框</text>
+          </svg>
+        </div>
+
+        <div class="cs-layout-list">
+          <div class="cs-layout-item">
+            <strong>01 · 头部区域（非通栏轻量化）</strong>
+            <p>顶部搜索与频道采用留白非通栏设计，提升下方金刚区视觉层级，右侧固定租户切换按钮应对多机构场景。</p>
+          </div>
+          <div class="cs-layout-item">
+            <strong>02 · 流量分发（Banner + 五宫格金刚区）</strong>
+            <p>集中放置主 Banner 与店长推荐 / 爆款 / 专题活动金刚区，显著缩短用户进入二级专题页的点击路径。</p>
+          </div>
+          <div class="cs-layout-item">
+            <strong>03 · 课程展示（精选畅销榜 + 精选直播）</strong>
+            <p>结合销量/点击量动态排序畅销榜并支持管理员置顶，并支持微信小程序订阅消息提醒未开播的预约直播课。</p>
+          </div>
+          <div class="cs-layout-item">
+            <strong>04 · 课程栏目（分组瀑布流浏览）</strong>
+            <p>将海量课程按专业与主题分组，以简洁瀑布流栏目呈现，方便机构运营与学员快速扫读筛选。</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="cs-sub-heading"><span class="cs-sub-dot"></span>头部方案评估 &amp; 首页全貌 <span class="cs-sub-en">/ A/B Evaluation</span></h3>
+      <div class="cs-grid-2">
+        <div class="cs-ab-card is-winner">
+          <span class="cs-ab-badge">✓ 采纳方案 · 浅灰呼吸头</span>
+          <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看首页头部采纳方案">
+            <img src="../assets/projects/jingyi-academy/ui/home-header-a.webp?v=20261216a" width="620" height="660" alt="首页头部采纳方案：浅灰渐变保留品牌呼吸感并突出金刚区与主 Banner" loading="lazy" decoding="async" />
+            <span class="plate-index-badge">点击放大</span>
+          </figure>
+          <p style="margin:0; font-size: 13.5px; color: var(--text-secondary);">通过品牌感、主功能层级与呼吸感三维综合评估，轻盈灰底保留主视觉聚焦度，不与大红 Banner 争抢视觉重心。</p>
+        </div>
+        <div class="cs-ab-card">
+          <span class="cs-ab-badge">备选方案 · 全粉底色头</span>
+          <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看首页头部备选方案">
+            <img src="../assets/projects/jingyi-academy/ui/home-header-b.webp?v=20261216a" width="620" height="660" alt="首页头部备选方案：全幅浅红底色对比，呼吸感略弱于采纳稿" loading="lazy" decoding="async" />
+            <span class="plate-index-badge">点击放大</span>
+          </figure>
+          <p style="margin:0; font-size: 13.5px; color: var(--text-secondary);">暖色调氛围强，但顶部与主 Banner、榜单连续色块叠加容易压低呼吸感与搜索栏识别度。</p>
+        </div>
+      </div>
+
+      <div class="cs-grid-2" style="margin-top: 16px;">
+        <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看首页上半屏（金刚区与畅销榜）">
+          <img src="../assets/projects/jingyi-academy/ui/home-screen-top.webp?v=20261216a" width="560" height="1160" alt="鲸益学堂首页上半屏：搜索频道、主 Banner、金刚区与精品畅销榜 TOP3" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">点击放大</span>
+          <figcaption class="cs-fig-caption">首页上半屏：搜索 + 推荐频道 + 金刚区 + 精品畅销榜（销量与运营置顶双驱动）</figcaption>
+        </figure>
+        <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看首页下半屏（精选直播与技能提升栏目）">
+          <img src="../assets/projects/jingyi-academy/ui/home-screen-bottom.webp?v=20261216a" width="560" height="1160" alt="鲸益学堂首页下半屏：精选直播预约与技能提升分组栏目" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">点击放大</span>
+          <figcaption class="cs-fig-caption">首页下半屏：精选直播（支持微信订阅开播提醒）+ 结构化技能提升课程栏目</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="cs-sub-heading"><span class="cs-sub-dot"></span>4W 智能场景分析：破解「忘记上次学到哪」痛点 <span class="cs-sub-en">/ Interactive Demo</span></h3>
+      <div class="cs-4w-strip">
+        <div class="cs-4w-item"><span class="cs-4w-key">WHO</span><span class="cs-4w-val">王女士（职场/学生）</span></div>
+        <div class="cs-4w-item"><span class="cs-4w-key">WHERE</span><span class="cs-4w-val">在家中碎片化学习</span></div>
+        <div class="cs-4w-item"><span class="cs-4w-key">WHEN</span><span class="cs-4w-val">下午四点重新打开 App</span></div>
+        <div class="cs-4w-item"><span class="cs-4w-key">WHAT</span><span class="cs-4w-val">期望一键继续上次课程</span></div>
+      </div>
+
+      <div class="cs-resume-demo-box">
+        <div>
+          <strong style="font-size: 14px;">解决方案：Tab 栏上方浮现 5 秒「最近学习」快捷入口，5 秒后自动优雅隐去</strong>
+          <p id="cs-resume-status" style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-tertiary);">点击右侧按钮体验 5 秒自动收起交互节奏</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+          <div id="cs-resume-toast" class="cs-resume-toast" aria-live="polite">
+            <span>上次学到：<strong>程序员的 AI 大模型进阶之旅…</strong></span>
+            <span class="cs-resume-cta">继续学习 ›</span>
+            <div id="cs-resume-bar" class="cs-resume-bar"></div>
+          </div>
+          <button type="button" id="btn-replay-resume-toast" class="btn-secondary-glass" style="height: 36px; font-size: 12.5px;">重播 5s 浮条演示</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Product Detail Page Redesign (Screen 12 & 13) -->
+    <section id="sec-pdp" class="cs-section glass-surface">
+      <div class="cs-sec-head">
+        <div>
+          <span class="cs-sec-eyebrow">07 / DETAILS PAGE REDESIGN</span>
+          <h2 class="cs-sec-title">商品详情页重构：阅读路径重塑与转化闭环</h2>
+        </div>
+        <p class="cs-sec-desc">从“信息混乱、缺乏信任背书”重构为“首屏促转 + 介绍/目录双 Tab 分流 + 营销插件组合拳”。</p>
+      </div>
+
+      <div class="cs-grid-2">
+        <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看重构前旧版商品详情页诊断">
+          <img src="../assets/projects/jingyi-academy/ui/detail-before.webp?v=20261216a" width="530" height="1140" alt="重构前旧版商品详情页：文字冗长堆积、缺少价格折扣与评价背书" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">点击放大</span>
+          <figcaption class="cs-fig-caption">重构前问题原稿：信息流平铺无优先级，购买转化缺乏临门推力</figcaption>
+        </figure>
+
+        <div class="cs-layout-list">
+          <div class="cs-layout-item">
+            <strong>痛点 1 · 查找信息效率低</strong>
+            <p>原版排布不符合用户决策心理，课程封面、正文介绍与目录垂直混杂，阅读路径混乱。</p>
+          </div>
+          <div class="cs-layout-item">
+            <strong>痛点 2 · 页面统一性低</strong>
+            <p>图标、标签规格与全站组件库不统一，页面视觉杂乱，无法快速提取核心卖点与期次。</p>
+          </div>
+          <div class="cs-layout-item">
+            <strong>痛点 3 · 用户信任度低</strong>
+            <p>缺少讲师资质卡片、开团动态与真实学员评价，访客难以迅速建立信任并下单。</p>
+          </div>
+          <div class="cs-subcard">
+            <span class="cs-tag-pill">设计推导与双身份分流</span>
+            <div class="cs-flow-row" style="margin-bottom: 12px;">
+              <span class="cs-flow-node cs-flow-node--main">优化阅读路径提升转化</span>
+              <span class="cs-flow-arrow">→</span>
+              <span class="cs-flow-node">重排优先级 / 十字交叉法</span>
+              <span class="cs-flow-arrow">→</span>
+              <span class="cs-flow-node">双 Tab 整合 + 卖点标签化</span>
+            </div>
+            <p><strong>未购买用户：</strong>更关心课程质量与口碑，优先渲染沉浸式简介、试看与评价；<br /><strong>已购买用户：</strong>聚焦开课进度与服务，直接前置并提高课程目录权重。</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="cs-sub-heading"><span class="cs-sub-dot"></span>重构后商详方案分段拆解 <span class="cs-sub-en">/ Interactive Tabs</span></h3>
+      <div id="pdp-tabs" class="cs-tabs" role="tablist" data-cs-tablist aria-label="商品详情页重构方案切换">
+        <button type="button" id="tab-pdp-1" class="cs-tab-btn" role="tab" aria-selected="true" aria-controls="panel-pdp-1">01 首屏认知与促销条</button>
+        <button type="button" id="tab-pdp-2" class="cs-tab-btn" role="tab" aria-selected="false" aria-controls="panel-pdp-2">02 详情/目录双 Tab 与评价</button>
+        <button type="button" id="tab-pdp-3" class="cs-tab-btn" role="tab" aria-selected="false" aria-controls="panel-pdp-3">03 拼团 / 秒杀 / 折扣营销</button>
+      </div>
+
+      <div id="panel-pdp-1" class="cs-tab-panel" role="tabpanel" aria-labelledby="tab-pdp-1">
+        <div class="cs-grid-2">
+          <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看重构后商详首屏">
+            <img src="../assets/projects/jingyi-academy/ui/detail-top-screen.webp?v=20261216a" width="465" height="1005" alt="重构后商详页首屏：大图封⾯、限时优惠横幅、课程标签、双 Tab 切换与吸底购买栏" loading="lazy" decoding="async" />
+            <span class="plate-index-badge">点击放大</span>
+          </figure>
+          <div class="cs-layout-list">
+            <div class="cs-layout-item"><strong>建立认知</strong><p>顶部以 16:9 清晰封面建立视觉锚点，紧邻标题列出分类标签、更新期数与分享入口，迅速构建第一印象。</p></div>
+            <div class="cs-layout-item"><strong>双 Tab 降噪分流</strong><p>通过「课程介绍 / 内容列表（可试看）」双 Tab 隔离文字介绍与章节目录，显著降低单屏压迫感。</p></div>
+            <div class="cs-layout-item"><strong>吸底促销转化栏</strong><p>底部常驻收藏、客服咨询与高对比红色主购买 CTA，随时响应决策冲动，完成“浏览 → 成交”闭环。</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-pdp-2" class="cs-tab-panel" role="tabpanel" aria-labelledby="tab-pdp-2" hidden>
+        <div class="cs-grid-2">
+          <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看重构后商详长页完整信息流">
+            <img src="../assets/projects/jingyi-academy/ui/detail-long-screen.webp?v=20261216a" width="505" height="2770" alt="重构后商详长页完整结构：讲师简介、图文课程介绍、可试看章节目录与真实学员评价" loading="lazy" decoding="async" />
+            <span class="plate-index-badge">点击放大</span>
+          </figure>
+          <div class="cs-layout-list">
+            <div class="cs-layout-item"><strong>讲师资质与图文简介</strong><p>清晰展示授课名师头像及背景介绍，图文混排呈现核心大纲价值，缩短用户理解成本。</p></div>
+            <div class="cs-layout-item"><strong>内容列表与免费试看</strong><p>清晰区分直播回放、正在直播、音频及文档资料类型，并提供高亮「试看」标签激发试听意愿。</p></div>
+            <div class="cs-layout-item"><strong>课程评价 &amp; 购买须知</strong><p>展示会员身份与真实五星图文评语，补充机构归属与售后服务须知，打消付款顾虑。</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-pdp-3" class="cs-tab-panel" role="tabpanel" aria-labelledby="tab-pdp-3" hidden>
+        <div class="cs-grid-2">
+          <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看拼团秒杀折扣营销组件实战界面">
+            <img src="../assets/projects/jingyi-academy/ui/detail-promo-screen.webp?v=20261216a" width="465" height="1005" alt="商详页营销活动：限时秒杀、限时折扣与好友拼团正在参团实时卡片" loading="lazy" decoding="async" />
+            <span class="plate-index-badge">点击放大</span>
+          </figure>
+          <div class="cs-layout-list">
+            <div class="cs-layout-item"><strong>三大动态营销横幅</strong><p>于标题上方抢占黄金视觉区：<strong>限时秒杀</strong>制造紧迫倒计时，<strong>限时拼团</strong>激励好友拉新成团，<strong>限时折扣</strong>直击价格敏感客群。</p></div>
+            <div class="cs-layout-item"><strong>实时参团列表</strong><p>页面中段实时展示正在拼团的用户头像、剩余人数与倒计时，“去拼团”一键跟单直接拉升成团率（购买转化率 <strong>+32%</strong>）。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Personal Center Redesign (Screen 14, 15, 16, 17) -->
+    <section id="sec-profile" class="cs-section glass-surface">
+      <div class="cs-sec-head">
+        <div>
+          <span class="cs-sec-eyebrow">08 / PERSONAL CENTER PAGE</span>
+          <h2 class="cs-sec-title">个人中心重构：席克定律减负与 A/B 方案对比</h2>
+        </div>
+        <p class="cs-sec-desc">从陈旧单调的功能列表，升级为兼顾个人信息、高频学习、订单追踪与分销变现的分层工作台。</p>
+      </div>
+
+      <div class="cs-grid-2">
+        <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看旧版个人中心痛点诊断">
+          <img src="../assets/projects/jingyi-academy/ui/profile-before.webp?v=20261216a" width="560" height="1100" alt="旧版个人中心：功能列表扁平杂乱，缺乏主次与商业入口" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">点击放大</span>
+          <figcaption class="cs-fig-caption">旧版原稿：查找效率低 · 层级混乱 · 视觉老旧 → 应用<strong>席克定律</strong>合并归类</figcaption>
+        </figure>
+
+        <div class="cs-layout-list">
+          <div class="cs-layout-item"><strong>信息三层级架构</strong><p><strong>个人信息区：</strong>快速确认账号身份与课程收藏数；<strong>高频核心区：</strong>面型图标+卡片突出学习记录与订单；<strong>低频次级区：</strong>线性图标下沉二级功能保持主屏清爽。</p></div>
+          <div class="cs-layout-item"><strong>列表 vs 宫格选型决策</strong><p><strong>列表</strong>胜在清晰简洁、易于后续拓展且单行效率高，但在电商订单/资产属性下视觉感弱；<strong>宫格</strong>强化多维功能识别与视觉感——因此顶部采用信息卡片，订单区采取宫格状态角标组合布局。</p></div>
+        </div>
+      </div>
+
+      <h3 class="cs-sub-heading"><span class="cs-sub-dot"></span>改版方案 A vs 方案 B 评测 <span class="cs-sub-en">/ Design Comparison</span></h3>
+      <div class="cs-grid-2">
+        <div class="cs-ab-card is-winner">
+          <span class="cs-ab-badge">✓ 胜出采纳 · 方案 A（层级分明卡片流）</span>
+          <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看个人中心方案 A">
+            <img src="../assets/projects/jingyi-academy/ui/profile-plan-a.webp?v=20261216a" width="465" height="940" alt="个人中心方案 A：头像下方卡片突出我的课程与收藏，订单与分销数据卡片井然有序" loading="lazy" decoding="async" />
+            <span class="plate-index-badge">点击放大</span>
+          </figure>
+          <div class="cs-meter-list">
+            <div class="cs-meter-row"><span>查找效率</span><div class="cs-meter-track"><div class="cs-meter-fill" style="width: 88%;"></div></div><span>88%</span></div>
+            <div class="cs-meter-row"><span>功能主次</span><div class="cs-meter-track"><div class="cs-meter-fill" style="width: 85%;"></div></div><span>85%</span></div>
+            <div class="cs-meter-row"><span>视觉简洁</span><div class="cs-meter-track"><div class="cs-meter-fill" style="width: 82%;"></div></div><span>82%</span></div>
+          </div>
+          <p style="margin:0; font-size: 13px; color: var(--text-secondary);">以卡片突出「我的课程 / 收藏」主入口，订单状态与分销中心数据条理清晰，兼顾日常学情查阅与商业收益核对。</p>
+        </div>
+
+        <div class="cs-ab-card">
+          <span class="cs-ab-badge">备选对比 · 方案 B（高密数字宫格）</span>
+          <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看个人中心方案 B">
+            <img src="../assets/projects/jingyi-academy/ui/profile-plan-b.webp?v=20261216a" width="465" height="940" alt="个人中心方案 B：横排 4 数据入口加机构 Banner 与常用功能宫格，略显拥挤" loading="lazy" decoding="async" />
+            <span class="plate-index-badge">点击放大</span>
+          </figure>
+          <div class="cs-meter-list">
+            <div class="cs-meter-row"><span>查找效率</span><div class="cs-meter-track"><div class="cs-meter-fill" style="width: 68%;"></div></div><span>68%</span></div>
+            <div class="cs-meter-row"><span>功能主次</span><div class="cs-meter-track"><div class="cs-meter-fill" style="width: 64%;"></div></div><span>64%</span></div>
+            <div class="cs-meter-row"><span>视觉简洁</span><div class="cs-meter-track"><div class="cs-meter-fill" style="width: 58%;"></div></div><span>58%</span></div>
+          </div>
+          <p style="margin:0; font-size: 13px; color: var(--text-secondary);">横排指标、高饱和 Banner 与常用宫格同时堆叠，视觉负担偏重，主次核心入口区分度低于方案 A。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 Mobile Core Modules & Full PC Pages (Screen 18 & 19) -->
+    <section id="sec-screens" class="cs-section glass-surface">
+      <div class="cs-sec-head">
+        <div>
+          <span class="cs-sec-eyebrow">09 / FULL MODULES &amp; PC PAGES</span>
+          <h2 class="cs-sec-title">核心扩展模块（移动端）与 PC 全套前后台界面</h2>
+        </div>
+        <p class="cs-sec-desc">从高频学习日历、考试问答到超级会员、分销商收益及机构 SaaS 后台，所有截图均支持点击灯箱查看全尺寸细节。</p>
+      </div>
+
+      <h3 class="cs-sub-heading"><span class="cs-sub-dot"></span>移动端五大功能模块 <span class="cs-sub-en">/ Switch Module</span></h3>
+      <div id="mobile-mod-tabs" class="cs-tabs" role="tablist" data-cs-tablist aria-label="移动端功能模块切换">
+        <button type="button" id="tab-mod-1" class="cs-tab-btn" role="tab" aria-selected="true" aria-controls="panel-mod-1">学习日历与计划</button>
+        <button type="button" id="tab-mod-2" class="cs-tab-btn" role="tab" aria-selected="false" aria-controls="panel-mod-2">问答 / 作业 / 考试</button>
+        <button type="button" id="tab-mod-3" class="cs-tab-btn" role="tab" aria-selected="false" aria-controls="panel-mod-3">超级会员体系</button>
+        <button type="button" id="tab-mod-4" class="cs-tab-btn" role="tab" aria-selected="false" aria-controls="panel-mod-4">移动管理工作台</button>
+        <button type="button" id="tab-mod-5" class="cs-tab-btn" role="tab" aria-selected="false" aria-controls="panel-mod-5">分销返佣体系</button>
+      </div>
+
+      <div id="panel-mod-1" class="cs-tab-panel" role="tabpanel" aria-labelledby="tab-mod-1">
+        <p style="margin-top:0; font-size: 14px; color: var(--text-secondary);">集成<strong>学习日历（使用率 62%）</strong>、周计划制定、微信打卡提醒与最近学习记录，帮助学员持续追踪成长进度。</p>
+        <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看学习模块界面集">
+          <img src="../assets/projects/jingyi-academy/ui/module-study.webp?v=20261216a" width="1280" height="629" alt="学习模块：学习主页、周计划设置、学习日历日期选择与课程任务清单" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">点击放大</span>
+        </figure>
+      </div>
+
+      <div id="panel-mod-2" class="cs-tab-panel" role="tabpanel" aria-labelledby="tab-mod-2" hidden>
+        <p style="margin-top:0; font-size: 14px; color: var(--text-secondary);">支持课程播放器内实时提问、图文作业提交、教师批阅反馈与移动端在线模拟考试判分与错题复盘，巩固完整学习闭环。</p>
+        <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看问答作业与在线考试界面集">
+          <img src="../assets/projects/jingyi-academy/ui/module-qa-exam.webp?v=20261216a" width="1280" height="1301" alt="问答作业考试模块：课中提问、我的作业、作业详情反馈、在线考试答题卡与成绩解析" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">点击放大</span>
+        </figure>
+      </div>
+
+      <div id="panel-mod-3" class="cs-tab-panel" role="tabpanel" aria-labelledby="tab-mod-3" hidden>
+        <p style="margin-top:0; font-size: 14px; color: var(--text-secondary);">构建黑金会员体系（7 天体验卡 / 月季年卡 + 会员专属免学课程池 + 新人弹窗礼遇），提升长期复购率与用户粘性。</p>
+        <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看超级会员界面集">
+          <img src="../assets/projects/jingyi-academy/ui/module-vip.webp?v=20261216a" width="1200" height="852" alt="超级会员模块：开通会员页、7 天体验弹窗、会员专属免费课程列表" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">点击放大</span>
+        </figure>
+      </div>
+
+      <div id="panel-mod-4" class="cs-tab-panel" role="tabpanel" aria-labelledby="tab-mod-4" hidden>
+        <p style="margin-top:0; font-size: 14px; color: var(--text-secondary);">为教育机构管理者打造的移动轻量化办公台：支持实时营收看板、课程上下架编辑、内容列表排序、订单核销与收支流水查询。</p>
+        <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看移动工作台管理界面集">
+          <img src="../assets/projects/jingyi-academy/ui/module-workbench.webp?v=20261216a" width="1200" height="1573" alt="移动管理工作台：店铺收入概览、课程管理、内容排期、订单核销与收益流水" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">点击放大</span>
+        </figure>
+      </div>
+
+      <div id="panel-mod-5" class="cs-tab-panel" role="tabpanel" aria-labelledby="tab-mod-5" hidden>
+        <p style="margin-top:0; font-size: 14px; color: var(--text-secondary);">支持海报扫码分享赚佣金与<strong>二级团队分销体系</strong>，实时结算订单与收益榜单，实现“学员获益 + 平台拉新”双赢（分销转化率 <strong>+10%</strong>）。</p>
+        <figure class="detail-plate cs-zoom-card" tabindex="0" role="button" aria-label="放大查看分销海报与返佣中心界面集">
+          <img src="../assets/projects/jingyi-academy/ui/module-distribution.webp?v=20261216a" width="1280" height="610" alt="分销裂变模块：分享海报生成、分销数据看板、团队返佣结算与邀请活动页" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">点击放大</span>
+        </figure>
+      </div>
+
+      <h3 class="cs-sub-heading" style="margin-top: 34px;"><span class="cs-sub-dot"></span>PC 端全套页面画廊（共 10 屏） <span class="cs-sub-en">/ Student Portal &amp; SaaS Admin</span></h3>
+      <div id="pc-filter-tabs" class="cs-tabs" role="tablist" aria-label="PC 端页面分类筛选">
+        <button type="button" class="cs-tab-btn" role="tab" aria-selected="true" data-pc-filter="all">全部 PC 页面 (10)</button>
+        <button type="button" class="cs-tab-btn" role="tab" aria-selected="false" data-pc-filter="student">学员门户前台 (5)</button>
+        <button type="button" class="cs-tab-btn" role="tab" aria-selected="false" data-pc-filter="admin">机构 SaaS 管理后台 (5)</button>
+      </div>
+
+      <div class="cs-pc-grid">
+        <figure class="detail-plate cs-zoom-card cs-pc-card" data-pc-group="student" tabindex="0" role="button" aria-label="放大查看 PC 高校门户定制首页">
+          <img src="../assets/projects/jingyi-academy/ui/pc-01.webp?v=20261216a" width="728" height="437" alt="PC 学员前台 01：高校租户定制门户首页（租户 LOGO、频道、活动 Banner 与课程卡片）" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">前台 01</span>
+          <figcaption class="cs-fig-caption"><strong>01 · 多租户门户首页</strong>：支持高校独立配置租户名称、Logo、频道导航与活动 Banner</figcaption>
+        </figure>
+        <figure class="detail-plate cs-zoom-card cs-pc-card" data-pc-group="student" tabindex="0" role="button" aria-label="放大查看 PC 课程详情与实训系统">
+          <img src="../assets/projects/jingyi-academy/ui/pc-02.webp?v=20261216a" width="728" height="490" alt="PC 学员前台 02：课程详情页与实训系统联动、右侧目录与实训环境" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">前台 02</span>
+          <figcaption class="cs-fig-caption"><strong>02 · 课程详情与实训系统</strong>：左看课右目录，支持联动在线沙箱实训环境</figcaption>
+        </figure>
+        <figure class="detail-plate cs-zoom-card cs-pc-card" data-pc-group="student" tabindex="0" role="button" aria-label="放大查看 PC 在线考试答题页">
+          <img src="../assets/projects/jingyi-academy/ui/pc-03.webp?v=20261216a" width="728" height="367" alt="PC 学员前台 03：在线基础知识测试答题页，含左侧题号卡、倒计时与自动暂存" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">前台 03</span>
+          <figcaption class="cs-fig-caption"><strong>03 · PC 在线答题页</strong>：三栏布局，题号导航卡与倒计时交卷防错校验</figcaption>
+        </figure>
+        <figure class="detail-plate cs-zoom-card cs-pc-card" data-pc-group="student" tabindex="0" role="button" aria-label="放大查看 PC 课件学习与我的问答">
+          <img src="../assets/projects/jingyi-academy/ui/pc-04.webp?v=20261216a" width="728" height="409" alt="PC 学员前台 04：视频/文档课件学习页并附带侧栏「我的问答」快捷提问" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">前台 04</span>
+          <figcaption class="cs-fig-caption"><strong>04 · 课件学习与侧栏问答</strong>：沉浸阅读课件同时一键呼出侧栏提问互动</figcaption>
+        </figure>
+        <figure class="detail-plate cs-zoom-card cs-pc-card" data-pc-group="student" tabindex="0" role="button" aria-label="放大查看 PC 登录与品牌视觉页">
+          <img src="../assets/projects/jingyi-academy/ui/pc-05.webp?v=20261216a" width="728" height="409" alt="PC 学员前台 05：统一认证登录页，支持验证码与密码双方式切换" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">前台 05</span>
+          <figcaption class="cs-fig-caption"><strong>05 · 统一身份认证登录页</strong>：轻质感品牌视觉主屏，兼容验证码与密码快捷登录</figcaption>
+        </figure>
+        <figure class="detail-plate cs-zoom-card cs-pc-card" data-pc-group="admin" tabindex="0" role="button" aria-label="放大查看 PC 后台课程商品配置与所见即所得预览">
+          <img src="../assets/projects/jingyi-academy/ui/pc-06.webp?v=20261216a" width="728" height="494" alt="PC 机构后台 06：课程商品基础信息配置与左侧实时小程序手机预览框" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">后台 06</span>
+          <figcaption class="cs-fig-caption"><strong>06 · 课程配置与实时预览</strong>：右侧表单配置与左侧手机样机联动，所见即所得</figcaption>
+        </figure>
+        <figure class="detail-plate cs-zoom-card cs-pc-card" data-pc-group="admin" tabindex="0" role="button" aria-label="放大查看 PC 后台经营数据总览看板">
+          <img src="../assets/projects/jingyi-academy/ui/pc-07.webp?v=20261216a" width="728" height="582" alt="PC 机构后台 07：数据概况看板，包含订单收入、分销数据、会员趋势及核心榜单明细" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">后台 07</span>
+          <figcaption class="cs-fig-caption"><strong>07 · 经营数据总览看板</strong>：多维度监控日订单趋势、分销贡献、活跃会员与热销 TOP</figcaption>
+        </figure>
+        <figure class="detail-plate cs-zoom-card cs-pc-card" data-pc-group="admin" tabindex="0" role="button" aria-label="放大查看 PC 后台 RBAC 角色权限与 AI 辅助">
+          <img src="../assets/projects/jingyi-academy/ui/pc-08.webp?v=20261216a" width="728" height="390" alt="PC 机构后台 08：基于 RBAC 多租户权限模型的角色权限查看与平台 AI 助手" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">后台 08</span>
+          <figcaption class="cs-fig-caption"><strong>08 · RBAC 多租户权限 + AI 助手</strong>：精细化角色权限控制，右侧内嵌大模型创作助教</figcaption>
+        </figure>
+        <figure class="detail-plate cs-zoom-card cs-pc-card" data-pc-group="admin" tabindex="0" role="button" aria-label="放大查看 PC 后台小程序分享卡片与运营活动配置">
+          <img src="../assets/projects/jingyi-academy/ui/pc-09.webp?v=20261216a" width="728" height="385" alt="PC 机构后台 09：自定义微信小程序分享卡片标题与活动海报素材配置" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">后台 09</span>
+          <figcaption class="cs-fig-caption"><strong>09 · 分享卡片与营销位装修</strong>：机构可按需配置裂变分享卡片样式与宣传图</figcaption>
+        </figure>
+        <figure class="detail-plate cs-zoom-card cs-pc-card" data-pc-group="admin" tabindex="0" role="button" aria-label="放大查看 PC 后台超级会员权益配置与实时预览">
+          <img src="../assets/projects/jingyi-academy/ui/pc-10.webp?v=20261216a" width="728" height="397" alt="PC 机构后台 10：超级会员套餐价格、体验卡规则配置与移动端效果实时预览" loading="lazy" decoding="async" />
+          <span class="plate-index-badge">后台 10</span>
+          <figcaption class="cs-fig-caption"><strong>10 · 超级会员规则管理</strong>：灵活配置月/季/年会员梯度定价及免学课程包</figcaption>
         </figure>
       </div>
     </section>
@@ -98,7 +948,7 @@
       <div class="lightbox-shell">
         <div class="lightbox-topbar">
           <div class="lightbox-title-group">
-            <span id="lightbox-counter" class="lightbox-counter">01 / 19</span>
+            <span id="lightbox-counter" class="lightbox-counter">01 / 28</span>
             <span id="lightbox-caption" class="lightbox-caption">鲸益学堂 · 数字化教学平台</span>
           </div>
           <div class="lightbox-controls">
@@ -113,6 +963,7 @@
         </div>
       </div>
     </dialog>
+
     <nav class="detail-pager" aria-label="前后项目切换">
       <a href="industrial-gallery.html" class="pager-card glass-surface glass-interactive">
         <span class="pager-kicker">← 上一个项目</span>
@@ -130,7 +981,9 @@
     <span><a href="../index.html" style="text-decoration: underline;">返回个人主页概览 →</a></span>
   </footer>
 
+  <div id="glass-toast" class="glass-toast glass-surface" role="status" aria-live="polite"></div>
   <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">↑ 回到顶部</button>
-  <script src="../scripts/detail.js"></script>
+  <script src="../scripts/detail.js?v=20261216a"></script>
+  <script src="../scripts/case-study.js?v=20261216a"></script>
 </body>
 </html>
