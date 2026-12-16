@@ -1,0 +1,1372 @@
+/* ==========================================================================
+   Jingyi Academy — 1:1 Figma Showcase Boards (01 - 19 Style 1 Fidelity)
+   Preserves exact Figma colors, section rhythm, typography & 2x assets
+   ========================================================================== */
+
+body.jy-board-page {
+  background: #141418;
+  color: #1d1d1f;
+}
+
+html:not([data-theme="dark"]) body.jy-board-page {
+  background: #e9eaee;
+}
+
+.jy-board-page .detail-page-main {
+  max-width: 1480px;
+  padding: 20px 20px 88px;
+}
+
+.jy-board-stack {
+  max-width: 1440px;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+  background: #efefef;
+}
+
+/* Base Board Container */
+.jy-board {
+  position: relative;
+  width: 100%;
+  padding: clamp(36px, 5vw, 84px) clamp(20px, 7.5vw, 136px);
+  overflow: hidden;
+  color: #242629;
+  font-family: "PingFang SC", "SF Pro Display", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+.jy-board img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.jy-zoomable {
+  cursor: zoom-in;
+  position: relative;
+  margin: 0;
+  background-color: transparent !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jy-zoomable:hover {
+  transform: translateY(-2px);
+}
+
+.jy-zoomable .plate-index-badge {
+  top: 10px;
+  right: 10px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.jy-zoomable:hover .plate-index-badge,
+.jy-zoomable:focus-visible .plate-index-badge {
+  opacity: 1;
+}
+
+/* Dual-Color Oversized Display Title + Red-Underlined Subtitle */
+.jy-hero-heading {
+  position: relative;
+  display: inline-block;
+  margin-bottom: clamp(22px, 3vw, 44px);
+  z-index: 2;
+}
+
+.jy-display-title {
+  margin: 0;
+  font-size: clamp(34px, 5.4vw, 76px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: #16171a;
+}
+
+.jy-display-title .is-red {
+  color: #e1251b;
+}
+
+.jy-cn-sub-tag {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(14px, 1.4vw, 20px);
+  font-weight: 700;
+  color: #16171a;
+  z-index: 1;
+  padding: 0 2px;
+}
+
+.jy-cn-sub-tag::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 2px;
+  height: 5px;
+  background: linear-gradient(90deg, #ff5247 0%, #e1251b 100%);
+  z-index: -1;
+}
+
+.jy-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 18px 28px;
+}
+
+/* Standard Section Divider Header (• 中文 / English   01) */
+.jy-sec-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: clamp(22px, 3vw, 40px);
+  border-bottom: 1.5px solid rgba(36, 38, 41, 0.12);
+}
+
+.jy-sec-bar-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.jy-sec-red-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e1251b;
+  flex-shrink: 0;
+}
+
+.jy-sec-cn {
+  margin: 0;
+  font-size: clamp(19px, 2vw, 28px);
+  font-weight: 700;
+  color: #242629;
+  letter-spacing: -0.015em;
+}
+
+.jy-sec-en {
+  font-size: clamp(12px, 1.1vw, 15px);
+  color: #8c8e94;
+}
+
+.jy-sec-num {
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 700;
+  color: #e1251b;
+  font-variant-numeric: tabular-nums;
+}
+
+.jy-sec-bar--light {
+  border-bottom-color: rgba(255, 255, 255, 0.25);
+}
+
+.jy-sec-bar--light .jy-sec-cn,
+.jy-sec-bar--light .jy-sec-num {
+  color: #ffffff;
+}
+
+.jy-sec-bar--light .jy-sec-red-dot {
+  background: #ffffff;
+}
+
+.jy-sec-bar--light .jy-sec-en {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.jy-body-copy {
+  margin: 0;
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.8;
+  color: #54565a;
+}
+
+.jy-red-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff6459 0%, #e1251b 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(225, 37, 27, 0.28);
+}
+
+/* ==========================================================================
+   Board 01 — Hero Cover Showcase
+   ========================================================================== */
+
+.jy-b01 {
+  background:
+    radial-gradient(circle at 12% 14%, #fff8eb 0%, transparent 45%),
+    radial-gradient(circle at 75% 75%, #fadcd7 0%, transparent 52%),
+    linear-gradient(125deg, #fcf4e9 0%, #fdeceb 52%, #f8dedd 100%);
+  padding-top: clamp(48px, 6vw, 90px);
+  padding-bottom: clamp(48px, 6vw, 90px);
+  min-height: clamp(540px, 66vw, 1020px);
+  display: grid;
+  grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+}
+
+.jy-b01-book {
+  position: absolute;
+  top: 2.5%;
+  left: 38%;
+  width: clamp(90px, 12vw, 185px);
+  opacity: 0.85;
+  filter: blur(1.2px);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(circle, #000 36%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 36%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.jy-b01-left {
+  position: relative;
+  z-index: 2;
+}
+
+.jy-b01-title-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 20px);
+}
+
+.jy-b01-appicon {
+  width: clamp(46px, 4.6vw, 68px);
+  height: clamp(46px, 4.6vw, 68px);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f53d33 0%, #d31912 100%);
+  box-shadow: 0 12px 26px rgba(225, 37, 27, 0.28);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.jy-b01-wordmark {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  background: linear-gradient(90deg, #982ce6 0%, #6c5ce7 52%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.jy-b01-subtitle {
+  margin: 14px 0 24px;
+  font-size: clamp(18px, 2.1vw, 30px);
+  font-weight: 500;
+  color: #54565a;
+}
+
+.jy-b01-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.jy-gloss-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  height: 38px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff5e4d 0%, #e1251b 75%, #c91810 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.48), 0 8px 18px rgba(225, 37, 27, 0.34);
+}
+
+.jy-b01-phones {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.52fr);
+  gap: clamp(8px, 1.1vw, 16px);
+  align-items: center;
+  margin-right: -4%;
+}
+
+.jy-b01-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.1vw, 16px);
+}
+
+.jy-b01-col--mid {
+  transform: translateY(-4%);
+}
+
+.jy-b01-col--right {
+  margin-right: -14%;
+}
+
+/* ==========================================================================
+   Board 02 — About Online Classroom
+   ========================================================================== */
+
+.jy-b02 {
+  background: #ffffff;
+}
+
+.jy-b02-body {
+  max-width: 780px;
+  margin-left: auto;
+}
+
+.jy-b02-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 26px;
+}
+
+.jy-b02-stat-val-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.jy-b02-stat-num {
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 800;
+  color: #242629;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.jy-b02-stat-label {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #a1a3a8;
+}
+
+/* ==========================================================================
+   Board 03 — Customer Analysis
+   ========================================================================== */
+
+.jy-b03 {
+  background: linear-gradient(180deg, #ffffff 0%, #efe6e5 16%, #ececec 100%);
+}
+
+.jy-b03-3d {
+  position: absolute;
+  top: -10px;
+  right: 2%;
+  width: clamp(150px, 24vw, 340px);
+  -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 90%);
+  mask-image: radial-gradient(circle, #000 54%, transparent 90%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.jy-b03-top-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 60px);
+  align-items: start;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.jy-b03-subhead {
+  margin: 0 0 14px;
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 700;
+  color: #242629;
+}
+
+.jy-b03-subhead span {
+  font-weight: 400;
+  color: #54565a;
+}
+
+.jy-b03-matrix-bar {
+  background: #d82b1e;
+  color: #ffffff;
+  text-align: center;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.jy-b03-dot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #54565a;
+}
+
+.jy-b03-dots {
+  display: inline-flex;
+  gap: clamp(10px, 1.8vw, 26px);
+}
+
+.jy-b03-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #d3d5d9;
+}
+
+.jy-b03-dot.is-orange {
+  background: #eb9333;
+}
+
+/* ==========================================================================
+   Board 04 — User Experience Map
+   ========================================================================== */
+
+.jy-b04 {
+  background: linear-gradient(180deg, #eddcd9 0%, #ebe9e9 34%, #ececec 100%);
+}
+
+.jy-b04-3d {
+  position: absolute;
+  top: clamp(44px, 5.5vw, 88px);
+  right: 4%;
+  width: clamp(130px, 19vw, 265px);
+  -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 90%);
+  mask-image: radial-gradient(circle, #000 54%, transparent 90%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.jy-b04-intro {
+  max-width: 520px;
+  margin-bottom: clamp(32px, 4.5vw, 64px);
+}
+
+.jy-ux-scroll {
+  position: relative;
+  z-index: 2;
+  overflow-x: auto;
+  border-radius: 18px;
+  box-shadow: 0 18px 46px rgba(36, 38, 41, 0.08);
+}
+
+.jy-ux-table {
+  min-width: 920px;
+  display: grid;
+  grid-template-columns: 92px repeat(6, minmax(0, 1fr));
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.jy-ux-lh {
+  background: #d82b1e;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.jy-ux-colhead {
+  background: #eedad9;
+  color: #242629;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 14px 8px;
+  border-left: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.jy-ux-cell {
+  padding: 14px 10px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #54565a;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.jy-ux-curve-cell {
+  grid-column: 2 / 8;
+  padding: 0;
+  border-left: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: #f5eff0;
+}
+
+/* ==========================================================================
+   Board 05 — Competitive Analysis & 4 Summary Pillars
+   ========================================================================== */
+
+.jy-b05 {
+  background: #ececec;
+}
+
+.jy-comp-scroll {
+  overflow-x: auto;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.jy-comp-wrap {
+  min-width: 780px;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 150px;
+  gap: 16px;
+}
+
+.jy-comp-card {
+  background: #e9e4e4;
+  border-radius: 16px;
+  padding: 22px 14px;
+}
+
+.jy-comp-card--mid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.jy-comp-hdr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 88px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #242629;
+}
+
+.jy-comp-hdr img {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+}
+
+.jy-comp-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.jy-comp-cell {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #54565a;
+}
+
+.jy-comp-label-cell {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #54565a;
+}
+
+.jy-red-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d82b1e;
+}
+
+.jy-sum-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.jy-sum-card {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 26px 32px;
+  border-radius: 18px;
+  background: #ede6e6;
+}
+
+.jy-hollow-num {
+  font-size: clamp(44px, 5vw, 68px);
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.8px #999a9f;
+  text-align: center;
+  font-style: italic;
+}
+
+.jy-sum-card h4 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #242629;
+}
+
+.jy-sum-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #54565a;
+}
+
+.jy-sum-card .hi {
+  color: #d82b1e;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Board 06 & 07 — Construction Scheme, Keywords Triptych & KANO
+   ========================================================================== */
+
+.jy-b06 {
+  background: linear-gradient(180deg, #ede0de 0%, #ececec 36%, #ececec 100%);
+  padding-bottom: 24px;
+}
+
+.jy-b06-3d {
+  position: absolute;
+  top: clamp(120px, 13vw, 210px);
+  right: 4%;
+  width: clamp(140px, 21vw, 300px);
+  -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 90%);
+  mask-image: radial-gradient(circle, #000 54%, transparent 90%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.jy-scheme-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.jy-scheme-card {
+  background: #ece9e9;
+  border-radius: 18px;
+  padding: 32px 30px;
+}
+
+.jy-scheme-card p {
+  margin: 18px 0 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #54565a;
+}
+
+.jy-b07-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+  background: #ececec;
+}
+
+.jy-b07-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.jy-b07-panel img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.jy-b07-lower {
+  background: #ececec;
+  padding: clamp(32px, 4vw, 56px) clamp(20px, 7.5vw, 136px) clamp(44px, 5vw, 72px);
+}
+
+.jy-kano-card {
+  background: #ede6e6;
+  border-radius: 18px;
+  padding: 30px 32px;
+}
+
+.jy-kano-card h4 {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 800;
+  color: #242629;
+}
+
+.jy-kano-zh {
+  margin: 4px 0 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #e1251b;
+}
+
+.jy-kano-item {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #242629;
+}
+
+.jy-kano-item::before {
+  content: "• ";
+  color: #e1251b;
+}
+
+/* ==========================================================================
+   Board 08 — Design Specifications (Colors & Component Collage)
+   ========================================================================== */
+
+.jy-b08 {
+  background: #ececec;
+}
+
+.jy-spec-label {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #242629;
+}
+
+.jy-spec-sub {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #6e6f74;
+}
+
+.jy-color-bar {
+  display: flex;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.jy-color-seg {
+  flex: 1 1 0;
+  border: none;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.18s ease;
+}
+
+.jy-color-seg:hover {
+  filter: brightness(1.06);
+}
+
+.jy-color-seg.is-dark-text {
+  color: #54565a;
+}
+
+.jy-c8-collage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: center;
+}
+
+.jy-c8-collage .jy-zoomable {
+  margin: -18px;
+}
+
+/* ==========================================================================
+   Board 09 — Home Page Design (Quadrant & Isometric Layers)
+   ========================================================================== */
+
+.jy-b09 {
+  background: linear-gradient(180deg, #efe2e0 0%, #eaeaea 40%, #eaeaea 100%);
+}
+
+.jy-b09-3d {
+  position: absolute;
+  top: clamp(80px, 9vw, 140px);
+  right: 4%;
+  width: clamp(140px, 21vw, 300px);
+  -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 90%);
+  mask-image: radial-gradient(circle, #000 54%, transparent 90%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.jy-b09-loc-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.jy-b09-callouts {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.jy-b09-item h4 {
+  margin: 0 0 10px;
+}
+
+.jy-b09-item p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #54565a;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   Board 10 — Header A/B Evaluation & Home Screens
+   ========================================================================== */
+
+.jy-b10 {
+  background: #eaeaea;
+}
+
+.jy-b10-ab {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 56px);
+  margin-bottom: clamp(38px, 5vw, 68px);
+}
+
+.jy-b10-ab-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.jy-check-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #e1251b;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.jy-b10-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
+}
+
+.jy-b10-row + .jy-b10-row {
+  margin-top: clamp(28px, 4vw, 52px);
+}
+
+.jy-b10-widgets {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ==========================================================================
+   Board 11 — 4W Scenario & Solution Banner
+   ========================================================================== */
+
+.jy-b11 {
+  background: #ede6e6;
+  padding: 0 0 clamp(44px, 5vw, 72px);
+}
+
+.jy-b11-banner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.jy-b11-banner img {
+  width: 100%;
+  height: auto;
+}
+
+.jy-b11-banner-overlay {
+  position: absolute;
+  inset: 0;
+  padding: clamp(22px, 3.5vw, 52px) clamp(20px, 7.5vw, 136px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, transparent 40%, rgba(0, 0, 0, 0.38) 100%);
+  color: #ffffff;
+}
+
+.jy-b11-inner {
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 7.5vw, 136px) 0;
+}
+
+.jy-problem-box {
+  background: #ede9e9;
+  border-radius: 16px;
+  padding: 28px 34px;
+  display: grid;
+  grid-template-columns: minmax(140px, 240px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.jy-hollow-word {
+  font-size: clamp(32px, 3.8vw, 54px);
+  font-weight: 800;
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1.6px #54565a;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   Board 12 — Details Page Intro Banner & Redesign Derivation
+   ========================================================================== */
+
+.jy-b12 {
+  background: #ececec;
+  padding: 0 0 clamp(44px, 5vw, 72px);
+}
+
+.jy-b12-hero {
+  position: relative;
+  min-height: clamp(280px, 36vw, 520px);
+  padding: clamp(36px, 5vw, 76px) clamp(20px, 7.5vw, 136px);
+  background: radial-gradient(circle at 80% 30%, #f5139d 0%, transparent 50%),
+    linear-gradient(125deg, #c71a4c 0%, #e10668 48%, #d21495 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: 20px;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.jy-b12-hero-title {
+  margin: 0;
+  font-size: clamp(38px, 5.2vw, 76px);
+  font-weight: 800;
+  line-height: 1.04;
+}
+
+.jy-b12-hero-title .is-outline {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+.jy-b12-hero-sub {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  border-bottom: 4px solid #ff4747;
+  padding-bottom: 2px;
+}
+
+.jy-b12-body {
+  padding: clamp(32px, 4vw, 56px) clamp(20px, 7.5vw, 136px) 0;
+}
+
+/* ==========================================================================
+   Board 13 — Details Page Redesigned Showcase
+   ========================================================================== */
+
+.jy-b13 {
+  background: linear-gradient(180deg, #eedada 0%, #ececec 36%, #ececec 100%);
+  padding: 0 0 clamp(44px, 5vw, 72px);
+}
+
+.jy-b13-red-band {
+  background: linear-gradient(135deg, #b81510 0%, #eb321c 56%, #ff4726 100%);
+  padding: clamp(34px, 4.5vw, 64px) clamp(20px, 7.5vw, 136px);
+  color: #ffffff;
+}
+
+.jy-b13-mid {
+  padding: clamp(34px, 4.5vw, 64px) clamp(20px, 7.5vw, 136px) 0;
+}
+
+.jy-b13-callouts {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 28px;
+}
+
+/* ==========================================================================
+   Board 14 — Personal Center Hero Banner
+   ========================================================================== */
+
+.jy-b14 {
+  position: relative;
+  padding: 0;
+  min-height: clamp(280px, 42vw, 560px);
+  background: #e91e63;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  align-items: center;
+}
+
+.jy-b14-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.jy-b14-phone {
+  position: relative;
+  z-index: 2;
+  margin-left: -4%;
+}
+
+.jy-b14-text {
+  position: relative;
+  z-index: 2;
+  padding: 28px clamp(20px, 6vw, 80px) 28px 10px;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Board 15, 16, 17 — Personal Center Problem, Hierarchy & Plan A/B
+   ========================================================================== */
+
+.jy-b15 {
+  background: #ffffff;
+}
+
+.jy-b15-circles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: center;
+}
+
+.jy-b15-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.jy-circle-dark,
+.jy-circle-dash {
+  width: clamp(112px, 12vw, 160px);
+  height: clamp(112px, 12vw, 160px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.jy-circle-dark {
+  border: 1.5px solid #242629;
+  color: #242629;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+}
+
+.jy-circle-dash {
+  border: 1.5px dashed #e1251b;
+  color: #e1251b;
+}
+
+.jy-b16 {
+  background: linear-gradient(180deg, #ede0df 0%, #ececec 45%, #ececec 100%);
+}
+
+.jy-wire-card {
+  background: #ede9e9;
+  border-radius: 18px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.jy-b17 {
+  background: linear-gradient(180deg, #ede0df 0%, #ececec 52%, #f19c87 78%, #ec7f73 90%, #cc93ea 100%);
+}
+
+.jy-meter-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.jy-meter-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #e1251b;
+}
+
+/* ==========================================================================
+   Board 18 — Other Pages (5 Modules Collage)
+   ========================================================================== */
+
+.jy-b18 {
+  background: radial-gradient(circle at 80% 15%, #fae3e3 0%, transparent 45%),
+    radial-gradient(circle at 20% 78%, #fae3e3 0%, transparent 45%),
+    #f3f3f5;
+}
+
+.jy-b18-group {
+  margin-top: clamp(32px, 4.5vw, 68px);
+  text-align: center;
+}
+
+.jy-b18-group h3 {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 700;
+  color: #242629;
+}
+
+.jy-b18-group .jy-body-copy {
+  max-width: 780px;
+  margin: 0 auto 24px;
+}
+
+.jy-b18-row4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.5vw, 22px);
+  padding: clamp(14px, 2vw, 28px);
+  border-radius: 22px;
+  background: rgba(248, 228, 228, 0.45);
+}
+
+.jy-b18-qa-stage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: clamp(16px, 2.5vw, 32px);
+  border-radius: 24px;
+  background: rgba(248, 228, 228, 0.42);
+}
+
+.jy-b18-qa-stage .jy-zoomable {
+  transform: rotate(-14deg);
+}
+
+.jy-b18-qa-stage .jy-zoomable:hover {
+  transform: rotate(-10deg) translateY(-4px);
+}
+
+.jy-b18-vip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 28px);
+  align-items: start;
+}
+
+.jy-b18-vip .jy-zoomable:nth-child(2) {
+  margin-top: 12%;
+}
+
+.jy-b18-vip .jy-zoomable:nth-child(3) {
+  margin-top: 24%;
+}
+
+.jy-b18-wb {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 28px);
+  padding: clamp(16px, 2.4vw, 32px);
+  border-radius: 22px;
+  background: rgba(248, 228, 228, 0.42);
+}
+
+/* ==========================================================================
+   Board 19 — PC Pages & THANKS
+   ========================================================================== */
+
+.jy-b19 {
+  background: linear-gradient(180deg, #f3e4e3 0%, #ececec 28%, #ececec 100%);
+}
+
+.jy-b19-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.4vw, 34px);
+  align-items: start;
+}
+
+.jy-b19-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.4vw, 34px);
+}
+
+.jy-b19-col .jy-zoomable {
+  margin: -18px;
+}
+
+.jy-thanks-wrap {
+  position: relative;
+  margin: clamp(38px, 5vw, 72px) auto 0;
+  width: fit-content;
+  text-align: center;
+  padding-top: 24px;
+}
+
+.jy-thanks-heart {
+  width: clamp(120px, 16vw, 220px);
+  margin: 0 auto -36px;
+}
+
+.jy-thanks-word {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: clamp(44px, 6.2vw, 90px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, #ec4899 0%, #c026d3 60%, #9333ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================================
+   Responsive Collapse (Mobile & Tablet)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .jy-b01,
+  .jy-b03-top-grid,
+  .jy-scheme-grid,
+  .jy-b09-loc-grid,
+  .jy-b10-ab,
+  .jy-b10-row,
+  .jy-problem-box,
+  .jy-b12-hero,
+  .jy-b14,
+  .jy-wire-card,
+  .jy-b19-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .jy-b01-col--right {
+    margin-right: 0;
+  }
+
+  .jy-b01-phones {
+    margin-right: 0;
+  }
+
+  .jy-b01-book {
+    left: auto;
+    right: 6%;
+    top: 2%;
+    width: 72px;
+  }
+
+  .jy-b02-body {
+    margin-left: 0;
+  }
+
+  .jy-b03-3d,
+  .jy-b04-3d,
+  .jy-b06-3d,
+  .jy-b09-3d {
+    width: 110px;
+    opacity: 0.72;
+  }
+
+  .jy-b07-triptych {
+    grid-template-columns: 1fr;
+  }
+
+  .jy-c8-collage,
+  .jy-b15-circles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jy-b18-row4,
+  .jy-b18-qa-stage,
+  .jy-b18-vip,
+  .jy-b18-wb {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jy-b18-qa-stage .jy-zoomable {
+    transform: none;
+  }
+
+  .jy-b18-vip .jy-zoomable:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .jy-c8-collage .jy-zoomable,
+  .jy-b19-col .jy-zoomable {
+    margin: 0;
+  }
+
+  .jy-sum-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .jy-board-page .detail-page-main {
+    padding: 12px 10px 72px;
+  }
+
+  .jy-color-bar {
+    flex-direction: column;
+  }
+
+  .jy-b02-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
