@@ -7,6 +7,47 @@ document.addEventListener("DOMContentLoaded", () => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ----------------------------------------------------------------------
+     0. Interactive Hero Cinema Player & Timecode Scrubber
+     ---------------------------------------------------------------------- */
+  const heroPlayer = document.getElementById("vc-hero-player");
+  const playBtn = document.getElementById("vc-btn-play-toggle");
+  const tcEl = document.getElementById("vc-player-tc");
+  const stateEl = document.getElementById("vc-player-state");
+  const fillEl = document.getElementById("vc-scrubber-fill");
+  if (heroPlayer && playBtn) {
+    let isPlaying = !reducedMotion;
+    let seconds = 4462; // 01:14:22
+    let pct = 68;
+    heroPlayer.classList.toggle("is-playing", isPlaying);
+    playBtn.textContent = isPlaying ? "❚❚" : "▶";
+
+    const fmtTc = (s) => {
+      const h = String(Math.floor(s / 3600)).padStart(2, "0");
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      const sec = String(s % 60).padStart(2, "0");
+      return `TC ${h}:${m}:${sec} · 7s → 2s`;
+    };
+
+    setInterval(() => {
+      if (!isPlaying) return;
+      seconds += 1;
+      pct = pct >= 96 ? 18 : pct + 1.2;
+      if (tcEl) tcEl.textContent = fmtTc(seconds);
+      if (fillEl) fillEl.style.width = `${pct.toFixed(1)}%`;
+    }, 1000);
+
+    playBtn.addEventListener("click", () => {
+      isPlaying = !isPlaying;
+      heroPlayer.classList.toggle("is-playing", isPlaying);
+      playBtn.textContent = isPlaying ? "❚❚" : "▶";
+      if (stateEl) {
+        stateEl.textContent = isPlaying ? "● 播控运行中" : "❚❚ 已暂停预览";
+        stateEl.style.color = isPlaying ? "#34d399" : "#fbbf24";
+      }
+    });
+  }
+
+  /* ----------------------------------------------------------------------
      1. Scroll Reveal & KPI Counter Animation
      ---------------------------------------------------------------------- */
   const reveals = Array.from(document.querySelectorAll(".vc-reveal"));

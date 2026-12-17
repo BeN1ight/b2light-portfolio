@@ -129,7 +129,7 @@ const B2LIGHT_DATA = {
       summary: "主导 16 年老系统三期重构与去 O 演进：将 218 个菜单瘦身至 89 个，采购/合同/付款回归专业系统（7s→2s 提速 70%），分端权益年避诉损 50 万+，完成调增调减与自制重构。",
       tags: ["菜单 218→89", "分端权益风控", "去O与BI先行"],
       url: "projects/sohu-copyright.html",
-      thumb: "assets/projects/sohu-copyright/cover.svg?v=20261217b",
+      thumb: "assets/projects/sohu-copyright/cover.svg?v=20261217c",
       imageCount: 5,
       themeColor: "#eab308",
       artType: "videoCopyright",
