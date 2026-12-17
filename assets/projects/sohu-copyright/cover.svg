@@ -1,138 +1,134 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
   <defs>
-    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1" />
-    </pattern>
-    <linearGradient id="yellowHero" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFD000" />
-      <stop offset="100%" stop-color="#F59E0B" />
+    <linearGradient id="cinemaBg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07080B" />
+      <stop offset="55%" stop-color="#0E1118" />
+      <stop offset="100%" stop-color="#14110A" />
     </linearGradient>
-    <linearGradient id="cardDark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#191B22" />
-      <stop offset="100%" stop-color="#101217" />
+    <radialGradient id="projectorBeam" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(560 70) rotate(125) scale(460 320)">
+      <stop offset="0%" stop-color="#FFD147" stop-opacity="0.28" />
+      <stop offset="48%" stop-color="#F5B800" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#07080B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="warmGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(170 430) rotate(-15) scale(340 220)">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#07080B" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE066" />
+      <stop offset="100%" stop-color="#E5A000" />
     </linearGradient>
+    <linearGradient id="playerSurface" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#181B24" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#0F1117" stop-opacity="0.98" />
+    </linearGradient>
+    <filter id="cinemaShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
   </defs>
 
-  <!-- Cinema Carbon Base + Architectural Grid -->
-  <rect width="800" height="500" fill="#0E1015" />
-  <rect width="800" height="500" fill="url(#gridPattern)" />
+  <!-- Velvet Cinema Canvas -->
+  <rect width="800" height="500" fill="url(#cinemaBg)" />
+  <rect width="800" height="500" fill="url(#projectorBeam)" />
+  <rect width="800" height="500" fill="url(#warmGlow)" />
 
-  <!-- Top & Bottom Film Sprocket Borders -->
-  <rect x="0" y="0" width="800" height="22" fill="#181A20" />
-  <rect x="0" y="478" width="800" height="22" fill="#181A20" />
-  <g fill="#FFD000" fill-opacity="0.85">
-    <rect x="24" y="6" width="18" height="10" rx="2" /><rect x="64" y="6" width="18" height="10" rx="2" />
-    <rect x="104" y="6" width="18" height="10" rx="2" /><rect x="144" y="6" width="18" height="10" rx="2" />
-    <rect x="184" y="6" width="18" height="10" rx="2" /><rect x="224" y="6" width="18" height="10" rx="2" />
-    <rect x="264" y="6" width="18" height="10" rx="2" /><rect x="304" y="6" width="18" height="10" rx="2" />
-    <rect x="344" y="6" width="18" height="10" rx="2" /><rect x="384" y="6" width="18" height="10" rx="2" />
-    <rect x="424" y="6" width="18" height="10" rx="2" /><rect x="464" y="6" width="18" height="10" rx="2" />
-    <rect x="504" y="6" width="18" height="10" rx="2" /><rect x="544" y="6" width="18" height="10" rx="2" />
-    <rect x="584" y="6" width="18" height="10" rx="2" /><rect x="624" y="6" width="18" height="10" rx="2" />
-    <rect x="664" y="6" width="18" height="10" rx="2" /><rect x="704" y="6" width="18" height="10" rx="2" />
-    <rect x="744" y="6" width="18" height="10" rx="2" />
-  </g>
-  <g fill="#2D313D">
-    <rect x="24" y="484" width="18" height="10" rx="2" /><rect x="64" y="484" width="18" height="10" rx="2" />
-    <rect x="104" y="484" width="18" height="10" rx="2" /><rect x="144" y="484" width="18" height="10" rx="2" />
-    <rect x="184" y="484" width="18" height="10" rx="2" /><rect x="224" y="484" width="18" height="10" rx="2" />
-    <rect x="264" y="484" width="18" height="10" rx="2" /><rect x="304" y="484" width="18" height="10" rx="2" />
-    <rect x="344" y="484" width="18" height="10" rx="2" /><rect x="384" y="484" width="18" height="10" rx="2" />
-    <rect x="424" y="484" width="18" height="10" rx="2" /><rect x="464" y="484" width="18" height="10" rx="2" />
-    <rect x="504" y="484" width="18" height="10" rx="2" /><rect x="544" y="484" width="18" height="10" rx="2" />
-    <rect x="584" y="484" width="18" height="10" rx="2" /><rect x="624" y="484" width="18" height="10" rx="2" />
-    <rect x="664" y="484" width="18" height="10" rx="2" /><rect x="704" y="484" width="18" height="10" rx="2" />
-    <rect x="744" y="484" width="18" height="10" rx="2" />
-  </g>
+  <!-- Subtle 21:9 Cinema Scope Letterbox Hairlines -->
+  <line x1="0" y1="36" x2="800" y2="36" stroke="#FFD147" stroke-opacity="0.12" stroke-width="1" />
+  <line x1="0" y1="464" x2="800" y2="464" stroke="#FFD147" stroke-opacity="0.12" stroke-width="1" />
 
-  <!-- Yellow Accent Diagonal Block behind right cards -->
-  <rect x="440" y="52" width="324" height="396" rx="8" fill="#FFD000" fill-opacity="0.08" stroke="#FFD000" stroke-opacity="0.35" stroke-width="1.5" />
+  <!-- Left Editorial Cinema Lockup -->
+  <g transform="translate(52 88)">
+    <!-- Streaming Pill -->
+    <rect x="0" y="0" width="212" height="26" rx="13" fill="#FFD147" fill-opacity="0.12" stroke="#FFD147" stroke-opacity="0.35" />
+    <circle cx="15" cy="13" r="3.5" fill="#FFD147" />
+    <text x="27" y="17" font-family="'SF Mono', Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.06em" fill="#FFD147">SOHU VIDEO · RIGHTS STUDIO</text>
 
-  <!-- Left Editorial Lockup -->
-  <g transform="translate(46 82)">
-    <!-- Timecode Tag -->
-    <rect x="0" y="0" width="214" height="28" rx="4" fill="#FFD000" />
-    <circle cx="14" cy="14" r="4" fill="#0E1015" />
-    <text x="26" y="18.5" font-family="'SF Mono', Consolas, monospace" font-size="11.5" font-weight="800" fill="#0E1015">REC · SOHU VIDEO RIGHTS</text>
+    <!-- Play Emblem + Title -->
+    <g transform="translate(0 52)">
+      <circle cx="24" cy="24" r="24" fill="url(#goldAccent)" />
+      <polygon points="20,15 20,33 34,24" fill="#0A0B0E" />
 
-    <!-- Clapper / Shield Mark + Title -->
-    <g transform="translate(0 54)">
-      <rect x="0" y="0" width="54" height="54" rx="8" fill="url(#yellowHero)" />
-      <path d="M12 16 H42 L38 24 H12 Z" fill="#0E1015" />
-      <path d="M18 16 L24 24 M28 16 L34 24" stroke="#FFD000" stroke-width="2.5" />
-      <polygon points="22,30 22,44 35,37" fill="#0E1015" />
-
-      <text x="0" y="96" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="35" font-weight="900" letter-spacing="-0.02em" fill="#FFFFFF">搜狐视频版权系统</text>
-      <text x="0" y="128" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16.5" font-weight="600" fill="#FFD000">16 年核心老系统三期重构与去 O 演进</text>
-      <text x="0" y="152" font-family="'SF Mono', Consolas, monospace" font-size="11.5" fill="#9CA3AF">PURCHASE · RIGHTS · ADJUSTMENT · IN-HOUSE</text>
+      <text x="0" y="88" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="800" letter-spacing="-0.02em" fill="#F8FAFC">搜狐视频版权系统</text>
+      <text x="0" y="120" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#CBD5E1">16 年核心资产与播控中台三期重构</text>
+      <text x="0" y="146" font-family="'SF Mono', Consolas, monospace" font-size="11" fill="#94A3B8">STREAMING RIGHTS · NLE TIMELINE · DE-ORACLE</text>
     </g>
 
-    <!-- 3 Hard-edged Sohu Yellow Pills -->
-    <g transform="translate(0 248)">
-      <rect x="0" y="0" width="92" height="32" rx="5" fill="#FFD000" />
-      <text x="46" y="20.5" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="12.5" font-weight="800" fill="#0E1015">采购重构</text>
+    <!-- Subtle Gold Tags -->
+    <g transform="translate(0 236)">
+      <rect x="0" y="0" width="84" height="28" rx="14" fill="url(#goldAccent)" />
+      <text x="42" y="18" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#0A0B0E">采购统一</text>
 
-      <rect x="102" y="0" width="92" height="32" rx="5" fill="#1F232D" stroke="#FFD000" stroke-width="1.5" />
-      <text x="148" y="20.5" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#FFD000">分端权益</text>
+      <rect x="94" y="0" width="84" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFD147" stroke-opacity="0.4" />
+      <text x="136" y="18" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#FFE066">分端权益</text>
 
-      <rect x="204" y="0" width="96" height="32" rx="5" fill="#1F232D" stroke="#525866" stroke-width="1.5" />
-      <text x="252" y="20.5" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#F3F4F6">去O底座</text>
+      <rect x="188" y="0" width="88" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.16" />
+      <text x="232" y="18" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#E2E8F0">调增调减</text>
     </g>
 
-    <!-- Bottom Stat Strip -->
-    <g transform="translate(0 304)">
-      <line x1="0" y1="0" x2="356" y2="0" stroke="#2D313D" stroke-width="1.5" />
-      <text x="0" y="26" font-family="'SF Mono', sans-serif" font-size="12" font-weight="700" fill="#FFD000">年规避潜在诉讼损失 50 万+  ·  综合年省 195 人天</text>
+    <!-- Bottom Spec Line -->
+    <text x="0" y="302" font-family="'SF Mono', sans-serif" font-size="11.5" fill="#94A3B8">
+      <tspan fill="#FFD147" font-weight="700">4K 播控级提速 70%</tspan> · 年避诉讼损失 50 万+
+    </text>
+  </g>
+
+  <!-- Right Widescreen Streaming Player & NLE Multi-Track Console -->
+  <g filter="url(#cinemaShadow)" transform="translate(392 78)">
+    <!-- Widescreen Player Window -->
+    <rect x="0" y="0" width="356" height="224" rx="18" fill="url(#playerSurface)" stroke="#FFD147" stroke-opacity="0.24" stroke-width="1.2" />
+    <!-- Top Spec Header -->
+    <text x="20" y="28" font-family="'SF Mono', sans-serif" font-size="10.5" font-weight="600" fill="#94A3B8">CH-01 · 剧集版权播控流</text>
+    <rect x="272" y="14" width="64" height="20" rx="10" fill="#FFD147" fill-opacity="0.16" stroke="#FFD147" stroke-opacity="0.4" />
+    <text x="304" y="27.5" text-anchor="middle" font-family="'SF Mono', sans-serif" font-size="10" font-weight="700" fill="#FFD147">7s → 2s</text>
+
+    <!-- Center Cinema Viewport -->
+    <rect x="20" y="44" width="316" height="114" rx="12" fill="#090B10" stroke="#FFFFFF" stroke-opacity="0.08" />
+    <!-- Film Wave / Audio Spectrum Hint -->
+    <g stroke="#FFD147" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round">
+      <line x1="48" y1="118" x2="48" y2="140" /><line x1="60" y1="110" x2="60" y2="140" />
+      <line x1="72" y1="122" x2="72" y2="140" /><line x1="84" y1="104" x2="84" y2="140" />
+      <line x1="272" y1="114" x2="272" y2="140" /><line x1="284" y1="100" x2="284" y2="140" />
+      <line x1="296" y1="118" x2="296" y2="140" /><line x1="308" y1="124" x2="308" y2="140" />
     </g>
+    <!-- Glowing Play Button -->
+    <circle cx="178" cy="98" r="26" fill="#FFD147" fill-opacity="0.18" />
+    <circle cx="178" cy="98" r="18" fill="url(#goldAccent)" />
+    <polygon points="174,90 174,106 187,98" fill="#0A0B0E" />
+
+    <!-- Scrubber Bar & Playhead -->
+    <rect x="20" y="174" width="316" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.1" />
+    <rect x="20" y="174" width="218" height="5" rx="2.5" fill="url(#goldAccent)" />
+    <circle cx="238" cy="176.5" r="6" fill="#FFE066" />
+
+    <!-- Terminal Distribution Row -->
+    <text x="20" y="204" font-family="'SF Mono', sans-serif" font-size="10" fill="#94A3B8">分发端：PC · PAD · Mobile · OTT · IPTV</text>
+    <text x="336" y="204" text-anchor="end" font-family="'SF Mono', sans-serif" font-size="10" font-weight="700" fill="#34D399">● 合规无重叠</text>
   </g>
 
-  <!-- Right Control Room Bento Cards -->
-  <!-- Card 1: 218 -> 89 Menu Pruning -->
-  <g transform="translate(422 72)">
-    <rect x="0" y="0" width="322" height="122" rx="8" fill="url(#cardDark)" stroke="#FFD000" stroke-width="2" />
-    <rect x="0" y="0" width="8" height="122" rx="2" fill="#FFD000" />
-    <text x="22" y="28" font-family="'SF Mono', sans-serif" font-size="11" font-weight="700" fill="#9CA3AF">SYSTEM PRUNING · 菜单瘦身 59%</text>
-    <text x="22" y="70" font-family="'SF Mono', sans-serif" font-size="36" font-weight="900" fill="#FFFFFF">218 <tspan fill="#FFD000">→ 89</tspan></text>
-    <text x="22" y="98" font-family="'PingFang SC', sans-serif" font-size="12" fill="#D1D5DB">下线 129 个冗余菜单 · 6 大业务回归专业系统</text>
-    <rect x="234" y="18" width="72" height="22" rx="4" fill="#FFD000" />
-    <text x="270" y="33" text-anchor="middle" font-family="'SF Mono', sans-serif" font-size="11" font-weight="800" fill="#0E1015">7s → 2s</text>
-  </g>
+  <!-- Bottom NLE Timeline Tracks Card -->
+  <g filter="url(#cinemaShadow)" transform="translate(392 318)">
+    <rect x="0" y="0" width="356" height="106" rx="16" fill="#12151D" stroke="#FFFFFF" stroke-opacity="0.12" />
+    <text x="18" y="24" font-family="'SF Mono', sans-serif" font-size="10.5" font-weight="600" fill="#94A3B8">NLE REFACTOR TIMELINE · 菜单瘦身 218 → 89</text>
 
-  <!-- Card 2: Terminal Rights Compliance -->
-  <g transform="translate(422 210)">
-    <rect x="0" y="0" width="322" height="132" rx="8" fill="url(#cardDark)" stroke="#374151" stroke-width="1.5" />
-    <text x="20" y="26" font-family="'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">分端权益自主管理 · 合规防线</text>
-    <rect x="236" y="13" width="70" height="20" rx="4" fill="#10B981" fill-opacity="0.18" stroke="#10B981" />
-    <text x="271" y="27" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="10.5" font-weight="700" fill="#34D399">零重叠拦截</text>
+    <!-- Track V1 -->
+    <rect x="18" y="38" width="44" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.06" />
+    <text x="40" y="49.5" text-anchor="middle" font-family="'SF Mono', sans-serif" font-size="9.5" fill="#94A3B8">V1</text>
+    <rect x="68" y="38" width="118" height="16" rx="4" fill="#FFD147" fill-opacity="0.88" />
+    <text x="127" y="49.5" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="9" font-weight="700" fill="#0A0B0E">一期采购底座</text>
 
-    <!-- Terminal Chips -->
-    <g transform="translate(20 44)">
-      <rect x="0" y="0" width="46" height="24" rx="4" fill="#FFD000" />
-      <text x="23" y="16" text-anchor="middle" font-family="'SF Mono', sans-serif" font-size="10.5" font-weight="800" fill="#0E1015">PC</text>
+    <!-- Track V2 -->
+    <rect x="18" y="60" width="44" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.06" />
+    <text x="40" y="71.5" text-anchor="middle" font-family="'SF Mono', sans-serif" font-size="9.5" fill="#94A3B8">V2</text>
+    <rect x="130" y="60" width="142" height="16" rx="4" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" stroke-opacity="0.55" />
+    <text x="201" y="71.5" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="9" font-weight="600" fill="#E0F2FE">全剧库 / 分成归拢</text>
 
-      <rect x="54" y="0" width="52" height="24" rx="4" fill="#FFD000" />
-      <text x="80" y="16" text-anchor="middle" font-family="'SF Mono', sans-serif" font-size="10.5" font-weight="800" fill="#0E1015">PAD</text>
+    <!-- Track V3 -->
+    <rect x="18" y="82" width="44" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.06" />
+    <text x="40" y="93.5" text-anchor="middle" font-family="'SF Mono', sans-serif" font-size="9.5" fill="#94A3B8">V3</text>
+    <rect x="192" y="82" width="146" height="16" rx="4" fill="#34D399" fill-opacity="0.24" stroke="#34D399" stroke-opacity="0.5" />
+    <text x="265" y="93.5" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="9" font-weight="600" fill="#D1FAE5">权益 · 自制 · 去O</text>
 
-      <rect x="114" y="0" width="68" height="24" rx="4" fill="#232732" stroke="#FFD000" />
-      <text x="148" y="16" text-anchor="middle" font-family="'SF Mono', sans-serif" font-size="10.5" font-weight="700" fill="#FFD000">Mobile</text>
-
-      <rect x="190" y="0" width="48" height="24" rx="4" fill="#232732" stroke="#4B5563" />
-      <text x="214" y="16" text-anchor="middle" font-family="'SF Mono', sans-serif" font-size="10.5" font-weight="700" fill="#E5E7EB">OTT</text>
-
-      <rect x="246" y="0" width="46" height="24" rx="4" fill="#232732" stroke="#4B5563" />
-      <text x="269" y="16" text-anchor="middle" font-family="'SF Mono', sans-serif" font-size="10.5" font-weight="700" fill="#E5E7EB">IPTV</text>
-    </g>
-
-    <!-- Rule Strip -->
-    <rect x="20" y="82" width="284" height="34" rx="4" fill="#1E2028" stroke="#F43F5E" stroke-opacity="0.55" />
-    <circle cx="34" cy="99" r="4" fill="#F43F5E" />
-    <text x="46" y="103" font-family="'PingFang SC', sans-serif" font-size="11" fill="#FCA5A5">前7后15超期校验 · 未签合同法务自动预警</text>
-  </g>
-
-  <!-- Card 3: Data Consistency Chain -->
-  <g transform="translate(422 358)">
-    <rect x="0" y="0" width="322" height="72" rx="8" fill="#FFD000" />
-    <text x="18" y="26" font-family="'PingFang SC', sans-serif" font-size="12" font-weight="800" fill="#0E1015">剧集级调增调减 · 全链路数据唯一源</text>
-    <text x="18" y="50" font-family="'SF Mono', 'PingFang SC', sans-serif" font-size="12" font-weight="800" fill="#1F2937">EBS预算 ≥ 采购总金额 ≥ 合同 ≥ 已付款</text>
+    <!-- Playhead Line across Tracks -->
+    <line x1="256" y1="34" x2="256" y2="100" stroke="#FFD147" stroke-width="1.5" />
+    <polygon points="251,32 261,32 256,38" fill="#FFD147" />
   </g>
 </svg>

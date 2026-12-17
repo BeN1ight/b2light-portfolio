@@ -129,7 +129,7 @@ const B2LIGHT_DATA = {
       summary: "主导 16 年老系统三期重构与去 O 演进：将 218 个菜单瘦身至 89 个，采购/合同/付款回归专业系统（7s→2s 提速 70%），分端权益年避诉损 50 万+，完成调增调减与自制重构。",
       tags: ["菜单 218→89", "分端权益风控", "去O与BI先行"],
       url: "projects/sohu-copyright.html",
-      thumb: "assets/projects/sohu-copyright/cover.svg",
+      thumb: "assets/projects/sohu-copyright/cover.svg?v=20261217b",
       imageCount: 5,
       themeColor: "#eab308",
       artType: "videoCopyright",
@@ -452,13 +452,16 @@ function renderProjectArtworkSVG(proj) {
   const presets = {
     videoCopyright: `
       <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
-        <rect width="640" height="400" fill="#0e1015"/>
-        <rect x="44" y="44" width="552" height="312" rx="12" fill="#161820" stroke="#ffd000" stroke-width="2"/>
-        <rect x="74" y="74" width="160" height="24" rx="4" fill="#ffd000"/>
-        <rect x="74" y="116" width="240" height="18" rx="4" fill="#ffffff" fill-opacity="0.88"/>
-        <rect x="74" y="154" width="180" height="12" rx="4" fill="#9ca3af" fill-opacity="0.55"/>
-        <rect x="356" y="74" width="208" height="120" rx="8" fill="#1f232e" stroke="#ffd000"/>
-        <rect x="356" y="210" width="208" height="114" rx="8" fill="#ffd000"/>
+        <rect width="640" height="400" fill="#07080b"/>
+        <circle cx="480" cy="80" r="180" fill="#ffd147" fill-opacity="0.14"/>
+        <rect x="44" y="44" width="552" height="312" rx="20" fill="#101218" stroke="#ffd147" stroke-opacity="0.28"/>
+        <circle cx="110" cy="110" r="24" fill="#ffd147"/>
+        <polygon points="105,100 105,120 121,110" fill="#07080b"/>
+        <rect x="86" y="158" width="210" height="16" rx="8" fill="#f8fafc" fill-opacity="0.88"/>
+        <rect x="86" y="188" width="160" height="12" rx="6" fill="#94a3b8" fill-opacity="0.5"/>
+        <rect x="336" y="88" width="224" height="132" rx="14" fill="#161922" stroke="#ffd147" stroke-opacity="0.35"/>
+        <rect x="336" y="236" width="224" height="82" rx="14" fill="#161922"/>
+        <rect x="356" y="264" width="184" height="6" rx="3" fill="#ffd147"/>
       </svg>`,
     enterpriseTravel: `
       <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
