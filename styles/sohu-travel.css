@@ -70,6 +70,8 @@ html[data-theme="dark"] {
 /* Main Full-Bleed Layout */
 .st-main {
   width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
   margin: 0;
   padding: 0 0 84px;
   color: var(--st-ink);
@@ -1523,8 +1525,14 @@ html[data-theme="dark"] .st-figma-frame--mobile {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .st-float-toast {
-    right: 8px;
-    bottom: -10px;
+    position: static;
+    margin-top: 12px;
+    width: 100%;
+    max-width: 500px;
+  }
+  .st-hero-stage {
+    flex-direction: column;
+    min-height: 0;
   }
 }
 
