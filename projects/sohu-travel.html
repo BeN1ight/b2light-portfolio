@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>搜狐差旅系统 · 企业级商旅数智化重构 | B2light 产品经理作品集</title>
+  <meta
+    name="description"
+    content="搜狐企业差旅系统全链路重构与智能化演进案例：涵盖日常/项目/高管/国际四大差旅场景、商旅 SaaS 调研选型、数电票自动化验真、租车与云文档数据座舱及差旅 AI 助手落地，助力日常运维量降低 80%、ES 录票效率提升 80%+。"
+  />
+  <link rel="icon" type="image/jpeg" href="../assets/logo-avatar.jpg" />
+  <link rel="apple-touch-icon" href="../assets/logo-avatar.jpg" />
+  <link rel="stylesheet" href="../styles/index.css" />
+  <link rel="stylesheet" href="../styles/detail.css" />
+  <link rel="stylesheet" href="../styles/sohu-travel.css?v=20261217b" />
+</head>
+<body class="detail-fullscreen-gallery st-page">
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--one"></div>
+    <div class="ambient-orb ambient-orb--two"></div>
+    <div class="ambient-orb ambient-orb--three"></div>
+  </div>
+
+  <!-- Floating Apple Liquid Glass Navigation -->
+  <header class="detail-nav-shell">
+    <nav id="detail-glass-nav" class="detail-nav glass-surface" aria-label="详情页导航">
+      <div class="detail-breadcrumbs">
+        <a href="../index.html" class="crumb-pill">← 返回首页</a>
+        <a href="../index.html#projects" class="crumb-pill">代表项目</a>
+        <span class="crumb-current">搜狐差旅系统 · 数智化重构</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换浅色银白与深空钛金属主题" title="切换外观主题">◐</button>
+      </div>
+      <div class="detail-progress-track" aria-hidden="true">
+        <div id="detail-progress-bar" class="detail-progress-bar"></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Floating Desktop TOC Rail -->
+  <aside class="st-toc-rail" aria-label="章节导航">
+    <a href="#st-hero" class="st-toc-link is-active">00 概览</a>
+    <a href="#st-about" class="st-toc-link">01 业务与选型</a>
+    <a href="#st-arch" class="st-toc-link">02 用户与架构</a>
+    <a href="#st-journey" class="st-toc-link">03 体验地图</a>
+    <a href="#st-req" class="st-toc-link">04 需求治理</a>
+    <a href="#st-daily" class="st-toc-link">05 日常差旅重构</a>
+    <a href="#st-einvoice" class="st-toc-link">06 数电票验真</a>
+    <a href="#st-project" class="st-toc-link">07 订票与项目租车</a>
+    <a href="#st-ai" class="st-toc-link">08 差旅 AI 助手</a>
+    <a href="#st-impact" class="st-toc-link">09 成果与复盘</a>
+  </aside>
+
+  <main class="detail-page-main st-main">
+    <!-- ====================================================================
+         00 / Hero Cover Showcase
+         ==================================================================== -->
+    <section id="st-hero" class="st-hero">
+      <svg class="st-hero-flight-bg" viewBox="0 0 1440 720" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="1220" cy="140" r="280" fill="#06B6D4" fill-opacity="0.14" />
+        <circle cx="200" cy="600" r="260" fill="#0284C7" fill-opacity="0.18" />
+        <path class="st-flight-arc" d="M-40 580 C 260 430, 560 180, 1180 120" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="2" />
+        <path class="st-flight-arc" d="M120 690 C 480 510, 880 390, 1490 220" stroke="#22D3EE" stroke-opacity="0.22" stroke-width="1.5" />
+        <circle cx="885" cy="186" r="5" fill="#22D3EE" />
+        <circle cx="885" cy="186" r="14" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="1.5" />
+      </svg>
+
+      <div class="st-container">
+        <div class="st-hero-grid">
+          <div class="st-reveal is-visible">
+            <span class="st-hero-kicker">SOHU ENTERPRISE TRAVEL · 2025.04 – 2026.12</span>
+            <h1 class="st-hero-title">
+              搜狐差旅系统<br />
+              <span class="st-hero-title-accent">全链路重构与数智化升级</span>
+            </h1>
+            <p class="st-hero-lead">
+              统筹搜狐集团日常差旅、国际/港澳台、高管与项目差旅四大核心业务线，完成入口合并、PR 后补与非阻塞预算重构、国家数电票自动化验真、宝库订票排雷、项目差旅 2.0 租车闭环及差旅 AI 助手（接入技术平台主 Agent），在多部门复杂协同下获评<strong>「搜狐年度优秀员工」</strong>。
+            </p>
+            <div class="st-hero-badges">
+              <span class="st-hero-pill st-hero-pill--cyan">PC 工作台 · 狐小e · AI Agent</span>
+              <span class="st-hero-pill">集团 / 媒体 / 视频全员覆盖</span>
+              <span class="st-hero-pill">JDK 1.8 &amp; Spring 5.3 底座升级</span>
+            </div>
+            <div class="st-hero-meta-row">
+              <span>担任角色：<strong>核心产品经理（需求统筹 / 架构协同 / 全生命周期交付）</strong></span>
+              <span>对接生态：<strong>宝库 TMC · PS · PR · ERP · 云文档 · 狐小e</strong></span>
+            </div>
+          </div>
+
+          <div class="st-hero-stage st-reveal is-visible">
+            <div class="st-device-pc">
+              <div class="st-device-chrome">
+                <div class="st-chrome-dots"><span></span><span></span><span></span></div>
+                <span>统一差旅工作台 · 智能行程路由</span>
+                <span class="st-chip st-chip--info" style="font-size:10px;">v3.0 Live</span>
+              </div>
+              <div class="st-device-body">
+                <div class="st-mini-route">
+                  <div>
+                    <span class="st-mini-sub">DEPARTURE · 宝库实时资源</span>
+                    <span class="st-mini-city">北京 PEK</span>
+                  </div>
+                  <div class="st-mini-arrow">国内日常 · 自动匹配</div>
+                  <div style="text-align:right;">
+                    <span class="st-mini-sub">ARRIVAL · 预算已预占</span>
+                    <span class="st-mini-city">上海 SHA</span>
+                  </div>
+                </div>
+                <div class="st-mini-panels">
+                  <div class="st-mini-card">
+                    <span>数电票批量验真</span>
+                    <strong>+80% 提效</strong>
+                    <span style="display:block;margin-top:4px;color:#94a3b8;">客票号 + 抬头 + 金额自动核验</span>
+                  </div>
+                  <div class="st-mini-card">
+                    <span>日常差旅运维量</span>
+                    <strong>-80% 工单</strong>
+                    <span style="display:block;margin-top:4px;color:#94a3b8;">入口合并 · PR 后补 · 零阻塞</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="st-float-toast">
+              <span class="st-pulse-dot"></span>
+              <div>
+                <strong>差旅 AI 子 Agent 已接入技术平台主 Agent</strong>
+                <div style="font-size:11px;color:#a7f3d0;">首字响应 ≤ 3s · 问题解决率 ≥ 70%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-hero-kpis st-reveal is-visible">
+          <article class="st-kpi-glass">
+            <span class="st-kpi-num" data-count-to="80" data-prefix="-" data-suffix="%">-80%</span>
+            <span class="st-kpi-label">日常差旅运维工单降幅</span>
+            <span class="st-kpi-note">合并申请入口 + 消除阻塞卡点</span>
+          </article>
+          <article class="st-kpi-glass">
+            <span class="st-kpi-num" data-count-to="80" data-prefix="+" data-suffix="%+">+80%+</span>
+            <span class="st-kpi-label">ES 月结票据录入提效</span>
+            <span class="st-kpi-note">数电票批量上传与自动验真替代人工</span>
+          </article>
+          <article class="st-kpi-glass">
+            <span class="st-kpi-num" data-count-to="40" data-prefix="+" data-suffix="%">+40%</span>
+            <span class="st-kpi-label">员工服务中心（ES）提效</span>
+            <span class="st-kpi-note">全流程在线化与 AI 自助问答分流</span>
+          </article>
+          <article class="st-kpi-glass">
+            <span class="st-kpi-num" data-count-to="200" data-suffix="+">200+</span>
+            <span class="st-kpi-label">统筹落地优化与稳定性治理</span>
+            <span class="st-kpi-note">覆盖订票、租车、预算与周度发版</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         01 / About Travel System: 背景、业务体量与 SaaS 选型调研
+         ==================================================================== -->
+    <section id="st-about" class="st-band">
+      <div class="st-container">
+        <div class="st-chapter-head st-reveal">
+          <div>
+            <span class="st-cn-tag">关于差旅系统</span>
+            <h2 class="st-display-en">About <span>Travel System</span></h2>
+          </div>
+          <p class="st-chapter-summary">
+            作为集团级费用与出行中枢，差旅系统连接员工出行体验、ES 服务效率与财务预算合规。随着业务规模扩大与数电票政策落地，系统进入深度重构周期。
+          </p>
+        </div>
+
+        <div class="st-subbar st-reveal">
+          <span class="st-subbar-dot"></span>
+          <span class="st-subbar-title">产品简介与业务痛点</span>
+          <span class="st-subbar-en">/ Product Overview &amp; Pain Points</span>
+          <span class="st-subbar-line"></span>
+          <span class="st-subbar-num">01</span>
+        </div>
+
+        <div class="st-grid-2 st-reveal">
+          <article class="st-card">
+            <h3 style="margin:0 0 12px;font-size:18px;">多业务线承载的集团级商旅中枢</h3>
+            <p class="st-prose">
+              搜狐差旅系统服务于<strong>集团、媒体、视频</strong>三大业务板块，覆盖<strong>国内日常、国际及港澳台、高管差旅、项目差旅（大型活动/节目制作/跨区采编）</strong>四大场景。内部采用“自研差旅管控中台 + 宝库第三方订票网关”双引擎模式，打通了从出行申请、预算预占、多级审批、机酒火及用车预订，到月结对账与财务付款的全生命周期。
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
+              <span class="st-chip st-chip--info">日常差旅</span>
+              <span class="st-chip st-chip--info">国际 / 港澳台</span>
+              <span class="st-chip st-chip--info">高管及助理代提</span>
+              <span class="st-chip st-chip--info">大型项目团组</span>
+            </div>
+          </article>
+
+          <article class="st-card">
+            <h3 style="margin:0 0 12px;font-size:18px;">重构前的四大核心系统瓶颈</h3>
+            <div style="display:grid;gap:10px;font-size:13.5px;color:var(--st-ink-sub);">
+              <div style="padding:10px 12px;border-radius:12px;background:var(--st-card-subtle);border:1px solid var(--st-border);">
+                <strong style="color:var(--st-danger);">01. 入口割裂与流程阻塞：</strong>国内外申请入口分离，紧急出差只能线下邮件审批后再人工改单；当第三方未返回参考预算时，提交按钮直接锁死。
+              </div>
+              <div style="padding:10px 12px;border-radius:12px;background:var(--st-card-subtle);border:1px solid var(--st-border);">
+                <strong style="color:var(--st-amber);">02. 数电票合规冲击：</strong>民航与铁路全面推行行程单数字化，原有纸质分发、线下核对模式无法满足电子发票批量验真与进项税拆分要求。
+              </div>
+              <div style="padding:10px 12px;border-radius:12px;background:var(--st-card-subtle);border:1px solid var(--st-border);">
+                <strong style="color:var(--st-accent);">03. 项目差旅与数据同步脆弱：</strong>项目组多人多程频繁变更缺乏统筹看板；宝库城市库、bookCode 与 PR 占用易因并发或报文过长产生工单。
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="st-subbar st-reveal">
+          <span class="st-subbar-dot"></span>
+          <span class="st-subbar-title">业务体量与成本结构盘点</span>
+          <span class="st-subbar-en">/ Scale &amp; Cost Structure (2025 Annual Baseline)</span>
+          <span class="st-subbar-line"></span>
+          <span class="st-subbar-num">02</span>
+        </div>
+
+        <div class="st-big-stats st-reveal">
+          <div class="st-big-stat">
+            <div class="st-big-stat-val"><span data-count-to="4360" style="color:var(--st-ink);font-size:1em;">4360</span><span>单/年</span></div>
+            <div class="st-big-stat-lbl">年度系统差旅申请单总量（覆盖机票/酒店/火车/用车）</div>
+          </div>
+          <div class="st-big-stat">
+            <div class="st-big-stat-val"><span data-count-to="4041" style="color:var(--st-ink);font-size:1em;">4041</span><span>单/年</span></div>
+            <div class="st-big-stat-lbl">年度差旅相关报销单（占整体报销单量 32.7%）</div>
+          </div>
+          <div class="st-big-stat">
+            <div class="st-big-stat-val">2,030<span>万+</span></div>
+            <div class="st-big-stat-lbl">年度差旅综合总成本（含票务、服务费及产研/ES/财务人力）</div>
+          </div>
+        </div>
+
+        <div class="st-card st-reveal" style="margin-top:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;">
+            <h3 style="margin:0;font-size:16.5px;">年度差旅全成本结构拆解（脱敏圆整口径）</h3>
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--st-ink-muted);">TOTAL ≈ 2,032 万元</span>
+          </div>
+          <div class="st-stack-bar" role="img" aria-label="年度差旅成本构成：票务交通占80.4%，运维及业务人力占18.0%，技术与渠道服务费占1.5%">
+            <div class="st-stack-seg" style="width:54.02%;background:#0891b2;" title="机票采购 54.0%"></div>
+            <div class="st-stack-seg" style="width:12.44%;background:#0284c7;" title="酒店住宿 12.4%"></div>
+            <div class="st-stack-seg" style="width:7.48%;background:#38bdf8;" title="差旅打车 7.5%"></div>
+            <div class="st-stack-seg" style="width:6.39%;background:#67e8f9;" title="火车票 6.4%"></div>
+            <div class="st-stack-seg" style="width:18.04%;background:#f59e0b;" title="ERP/ES/财务人力成本 18.0%"></div>
+            <div class="st-stack-seg" style="width:1.63%;background:#10b981;" title="渠道及技术服务费 1.5%"></div>
+          </div>
+          <div class="st-legend-list">
+            <div class="st-legend-item">
+              <span class="st-legend-left"><span class="st-swatch" style="background:#0891b2;"></span>机票采购</span>
+              <strong>54.0%</strong>
+            </div>
+            <div class="st-legend-item">
+              <span class="st-legend-left"><span class="st-swatch" style="background:#0284c7;"></span>酒店住宿</span>
+              <strong>12.4%</strong>
+            </div>
+            <div class="st-legend-item">
+              <span class="st-legend-left"><span class="st-swatch" style="background:#38bdf8;"></span>打车 &amp; 火车</span>
+              <strong>13.9%</strong>
+            </div>
+            <div class="st-legend-item">
+              <span class="st-legend-left"><span class="st-swatch" style="background:#f59e0b;"></span>ERP / ES / 财务人力</span>
+              <strong>18.0%</strong>
+            </div>
+            <div class="st-legend-item">
+              <span class="st-legend-left"><span class="st-swatch" style="background:#10b981;"></span>渠道与技术服务费</span>
+              <strong>1.5%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-subbar st-reveal">
+          <span class="st-subbar-dot"></span>
+          <span class="st-subbar-title">自研重构 vs 商旅 SaaS 选型调研</span>
+          <span class="st-subbar-en">/ Build vs Buy Evaluation</span>
+          <span class="st-subbar-line"></span>
+          <span class="st-subbar-num">03</span>
+        </div>
+
+        <div class="st-table-wrap st-reveal">
+          <table class="st-table">
+            <thead>
+              <tr>
+                <th>评估方案</th>
+                <th>核心模式与定位</th>
+                <th>搜狐精细化场景满足度</th>
+                <th>关键优劣势与决策结论</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-highlight">
+                <td>自研管控系统 + 宝库直连（保留重构）</td>
+                <td>强财务管控 + ES 人工兜底 + 复杂多类型审批</td>
+                <td>
+                  <span class="st-dot-meter" aria-label="100% 满足">
+                    <span class="st-dot is-on"></span><span class="st-dot is-on"></span><span class="st-dot is-on"></span><span class="st-dot is-on"></span><span class="st-dot is-on"></span>
+                  </span>
+                  <span style="margin-left:8px;font-family:var(--font-mono);">100%</span>
+                </td>
+                <td><span class="st-chip st-chip--ok">最终采纳</span> 深度贴合 PR 预算校验、高管代提、项目团组与分司财务核算；通过技术底座升级消除历史同步故障。</td>
+              </tr>
+              <tr>
+                <td>主流商旅 SaaS 方案 A（全生态平台）</td>
+                <td>标准化申请-预订-月结合账</td>
+                <td>
+                  <span class="st-dot-meter"><span class="st-dot is-on"></span><span class="st-dot is-on"></span><span class="st-dot is-amber"></span><span class="st-dot"></span><span class="st-dot"></span></span>
+                  <span style="margin-left:8px;font-family:var(--font-mono);">50%</span>
+                </td>
+                <td>虽可减少部分订单回传运维，但无法支持 PR 行授权后补、多嘉宾批量导入与定制化项目租车分摊逻辑。</td>
+              </tr>
+              <tr>
+                <td>主流商旅 SaaS 方案 B / C（出行/聚合类）</td>
+                <td>按舱位控制、轻审批流</td>
+                <td>
+                  <span class="st-dot-meter"><span class="st-dot is-on"></span><span class="st-dot is-on"></span><span class="st-dot"></span><span class="st-dot"></span><span class="st-dot"></span></span>
+                  <span style="margin-left:8px;font-family:var(--font-mono);">36%–41%</span>
+                </td>
+                <td>组织架构需外部同步且难以适配“按金额动态控制 + 多段行程差异化超标”的内部内控体系。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02 / Users & Architecture: 五类核心用户与全景系统架构
+         ==================================================================== -->
+    <section id="st-arch" class="st-band st-band--alt">
+      <div class="st-container">
+        <div class="st-chapter-head st-reveal">
+          <div>
+            <span class="st-cn-tag">用户画像与系统架构</span>
+            <h2 class="st-display-en">Users &amp; <span>Architecture</span></h2>
+          </div>
+          <p class="st-chapter-summary">
+            兼顾一线出差员工的极简提单体感、审批人的清晰决策视角，以及 ES 与财务在复杂退改、PR 占款与数电票核算中的准确性要求。
+          </p>
+        </div>
+
+        <div class="st-subbar st-reveal">
+          <span class="st-subbar-dot"></span>
+          <span class="st-subbar-title">五类核心角色与诉求拆解</span>
+          <span class="st-subbar-en">/ Core Personas</span>
+          <span class="st-subbar-line"></span>
+          <span class="st-subbar-num">01</span>
+        </div>
+
+        <div class="st-persona-grid st-reveal">
+          <article class="st-persona-card">
+            <div>
+              <span class="st-persona-tag">高频刚需 · 主力</span>
+              <h3 class="st-persona-role">普通及高频出差员工</h3>
+              <p class="st-prose" style="font-size:12.5px;">年出差 1–20+ 次，不熟悉细则，害怕无意超标或报销被打回。</p>
+            </div>
+            <div style="font-size:12px;color:var(--st-accent);font-weight:600;">核心诉求：入口不迷路 · 10 秒查标准 · 移动快速订票</div>
+          </article>
+          <article class="st-persona-card">
+            <div>
+              <span class="st-persona-tag">协同枢纽</span>
+              <h3 class="st-persona-role">项目接口人 &amp; 助理</h3>
+              <p class="st-prose" style="font-size:12.5px;">统筹大型节目/市场活动及高管出行，涉及嘉宾批量导入与行程频繁调整。</p>
+            </div>
+            <div style="font-size:12px;color:var(--st-accent);font-weight:600;">核心诉求：批量导入 · 租车变更 · 统筹进展看板</div>
+          </article>
+          <article class="st-persona-card">
+            <div>
+              <span class="st-persona-tag">决策节点</span>
+              <h3 class="st-persona-role">各级审批人（含 VP）</h3>
+              <p class="st-prose" style="font-size:12.5px;">多在移动端（狐小e）碎片化审批，极反感冗余字段干扰判断。</p>
+            </div>
+            <div style="font-size:12px;color:var(--st-accent);font-weight:600;">核心诉求：按人聚合展示 · 变更/超标金额高亮</div>
+          </article>
+          <article class="st-persona-card">
+            <div>
+              <span class="st-persona-tag">核心运营 · 4 人</span>
+              <h3 class="st-persona-role">ES 员工服务中心</h3>
+              <p class="st-prose" style="font-size:12.5px;">负责预算补填、手工录票、高管/项目调车、月结账单与发票核对。</p>
+            </div>
+            <div style="font-size:12px;color:var(--st-accent);font-weight:600;">核心诉求：减少政策答疑 · 数电票自动校验 · 少走线下</div>
+          </article>
+          <article class="st-persona-card">
+            <div>
+              <span class="st-persona-tag">合规底线</span>
+              <h3 class="st-persona-role">财务核算与内控</h3>
+              <p class="st-prose" style="font-size:12.5px;">把控 PR 采购预占用、费用归属公司、电子行程单及进项税抵扣规范。</p>
+            </div>
+            <div style="font-size:12px;color:var(--st-accent);font-weight:600;">核心诉求：账票一致 · 税额拆分 · PR 全链路可溯</div>
+          </article>
+        </div>
+
+        <div class="st-subbar st-reveal">
+          <span class="st-subbar-dot"></span>
+          <span class="st-subbar-title">全景系统架构与技术底座升级（可点击探索）</span>
+          <span class="st-subbar-en">/ Interactive System Architecture</span>
+          <span class="st-subbar-line"></span>
+          <span class="st-subbar-num">02</span>
+        </div>
+
+        <div class="st-arch-shell st-reveal">
+          <div class="st-arch-tabs" role="tablist" aria-label="系统架构分层切换">
+            <button type="button" class="st-tab-btn is-active" data-arch-target="touchpoints">01 多端交互触点层</button>
+            <button type="button" class="st-tab-btn" data-arch-target="engines">02 核心差旅业务引擎层</button>
+            <button type="button" class="st-tab-btn" data-arch-target="external">03 外部商旅与税务生态层</button>
+            <button type="button" class="st-tab-btn" data-arch-target="foundation">04 内部中台与技术底座</button>
+          </div>
+
+          <div class="st-arch-layers">
+            <div class="st-arch-layer is-selected" data-arch-layer="touchpoints">
+              <div class="st-arch-layer-head">
+                <span class="st-arch-layer-title">L1 · 多端体验触点层（统一口径与移动优先）</span>
+                <span class="st-arch-layer-code">WEB · FOX-E · AI DRAWER</span>
+              </div>
+              <div class="st-arch-nodes">
+                <span class="st-arch-node">PC 差旅工作台</span>
+                <span class="st-arch-node">狐小e 移动审批与提单</span>
+                <span class="st-arch-node">ES 运营与录票工作台</span>
+                <span class="st-arch-node">差旅 AI 助手（流式问答）</span>
+              </div>
+            </div>
+
+            <div class="st-arch-layer" data-arch-layer="engines">
+              <div class="st-arch-layer-head">
+                <span class="st-arch-layer-title">L2 · 差旅核心业务引擎层（本次重构主战场）</span>
+                <span class="st-arch-layer-code">APPLICATION · BUDGET · INVOICE · RENTAL</span>
+              </div>
+              <div class="st-arch-nodes">
+                <span class="st-arch-node">智能识别与统一申请引擎</span>
+                <span class="st-arch-node">变更与超标合流审批引擎</span>
+                <span class="st-arch-node">PR 预占用 / 后补校验引擎</span>
+                <span class="st-arch-node">宝库订票网关（bookCode 防覆盖）</span>
+                <span class="st-arch-node">数电票解析与自动验真台</span>
+                <span class="st-arch-node">项目统筹与租车双维视图</span>
+              </div>
+            </div>
+
+            <div class="st-arch-layer" data-arch-layer="external">
+              <div class="st-arch-layer-head">
+                <span class="st-arch-layer-title">L3 · 外部商旅资源与税务合规接口层</span>
+                <span class="st-arch-layer-code">TMC GATEWAY · E-TAX</span>
+              </div>
+              <div class="st-arch-nodes">
+                <span class="st-arch-node">宝库商旅（机/酒/火资源 &amp; 城市库）</span>
+                <span class="st-arch-node">元通 / UATP 航司月结渠道</span>
+                <span class="st-arch-node">国航两方（惠商旅）</span>
+                <span class="st-arch-node">数电票税控验真服务</span>
+              </div>
+            </div>
+
+            <div class="st-arch-layer" data-arch-layer="foundation">
+              <div class="st-arch-layer-head">
+                <span class="st-arch-layer-title">L4 · 企业内部中台联动 &amp; 技术架构焕新底座</span>
+                <span class="st-arch-layer-code">JDK 1.8 · SPRING 5.3 · REDIS · AGENT</span>
+              </div>
+              <div class="st-arch-nodes">
+                <span class="st-arch-node">PS 人事（职级 / 签发国编码）</span>
+                <span class="st-arch-node">PR 采购预算系统</span>
+                <span class="st-arch-node">ERP 结账与付款单</span>
+                <span class="st-arch-node">云文档轻维表实时同步</span>
+                <span class="st-arch-node">技术平台主 Agent 路由</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="st-arch-inspector" class="st-arch-inspector">
+            <strong>多端触点层</strong>：整合 PC 端工作台、移动端「狐小e」与差旅 AI 助手（PC 右侧抽屉 + 移动首页入口），实现日常/国际/高管/项目四类场景同源数据展示与移动审批卡片优化。
+          </div>
+
+          <div class="st-grid-4" style="margin-top:16px;">
+            <div class="st-card" style="padding:14px 16px;">
+              <div style="font-family:var(--font-mono);font-size:18px;font-weight:800;color:var(--st-accent);">1.6 → 1.8</div>
+              <div style="font-size:12px;color:var(--st-ink-muted);margin-top:4px;">JDK &amp; Spring 3→5.3 底座升级，接入扁鹊全链路监控</div>
+            </div>
+            <div class="st-card" style="padding:14px 16px;">
+              <div style="font-family:var(--font-mono);font-size:18px;font-weight:800;color:var(--st-accent);">秒级 → 毫秒级</div>
+              <div style="font-size:12px;color:var(--st-ink-muted);margin-top:4px;">报预算与审批高频接口提速 30%–40%，慢查询降 50%</div>
+            </div>
+            <div class="st-card" style="padding:14px 16px;">
+              <div style="font-family:var(--font-mono);font-size:18px;font-weight:800;color:var(--st-accent);">+100%</div>
+              <div style="font-size:12px;color:var(--st-ink-muted);margin-top:4px;">定时任务接入统一调度平台，故障自动告警与重试</div>
+            </div>
+            <div class="st-card" style="padding:14px 16px;">
+              <div style="font-family:var(--font-mono);font-size:18px;font-weight:800;color:var(--st-accent);">≤ 5 分钟</div>
+              <div style="font-size:12px;color:var(--st-ink-muted);margin-top:4px;">灰度发布与光速回滚止损，全量发布故障率降 ≥50%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03 / User Experience Map: 端到端用户旅程与情绪曲线
+         ==================================================================== -->
+    <section id="st-journey" class="st-band">
+      <div class="st-container">
+        <div class="st-chapter-head st-reveal">
+          <div>
+            <span class="st-cn-tag">用户体验地图</span>
+            <h2 class="st-display-en">User <span>Experience Map</span></h2>
+          </div>
+          <p class="st-chapter-summary">
+            沿着员工从行前查标准到行后财务结账的 6 个关键阶段，定位“情绪低谷”（卡点与信息黑盒），提炼结构化产品机会点。
+          </p>
+        </div>
+
+        <div class="st-journey-wrap st-reveal">
+          <div class="st-emotion-band">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:12.5px;font-weight:700;color:var(--st-ink);">重构前用户情绪曲线（痛点谷底） vs 重构后顺畅体验路径</span>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--st-accent);">— 重构后跃升曲线 &nbsp; --- 原体验低谷</span>
+            </div>
+            <svg viewBox="0 0 960 110" style="width:100%;height:auto;display:block;" role="img" aria-label="6阶段用户情绪曲线对比图">
+              <!-- Baseline dashed -->
+              <path d="M80 42 C 180 78, 240 92, 320 82 C 400 72, 460 88, 560 76 C 650 66, 700 94, 800 84 C 860 78, 890 66, 910 56" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5" />
+              <!-- Improved curve -->
+              <path d="M80 34 C 180 28, 240 24, 320 30 C 400 36, 460 22, 560 26 C 650 30, 700 22, 800 26 C 860 28, 890 20, 910 18" fill="none" stroke="#0891b2" stroke-width="3.5" stroke-linecap="round" />
+              <!-- Points -->
+              <circle cx="80" cy="34" r="5" fill="#0891b2" /><circle cx="240" cy="25" r="5" fill="#0891b2" />
+              <circle cx="400" cy="34" r="5" fill="#0891b2" /><circle cx="560" cy="26" r="5" fill="#0891b2" />
+              <circle cx="720" cy="25" r="5" fill="#0891b2" /><circle cx="885" cy="19" r="5" fill="#10b981" />
+              <text x="240" y="96" text-anchor="middle" font-size="10.5" fill="#ef4444">入口混乱/无预算卡死</text>
+              <text x="560" y="94" text-anchor="middle" font-size="10.5" fill="#ef4444">bookCode覆盖/报文报错</text>
+              <text x="800" y="102" text-anchor="middle" font-size="10.5" fill="#ef4444">人工分纸质行程单对账</text>
+            </svg>
+          </div>
+
+          <table class="st-journey-table">
+            <thead>
+              <tr>
+                <th class="st-journey-rowlabel">阶段</th>
+                <th class="st-journey-stage">01 政策查询</th>
+                <th class="st-journey-stage">02 申请提单</th>
+                <th class="st-journey-stage">03 审批与预算</th>
+                <th class="st-journey-stage">04 资源预订</th>
+                <th class="st-journey-stage">05 变更与用车</th>
+                <th class="st-journey-stage">06 结账与归档</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="st-journey-rowlabel">用户行为</td>
+                <td>询问城市住宿标准、同行规定与报销所需材料</td>
+                <td>选择出差城市、日期、交通工具与关联 PR 单</td>
+                <td>跟进单据卡点，ES 补填未返回的行程参考预算</td>
+                <td>跳转宝库订机酒火，或提交高管/项目租车诉求</td>
+                <td>因航班晚点或日程调整发起改期、退票或加车</td>
+                <td>回收并核验电子发票，完成月结付款与凭证留存</td>
+              </tr>
+              <tr>
+                <td class="st-journey-rowlabel">核心触点</td>
+                <td>AI 助手抽屉 / 狐小e</td>
+                <td>统一差旅申请表单</td>
+                <td>狐小e 卡片 / 审批详情页</td>
+                <td>宝库网关 / 用车申请页</td>
+                <td>变更&amp;超标合一表单</td>
+                <td>ES 发票管理台 / ERP</td>
+              </tr>
+              <tr>
+                <td class="st-journey-rowlabel">原痛点</td>
+                <td>政策散落多份文档，ES 重复咨询量大</td>
+                <td>国内外入口分家；部分小城市选不到资源</td>
+                <td>宝库无预算即阻断提交；审批信息平铺难看懂</td>
+                <td>多页面跳转导致订单回传丢失、报文超长拦截</td>
+                <td>超标与变更拆两单；租车不支持在线改删</td>
+                <td>数电票时代到来，纸质分拣与人工验真低效</td>
+              </tr>
+              <tr>
+                <td class="st-journey-rowlabel">机会点</td>
+                <td><strong>职级动态政策 AI 秒答</strong></td>
+                <td><strong>合并入口 + 宝库城市库同步</strong></td>
+                <td><strong>非阻塞待确认 + 按人聚合视图</strong></td>
+                <td><strong>bookCode 防覆盖 + 全球航线</strong></td>
+                <td><strong>变更超标合流 + 租车 Diff</strong></td>
+                <td><strong>批量上传 + 自动验真标红</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04 / Requirement Governance: 需求收集、优先级评估与路线图
+         ==================================================================== -->
+    <section id="st-req" class="st-band st-band--alt">
+      <div class="st-container">
+        <div class="st-chapter-head st-reveal">
+          <div>
+            <span class="st-cn-tag">需求收集与优先级决策</span>
+            <h2 class="st-display-en">Requirement <span>Governance</span></h2>
+          </div>
+          <p class="st-chapter-summary">
+            在有限产研人天与历史老代码约束下，通过多维调研与工单归因建立客观优先级标尺，拒绝“谁声音大先做谁”。
+          </p>
+        </div>
+
+        <div class="st-subbar st-reveal">
+          <span class="st-subbar-dot"></span>
+          <span class="st-subbar-title">四维需求收集与输入机制</span>
+          <span class="st-subbar-en">/ 4 Discovery Channels</span>
+          <span class="st-subbar-line"></span>
+          <span class="st-subbar-num">01</span>
+        </div>
+
+        <div class="st-grid-4 st-reveal">
+          <article class="st-card">
+            <span class="st-chip st-chip--info">01 业务线深度访谈</span>
+            <h3 style="margin:12px 0 8px;font-size:16px;">39 项跨板块诉求归集</h3>
+            <p class="st-prose" style="font-size:13px;">覆盖集团、媒体与视频团队，其中<strong>项目差旅占 69%</strong>，精准识别批量导入、在线协作与变更刚需。</p>
+          </article>
+          <article class="st-card">
+            <span class="st-chip st-chip--warn">02 运维工单漏斗归因</span>
+            <h3 style="margin:12px 0 8px;font-size:16px;">年 257+ 工单拆解</h3>
+            <p class="st-prose" style="font-size:13px;">剖析 ES 与研发高频处理项（项目类占 44.5%），将“订票回传丢失、城市库不一致”转化为根因治本需求。</p>
+          </article>
+          <article class="st-card">
+            <span class="st-chip st-chip--err">03 国家合规与财税刚需</span>
+            <h3 style="margin:12px 0 8px;font-size:16px;">数电票与内控红线</h3>
+            <p class="st-prose" style="font-size:13px;">紧跟民航局与国税总局数电票全面推行节点，倒排推进电子行程单解析、验真与进项税分离。</p>
+          </article>
+          <article class="st-card">
+            <span class="st-chip st-chip--ok">04 周度监控与发版闭环</span>
+            <h3 style="margin:12px 0 8px;font-size:16px;">200+ 体验小步快跑</h3>
+            <p class="st-prose" style="font-size:13px;">结合扁鹊监控慢查询指标与员工反馈，每周四常态化发版验证，保持历史问题清零与体验持续打磨。</p>
+          </article>
+        </div>
+
+        <div class="st-subbar st-reveal">
+          <span class="st-subbar-dot"></span>
+          <span class="st-subbar-title">优先级分级看板（点击筛选 P0 / P1 / P2）</span>
+          <span class="st-subbar-en">/ RICE &amp; Risk-Weighted Backlog</span>
+          <span class="st-subbar-line"></span>
+          <span class="st-subbar-num">02</span>
+        </div>
+
+        <div class="st-reveal">
+          <div class="st-req-controls" role="tablist" aria-label="按需求优先级筛选">
+            <button type="button" class="st-tab-btn is-active" data-req-filter="all">全部核心需求 (9)</button>
+            <button type="button" class="st-tab-btn" data-req-filter="P0">P0 · 合规与流程止血 (4)</button>
+            <button type="button" class="st-tab-btn" data-req-filter="P1">P1 · 核心重构与提效 (3)</button>
+            <button type="button" class="st-tab-btn" data-req-filter="P2">P2 · 数据座舱与智能化 (2)</button>
+          </div>
+
+          <div class="st-req-grid">
+            <article class="st-req-card" data-prio="P0">
+              <span class="st-prio-badge st-prio-p0">P0 · 政策合规</span>
+              <h4 style="margin:0;font-size:15.5px;">数电票上传与自动验真</h4>
+              <p class="st-prose" style="font-size:13px;">响应国家电子行程单政策，支持批量解析、客票号+金额匹配及抬头差异标红。</p>
+            </article>
+            <article class="st-req-card" data-prio="P0">
+              <span class="st-prio-badge st-prio-p0">P0 · 流程止血</span>
+              <h4 style="margin:0;font-size:15.5px;">宝库城市库与无预算不阻塞</h4>
+              <p class="st-prose" style="font-size:13px;">替换手工城市库并支持无预算时标记“待确认”流转 ES，消除售罄无法提单卡点。</p>
+            </article>
+            <article class="st-req-card" data-prio="P0">
+              <span class="st-prio-badge st-prio-p0">P0 · 应急机制</span>
+              <h4 style="margin:0;font-size:15.5px;">紧急差旅 PR 单后补闭环</h4>
+              <p class="st-prose" style="font-size:13px;">允许行程结束前通过变更流程补录关联 PR，彻底淘汰事前邮件特批。</p>
+            </article>
+            <article class="st-req-card" data-prio="P0">
+              <span class="st-prio-badge st-prio-p0">P0 · 稳定性治理</span>
+              <h4 style="margin:0;font-size:15.5px;">订票链路防丢单与三字码映射</h4>
+              <p class="st-prose" style="font-size:13px;">治理 bookCode 刷新覆盖、报文过长拦截、外籍证件签发国转码及 Redis 抖动。</p>
+            </article>
+            <article class="st-req-card" data-prio="P1">
+              <span class="st-prio-badge st-prio-p1">P1 · 架构整合</span>
+              <h4 style="margin:0;font-size:15.5px;">入口合并与变更超标合流</h4>
+              <p class="st-prose" style="font-size:13px;">按城市自动识别国内/国际差旅；重构按人聚合的 PC 与狐小e审批卡片。</p>
+            </article>
+            <article class="st-req-card" data-prio="P1">
+              <span class="st-prio-badge st-prio-p1">P1 · 场景补齐</span>
+              <h4 style="margin:0;font-size:15.5px;">高管与项目租车全变更</h4>
+              <p class="st-prose" style="font-size:13px;">打通租车增删改、乘车人时间冲突拦截与车辆/乘车人双维度精准审批。</p>
+            </article>
+            <article class="st-req-card" data-prio="P1">
+              <span class="st-prio-badge st-prio-p1">P1 · 底座演进</span>
+              <h4 style="margin:0;font-size:15.5px;">JDK 1.8 &amp; 扁鹊监控升级</h4>
+              <p class="st-prose" style="font-size:13px;">解耦老代码，核心接口响应从秒级跃升至毫秒级，支持 5 分钟快速回滚。</p>
+            </article>
+            <article class="st-req-card" data-prio="P2">
+              <span class="st-prio-badge st-prio-p2">P2 · 协同座舱</span>
+              <h4 style="margin:0;font-size:15.5px;">项目差旅云文档轻维表大盘</h4>
+              <p class="st-prose" style="font-size:13px;">实时同步交通、酒店、租车与部门明细，为 ES 与项目接口人提供开箱即用看板。</p>
+            </article>
+            <article class="st-req-card" data-prio="P2">
+              <span class="st-prio-badge st-prio-p2">P2 · AI 赋能</span>
+              <h4 style="margin:0;font-size:15.5px;">差旅 AI 助手 &amp; 主 Agent 接入</h4>
+              <p class="st-prose" style="font-size:13px;">自然语言查动态职级政策与个人单据状态，并在年底接入公司技术平台主 Agent。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05 / Core Solution 01: 日常差旅全链路重构
+         ==================================================================== -->
+    <section id="st-daily" class="st-band">
+      <div class="st-container">
+        <div class="st-chapter-head st-reveal">
+          <div>
+            <span class="st-cn-tag">核心实战一 · 日常差旅重构</span>
+            <h2 class="st-display-en">Core Workflow <span>Redesign</span></h2>
+          </div>
+          <p class="st-chapter-summary">
+            历时半年完成 497.5 人天全量交付：统一入口、合并变更超标流、放行待确认预算与按人重构审批页，上线后日常运维量锐减 80%。
+          </p>
+        </div>
+
+        <div class="st-circle-flow st-reveal">
+          <div class="st-circle-pair">
+            <div class="st-circle-node st-circle-node--problem">国内/国际<br />申请入口分裂</div>
+            <span class="st-circle-arrow">↓</span>
+            <div class="st-circle-node st-circle-node--strategy">单入口填行程<br />自动匹配类型</div>
+          </div>
+          <div class="st-circle-pair">
+            <div class="st-circle-node st-circle-node--problem">紧急出差依赖<br />事前邮件审批</div>
+            <span class="st-circle-arrow">↓</span>
+            <div class="st-circle-node st-circle-node--strategy">先审批出行<br />支持 PR 单后补</div>
+          </div>
+          <div class="st-circle-pair">
+            <div class="st-circle-node st-circle-node--problem">宝库无预算<br />直接阻塞提交</div>
+            <span class="st-circle-arrow">↓</span>
+            <div class="st-circle-node st-circle-node--strategy">标“待确认”提交<br />ES 补填 + 狐提醒</div>
+          </div>
+          <div class="st-circle-pair">
+            <div class="st-circle-node st-circle-node--problem">变更与超标割裂<br />审批字段杂乱</div>
+            <span class="st-circle-arrow">↓</span>
+            <div class="st-circle-node st-circle-node--strategy">变更超标合二为一<br />按出行人清晰呈现</div>
+          </div>
+        </div>
+
+        <!-- Before / After Interactive Comparison -->
+        <div class="st-lab-window st-reveal">
+          <div class="st-lab-header">
+            <div class="st-lab-title">
+              <span>🔄 日常差旅审批与申请体验对比（点击切换重构前后）</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="st-tab-btn is-active" data-ba-mode="after">重构后（新版体验）</button>
+              <button type="button" class="st-tab-btn" data-ba-mode="before">重构前（历史痛点）</button>
+            </div>
+          </div>
+          <div class="st-lab-body">
+            <div class="st-grid-2" data-ba-panel="after" style="display:grid;">
+              <div class="st-card" style="box-shadow:none;">
+                <span class="st-chip st-chip--ok">统一申请工作台 · 零阻塞</span>
+                <h4 style="margin:12px 0 8px;font-size:15px;">智能识别 + 宝库实时城市库</h4>
+                <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.75;color:var(--st-ink-sub);">
+                  <li>输入「北京 → 东京」自动识别为<strong>国际差旅</strong>，免去选错入口重填。</li>
+                  <li>接入宝库机场/车站子城市库，无对应交通资源即弹窗校验拦截，杜绝错单。</li>
+                  <li>当车票未开售或航班售罄无报价时，预算显示<strong>“待确认”</strong>，允许正常提交并自动路由 ES 补填，提交后通过狐小e推送通知。</li>
+                </ul>
+              </div>
+              <div class="st-card" style="box-shadow:none;">
+                <span class="st-chip st-chip--info">按出行人聚合 · 变更超标合流</span>
+                <h4 style="margin:12px 0 8px;font-size:15px;">审批视图一目了然（PC &amp; 狐小e）</h4>
+                <div style="padding:12px;border-radius:12px;background:var(--st-card-subtle);border:1px solid var(--st-border);font-size:12.5px;">
+                  <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;">
+                    <span>出行人：张明（示例）· 变更 &amp; 超标单</span>
+                    <span style="color:var(--st-amber);">超标 +¥180</span>
+                  </div>
+                  <div style="color:var(--st-ink-muted);">• 原行程：06/18 北京→上海 经济舱（¥1,120）</div>
+                  <div style="color:var(--st-accent);font-weight:600;margin-top:3px;">• 变更为：06/19 北京→上海 经济舱（¥1,300）· 原因：客户临时改期</div>
+                  <div style="margin-top:8px;font-size:11.5px;color:var(--st-emerald);">✓ 变更审批页仅展示变动行程，不再被未变更人/段淹没</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="st-grid-2" data-ba-panel="before" style="display:none;">
+              <div class="st-card" style="box-shadow:none;border-color:var(--st-danger-soft);">
+                <span class="st-chip st-chip--err">旧版申请 · 频繁卡死</span>
+                <h4 style="margin:12px 0 8px;font-size:15px;">多入口割裂 + 预算依赖阻塞</h4>
+                <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.75;color:var(--st-ink-sub);">
+                  <li>国内、国际、高管入口分散，员工选错类型需删单重提。</li>
+                  <li>本地手工城市库未区分机/火/酒资源，常选出无机场城市导致后续无法订票。</li>
+                  <li>第三方预算接口超时或售罄返回空值时，表单直接禁止提交，只能线下发邮件特批。</li>
+                </ul>
+              </div>
+              <div class="st-card" style="box-shadow:none;border-color:var(--st-danger-soft);">
+                <span class="st-chip st-chip--err">旧版审批 · 信息过载</span>
+                <h4 style="margin:12px 0 8px;font-size:15px;">单据拆分 + 平铺长表难决策</h4>
+                <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.75;color:var(--st-ink-sub);">
+                  <li>行程变更若同时触发超标，需在两个独立流程反复提交、两次等审批。</li>
+                  <li>审批页未按出行人员聚合，多人长行程需逐行人工核对差异与超标原因。</li>
+                  <li>紧急出差未预先提 PR 采购单则无法在系统走账，运维改单居高不下。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Figma UI Showcases: Daily Travel Redesign -->
+        <div class="st-figma-showcase st-reveal">
+          <div class="st-figma-head">
+            <h3 class="st-figma-head-title">🎨 Figma 真实界面设计稿 · 日常差旅重构与按人聚合视图</h3>
+            <span class="st-chip st-chip--info">点击任意界面可全屏放大对比细节</span>
+          </div>
+          <div class="st-figma-grid st-figma-grid--pc-mobile">
+            <figure class="st-figma-plate detail-plate" tabindex="0" role="button" aria-label="放大查看 PC 端出差申请与审批记录设计稿">
+              <div class="st-figma-frame st-figma-frame--tall">
+                <img src="../assets/projects/sohu-travel/ui-daily-pc.png" alt="PC 端出差申请、预算待确认提示与审批记录界面" loading="lazy" decoding="async" />
+              </div>
+              <span class="st-plate-badge">01 / 10 · 点击放大</span>
+              <figcaption class="st-plate-caption">
+                <div>
+                  <strong>PC 端 · 出差申请与审批流详情</strong>
+                  <span>支持部分行程预算“待确认”非阻塞提交、按出行人检索与全流程节点追溯</span>
+                </div>
+                <span class="st-chip st-chip--info">PC Web</span>
+              </figcaption>
+            </figure>
+
+            <div class="st-figma-side-stack">
+              <figure class="st-figma-plate detail-plate" tabindex="0" role="button" aria-label="放大查看移动端按人聚合行程详情设计稿">
+                <div class="st-figma-frame st-figma-frame--mobile">
+                  <img src="../assets/projects/sohu-travel/ui-daily-mobile.png" alt="移动端按出行人聚合与新增删除行程标签视图" loading="lazy" decoding="async" />
+                </div>
+                <span class="st-plate-badge">02 / 10 · 点击放大</span>
+                <figcaption class="st-plate-caption">
+                  <div>
+                    <strong>移动端 · 按出行人折叠与状态标签</strong>
+                    <span>审批页按人聚合行程，明确标注「新增 / 删除 / 待确认」</span>
+                  </div>
+                  <span class="st-chip st-chip--ok">狐小e</span>
+                </figcaption>
+              </figure>
+
+              <figure class="st-figma-plate detail-plate" tabindex="0" role="button" aria-label="放大查看酒店变更前后 Diff 卡片设计稿">
+                <div class="st-figma-frame" style="padding:16px;background:var(--st-card-subtle);">
+                  <img src="../assets/projects/sohu-travel/ui-daily-diff.png" alt="移动端酒店行程变更前后删除线与高亮 Diff 卡片" style="max-width:320px;border-radius:14px;box-shadow:var(--st-shadow-sm);" loading="lazy" decoding="async" />
+                </div>
+                <span class="st-plate-badge">03 / 10 · 点击放大</span>
+                <figcaption class="st-plate-caption">
+                  <div>
+                    <strong>变更对比卡片 · 城市/日期/金额 Diff</strong>
+                    <span>旧值灰字删除线 + 新值橙色高亮，3 秒识别变更焦点</span>
+                  </div>
+                  <span class="st-chip st-chip--warn">Diff 组件</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06 / Core Solution 02: 电子行程单与数电票自动化结账
+         ==================================================================== -->
+    <section id="st-einvoice" class="st-band st-band--alt">
+      <div class="st-container">
+        <div class="st-chapter-head st-reveal">
+          <div>
+            <span class="st-cn-tag">核心实战二 · 电子发票与自动验真</span>
+            <h2 class="st-display-en">E-Invoice <span>Automation</span></h2>
+          </div>
+          <p class="st-chapter-summary">
+            前瞻性响应民航与铁路全面推行电子行程单（数电票）政策，重塑月结发票管理与付款单附件链路，让 ES 月结票据录入效率飙升 80% 以上。
+          </p>
+        </div>
+
+        <div class="st-grid-3 st-reveal">
+          <article class="st-card">
+            <span class="st-chip st-chip--info">01 批量解析与二次匹配</span>
+            <h3 style="margin:12px 0 8px;font-size:16px;">出票/改期同票号精准消歧</h3>
+            <p class="st-prose" style="font-size:13px;">支持发票批量拖拽上传与二维码扫描，先按标准化<strong>电子客票号</strong>自动落位；针对出票与改期票号相同场景，引入<strong>“发票金额 = 账单总价”</strong>二次精确匹配。</p>
+          </article>
+          <article class="st-card">
+            <span class="st-chip st-chip--ok">02 三维自动校验防差错</span>
+            <h3 style="margin:12px 0 8px;font-size:16px;">购买方抬头 + 金额 + 税控验真</h3>
+            <p class="st-prose" style="font-size:13px;">自动比对账单<strong>费用公司 vs 发票购买方名称</strong>、账单总价（票价+税款+燃油+改退费）vs 发票总额，不一致项自动<strong>标红锁定并强制填写备注</strong>。</p>
+          </article>
+          <article class="st-card">
+            <span class="st-chip st-chip--warn">03 进项税拆分与付款打通</span>
+            <h3 style="margin:12px 0 8px;font-size:16px;">财务付款单无缝附加电子行程单</h3>
+            <p class="st-prose" style="font-size:13px;">依据费用归属自动拆分进项税额附件，付款单同步新增【电子票行程单】展示与全量 Excel 导出，彻底取代人工分拣纸质行程单。</p>
+          </article>
+        </div>
+
+        <!-- Interactive E-Invoice Workbench Demo -->
+        <div class="st-lab-window st-reveal">
+          <div class="st-lab-header">
+            <div class="st-lab-title">
+              <span>🧾 发票管理工作台交互模拟（账单号：ZD25070018 · 脱敏样例）</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button type="button" class="st-tab-btn is-active" data-inv-tab="flight">飞机票列表</button>
+              <button type="button" class="st-tab-btn" data-inv-tab="train">火车票列表</button>
+              <button type="button" class="st-tab-btn is-active" data-inv-filter="all">全部</button>
+              <button type="button" class="st-tab-btn" data-inv-filter="ok">仅看一致</button>
+              <button type="button" class="st-tab-btn" data-inv-filter="diff">异常 / 待核</button>
+              <button type="button" id="st-btn-verify-inv" class="st-btn-action">⚡ 一键批量验真</button>
+            </div>
+          </div>
+          <div class="st-lab-body">
+            <div id="st-inv-status-text" style="font-size:12.5px;color:var(--st-ink-muted);margin-bottom:12px;">
+              可切换飞机/火车票标签或点击「一键批量验真」体验系统自动匹配与异常标红校验逻辑：
+            </div>
+            <div class="st-table-wrap">
+              <table class="st-table">
+                <thead>
+                  <tr>
+                    <th>差旅单号</th>
+                    <th>电子客票号</th>
+                    <th>票据类型</th>
+                    <th>结算渠道</th>
+                    <th>账单金额</th>
+                    <th>发票金额</th>
+                    <th>核验结果</th>
+                    <th>系统提示 / 备注约束</th>
+                  </tr>
+                </thead>
+                <tbody id="st-inv-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-shot-slot st-reveal">
+          <div class="st-shot-slot-meta">
+            <span class="st-slot-code">💡 MODULE NOTE · 数电票月结工作台（上方已提供交互式高保真模拟）</span>
+            <h4>数电票批量上传与自动验真后台交互说明</h4>
+            <p>本次 Figma 链接聚焦前台提单、订票与 AI 助手；数电票结账后台逻辑已依据 PRD 在上方工作台完整还原，后续如需追加脱敏后台截图可随时替换扩展。</p>
+          </div>
+          <span class="st-slot-badge">可交互模拟已就绪</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07 / Core Solution 03: 订票稳定性治理、项目差旅 2.0 与租车闭环
+         ==================================================================== -->
+    <section id="st-project" class="st-band">
+      <div class="st-container">
+        <div class="st-chapter-head st-reveal">
+          <div>
+            <span class="st-cn-tag">核心实战三 · 订票稳定性与项目租车闭环</span>
+            <h2 class="st-display-en">Booking, Projects <span>&amp; Fleet</span></h2>
+          </div>
+          <p class="st-chapter-summary">
+            直面多端订票卡顿丢单、国际航线受限、项目统筹数据缺失及租车变更难等高发痛点，系统性治本排雷并上线轻维表实时大盘。
+          </p>
+        </div>
+
+        <div class="st-subbar st-reveal">
+          <span class="st-subbar-dot"></span>
+          <span class="st-subbar-title">订票全链路稳定性治理与全球资源打通</span>
+          <span class="st-subbar-en">/ Booking Reliability Engineering</span>
+          <span class="st-subbar-line"></span>
+          <span class="st-subbar-num">01</span>
+        </div>
+
+        <div class="st-grid-3 st-reveal">
+          <article class="st-card">
+            <h4 style="margin:0 0 8px;font-size:15.5px;color:var(--st-accent);">bookCode 防覆盖 &amp; 报文压缩</h4>
+            <p class="st-prose" style="font-size:13px;">解决未出票前重复点击“预订”刷新 <code>bookCode</code> 及多标签页互覆盖导致订单无法回显的隐患；优化跳转报文体积，消除超长阻断。</p>
+          </article>
+          <article class="st-card">
+            <h4 style="margin:0 0 8px;font-size:15.5px;color:var(--st-accent);">每日 0 点城市库与三字码同步</h4>
+            <p class="st-prose" style="font-size:13px;">建立凌晨定时比对任务，自动拉取宝库更名/行政区划调整并维护机场-城市三字码映射，同步支持全球国际城市机票预订。</p>
+          </article>
+          <article class="st-card">
+            <h4 style="margin:0 0 8px;font-size:15.5px;color:var(--st-accent);">外籍证件转码 &amp; 并发防重占</h4>
+            <p class="st-prose" style="font-size:13px;">PS 签发国三字码转二字码适配外籍员工；预算内放开火车全席别；治理 Redis 抖动、PR 并发重复占用与特殊字符拦截。</p>
+          </article>
+        </div>
+
+        <div class="st-subbar st-reveal">
+          <span class="st-subbar-dot"></span>
+          <span class="st-subbar-title">项目差旅 2.0：云文档轻维表数据座舱 + 租车双维变更闭环</span>
+          <span class="st-subbar-en">/ Project Dashboard &amp; Rental Diff</span>
+          <span class="st-subbar-line"></span>
+          <span class="st-subbar-num">02</span>
+        </div>
+
+        <div class="st-grid-2 st-reveal">
+          <!-- Left: Project Travel Dashboard -->
+          <article class="st-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h3 style="margin:0;font-size:17px;">项目差旅实时数据座舱（云文档轻维表）</h3>
+              <span class="st-chip st-chip--info">AP 单实时绑定</span>
+            </div>
+            <p class="st-prose" style="font-size:13.5px;margin-bottom:14px;">
+              每个项目创建时自动绑定轻维表并将直达链接回写项目详情页，按<strong>申请单号 + 资源类型 + 票 ID</strong> 唯一键实时同步审批、出票、改签、退票与超标全态。
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;font-size:12.5px;">
+              <div style="padding:10px 12px;border-radius:12px;background:var(--st-card-subtle);border:1px solid var(--st-border);">
+                <strong>✈️ 交通明细表</strong>
+                <div style="color:var(--st-ink-muted);margin-top:3px;">机票/火车整合，含出改退及费用部门</div>
+              </div>
+              <div style="padding:10px 12px;border-radius:12px;background:var(--st-card-subtle);border:1px solid var(--st-border);">
+                <strong>🏨 酒店与重复预警</strong>
+                <div style="color:var(--st-ink-muted);margin-top:3px;">自动交叉校验线上预订与线下合同酒店</div>
+              </div>
+              <div style="padding:10px 12px;border-radius:12px;background:var(--st-card-subtle);border:1px solid var(--st-border);">
+                <strong>🚗 租车与分摊结算</strong>
+                <div style="color:var(--st-ink-muted);margin-top:3px;">记录有效/无效行程，支撑按乘车人分摊</div>
+              </div>
+              <div style="padding:10px 12px;border-radius:12px;background:var(--st-card-subtle);border:1px solid var(--st-border);">
+                <strong>👥 出行人员大盘</strong>
+                <div style="color:var(--st-ink-muted);margin-top:3px;">关联子公司、一/二级部门动态仪表盘</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right: Rental Diff & Dual-View Approval -->
+          <article class="st-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h3 style="margin:0;font-size:17px;">租车增删改与“车辆 vs 人”双维审批</h3>
+              <span class="st-chip st-chip--warn">覆盖高管 &amp; 项目</span>
+            </div>
+            <p class="st-prose" style="font-size:13.5px;margin-bottom:14px;">
+              新增/修改租车实时校验<strong>乘车人时间冲突</strong>，并在提交后自动判断路由：仅改备注免审、行程要素变动走行程节点、单车预算增加走费用节点。
+            </p>
+            <div style="padding:12px 14px;border-radius:14px;background:var(--st-card-subtle);border:1px solid var(--st-border);font-size:12.5px;">
+              <div style="font-weight:700;margin-bottom:6px;">前端 Diff 视图 &amp; 审批状态映射示例：</div>
+              <div class="st-diff-old">原行程：08-29 10:36 单程 · 商务 7 座 · 乘车人：林悦、陈涛</div>
+              <div class="st-diff-new">变更后：08-29 10:36 至 08-31 全天 · 商务 7 座 · 新增：周远 / 删除：陈涛</div>
+              <div style="margin-top:8px;color:var(--st-ink-muted);font-size:12px;">
+                → 审批页按<strong>出行人维度</strong>拆分：陈涛标「删除」、周远标「新增」、林悦标「变更」；ES 端自动将旧行程归入无效区并保留费用分摊入口。
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Real Figma UI Showcases: Booking, 12306 Notice & Fleet Rental -->
+        <div class="st-figma-showcase st-reveal">
+          <div class="st-figma-head">
+            <h3 class="st-figma-head-title">🎨 Figma 真实界面设计稿 · PC / 移动端订票全链路与租车闭环</h3>
+            <span class="st-chip st-chip--info">5 张多端界面联展 · 支持灯箱 100% 原始宽度查看</span>
+          </div>
+
+          <div class="st-figma-grid st-figma-grid--2" style="margin-bottom:18px;">
+            <figure class="st-figma-plate detail-plate" tabindex="0" role="button" aria-label="放大查看 PC 端完整订票详情页设计稿">
+              <div class="st-figma-frame st-figma-frame--tall">
+                <img src="../assets/projects/sohu-travel/ui-booking-pc.png" alt="PC 端订票管理页：有效行程与无效行程分区、机酒火租车全量状态及退改签记录" loading="lazy" decoding="async" />
+              </div>
+              <span class="st-plate-badge">04 / 10 · 点击看全图</span>
+              <figcaption class="st-plate-caption">
+                <div>
+                  <strong>PC 端 · 订票全链路与有效/无效行程分区</strong>
+                  <span>清晰聚合出票成功/失败、改签/退票费、酒店取消规则与租车派单信息</span>
+                </div>
+                <span class="st-chip st-chip--info">PC 完整长页</span>
+              </figcaption>
+            </figure>
+
+            <figure class="st-figma-plate detail-plate" tabindex="0" role="button" aria-label="放大查看 12306 预订须知与企业码因公支付弹窗设计稿">
+              <div class="st-figma-frame">
+                <img src="../assets/projects/sohu-travel/ui-booking-notice.png" alt="PC 端 12306 实名制与支付宝企业码因公支付 5 步操作预订须知弹窗" loading="lazy" decoding="async" />
+              </div>
+              <span class="st-plate-badge">05 / 10 · 点击放大</span>
+              <figcaption class="st-plate-caption">
+                <div>
+                  <strong>PC 端 · 12306 预订须知与因公支付引导弹窗</strong>
+                  <span>前置提示每日取消次数上限与企业码五步授权路径，大幅降低用户误付客诉</span>
+                </div>
+                <span class="st-chip st-chip--warn">风控引导</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="st-figma-grid st-figma-grid--3">
+            <figure class="st-figma-plate detail-plate" tabindex="0" role="button" aria-label="放大查看移动端预定管理列表设计稿">
+              <div class="st-figma-frame st-figma-frame--mobile">
+                <img src="../assets/projects/sohu-travel/ui-booking-mobile-list.png" alt="移动端预定管理列表：出行中、待出行、已出行分类及多城市行程展示" loading="lazy" decoding="async" />
+              </div>
+              <span class="st-plate-badge">06 / 10 · 点击放大</span>
+              <figcaption class="st-plate-caption">
+                <div>
+                  <strong>移动端 · 预定管理列表</strong>
+                  <span>覆盖国内与国际多城市联程状态一眼感知</span>
+                </div>
+                <span class="st-chip st-chip--ok">移动列表</span>
+              </figcaption>
+            </figure>
+
+            <figure class="st-figma-plate detail-plate" tabindex="0" role="button" aria-label="放大查看移动端预定详情页设计稿">
+              <div class="st-figma-frame st-figma-frame--mobile">
+                <img src="../assets/projects/sohu-travel/ui-booking-mobile-detail.png" alt="移动端预定详情页：按火车/飞机/酒店展示乘客人与预算标准并一键预订" loading="lazy" decoding="async" />
+              </div>
+              <span class="st-plate-badge">07 / 10 · 点击放大</span>
+              <figcaption class="st-plate-caption">
+                <div>
+                  <strong>移动端 · 预定详情与一键跳转</strong>
+                  <span>有效/无效切换 + 按资源类型直达预订</span>
+                </div>
+                <span class="st-chip st-chip--info">移动详情</span>
+              </figcaption>
+            </figure>
+
+            <figure class="st-figma-plate detail-plate" tabindex="0" role="button" aria-label="放大查看移动端租车新增与 ES 报预算卡片设计稿">
+              <div class="st-figma-frame" style="padding:18px;background:var(--st-card-subtle);align-items:center;">
+                <img src="../assets/projects/sohu-travel/ui-rental-card.png" alt="移动端租车新增卡片：含全天时间段、起终点、专车商务轿车与 ES 报预算录入框" style="max-width:290px;border-radius:16px;box-shadow:var(--st-shadow-sm);" loading="lazy" decoding="async" />
+              </div>
+              <span class="st-plate-badge">08 / 10 · 点击放大</span>
+              <figcaption class="st-plate-caption">
+                <div>
+                  <strong>租车新增 &amp; ES 报预算卡片</strong>
+                  <span>支持专车/拼车乘车人明细及 ES 预算在线核定</span>
+                </div>
+                <span class="st-chip st-chip--warn">租车闭环</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         08 / Core Solution 04: 差旅 AI 助手 0→1 与主 Agent 接入
+         ==================================================================== -->
+    <section id="st-ai" class="st-band st-band--alt">
+      <div class="st-container">
+        <div class="st-chapter-head st-reveal">
+          <div>
+            <span class="st-cn-tag">核心实战四 · 差旅 AI 助手「狐务员」（2026.09 – 12）</span>
+            <h2 class="st-display-en">Travel <span>AI Agent</span></h2>
+          </div>
+          <p class="st-chapter-summary">
+            从 0 到 1 打造差旅 AI 助手「狐务员」——「懂企业差旅政策 + 懂个人实时单据」，上线后进一步作为差旅子 Agent 接入公司技术平台主 Agent，实现统一智能服务入口。
+          </p>
+        </div>
+
+        <div class="st-grid-4 st-reveal" style="margin-bottom:22px;">
+          <article class="st-card" style="padding:18px;">
+            <div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:var(--st-accent);">≥ 70%</div>
+            <div style="font-size:13px;font-weight:600;margin-top:4px;">一次会话问答解决率</div>
+            <div style="font-size:12px;color:var(--st-ink-muted);margin-top:2px;">无需再翻静态文档或人工催问</div>
+          </article>
+          <article class="st-card" style="padding:18px;">
+            <div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:var(--st-accent);">≥ 90%</div>
+            <div style="font-size:13px;font-weight:600;margin-top:4px;">强规则政策答案准确率</div>
+            <div style="font-size:12px;color:var(--st-ink-muted);margin-top:2px;">每周百条抽样人工评测校验</div>
+          </article>
+          <article class="st-card" style="padding:18px;">
+            <div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:var(--st-accent);">≤ 3 秒</div>
+            <div style="font-size:13px;font-weight:600;margin-top:4px;">流式输出首字响应延迟</div>
+            <div style="font-size:12px;color:var(--st-ink-muted);margin-top:2px;">全链路（检索+接口+生成）≤ 8 秒</div>
+          </article>
+          <article class="st-card" style="padding:18px;">
+            <div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:var(--st-emerald);">≥ 30%</div>
+            <div style="font-size:13px;font-weight:600;margin-top:4px;">ES 重复咨询量下降目标</div>
+            <div style="font-size:12px;color:var(--st-ink-muted);margin-top:2px;">已接通技术平台主 Agent 协同</div>
+          </article>
+        </div>
+
+        <!-- Interactive AI Drawer Simulation -->
+        <div class="st-lab-window st-reveal">
+          <div class="st-lab-header">
+            <div class="st-lab-title">
+              <span>🤖 差旅 AI 助手真实交互演示（点击左侧高频场景触发流式响应）</span>
+            </div>
+            <span class="st-chip st-chip--info">PC 右侧抽屉 / 狐小e 统一口径</span>
+          </div>
+          <div class="st-lab-body">
+            <div class="st-ai-shell">
+              <div class="st-ai-prompts" role="list" aria-label="快捷提问场景">
+                <button type="button" class="st-ai-prompt-btn is-active" data-ai-key="hotel">
+                  <strong>场景 01 · 行前查标准</strong><br />我去北京出差酒店标准是多少？能订一等座吗？
+                </button>
+                <button type="button" class="st-ai-prompt-btn" data-ai-key="status">
+                  <strong>场景 02 · 查单据卡点</strong><br />我的差旅单卡在谁那里了？为什么还没出票？
+                </button>
+                <button type="button" class="st-ai-prompt-btn" data-ai-key="pr">
+                  <strong>场景 03 · 突发操作引导</strong><br />临时紧急出差来不及提 PR 采购单怎么办？
+                </button>
+                <button type="button" class="st-ai-prompt-btn" data-ai-key="delay">
+                  <strong>场景 04 · 意外退改规则</strong><br />火车晚点改签需要重新走差旅审批吗？
+                </button>
+              </div>
+
+              <div class="st-ai-chat" aria-live="polite">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--st-ink-muted);border-bottom:1px solid var(--st-border);padding-bottom:8px;">
+                  <span>搜狐差旅 AI 子 Agent · 职级 &amp; 个人数据上下文已绑定</span>
+                  <span style="font-family:var(--font-mono);color:var(--st-emerald);">● Online</span>
+                </div>
+                <div id="st-ai-user-msg" class="st-chat-bubble st-chat-bubble--user"></div>
+                <div id="st-ai-reply-msg" class="st-chat-bubble st-chat-bubble--ai"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Figma UI Showcases: Travel AI Assistant (Huwuyuan) -->
+        <div class="st-figma-showcase st-reveal">
+          <div class="st-figma-head">
+            <h3 class="st-figma-head-title">🎨 Figma 真实界面设计稿 · 差旅 AI 助手「狐务员」PC 抽屉与全屏工作台</h3>
+            <span class="st-chip st-chip--info">点击任意设计稿全屏放大查看</span>
+          </div>
+          <div class="st-figma-grid st-figma-grid--2">
+            <figure class="st-figma-plate detail-plate" tabindex="0" role="button" aria-label="放大查看搜狐差旅管理平台右上角狐务员抽屉展开效果">
+              <div class="st-figma-frame">
+                <img src="../assets/projects/sohu-travel/ui-ai-drawer.png" alt="搜狐差旅管理平台右上角悬浮入口与狐务员右侧抽屉对话面板展开态" loading="lazy" decoding="async" />
+              </div>
+              <span class="st-plate-badge">09 / 10 · 点击放大</span>
+              <figcaption class="st-plate-caption">
+                <div>
+                  <strong>PC 右侧抽屉展开态 · 不遮挡主操作区</strong>
+                  <span>集成 4 个高频快捷问题引导与实时流式对话，保留右上角一键全屏切换</span>
+                </div>
+                <span class="st-chip st-chip--info">Drawer UI</span>
+              </figcaption>
+            </figure>
+
+            <figure class="st-figma-plate detail-plate" tabindex="0" role="button" aria-label="放大查看狐务员全屏对话与行程明细查询设计稿">
+              <div class="st-figma-frame">
+                <img src="../assets/projects/sohu-travel/ui-ai-fullscreen.png" alt="狐务员全屏对话效果：查询差旅单据审批进度、行程明细表与热线兜底引导" loading="lazy" decoding="async" />
+              </div>
+              <span class="st-plate-badge">10 / 10 · 点击放大</span>
+              <figcaption class="st-plate-caption">
+                <div>
+                  <strong>全屏模式 · 单据进度与行程明细结构化回复</strong>
+                  <span>关联个人差旅单接口查询进度，并在信息边界处自动给出 ES 差旅热线兜底</span>
+                </div>
+                <span class="st-chip st-chip--ok">Fullscreen</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         09 / Business Impact & Retrospective: 成果度量与大型重构复盘
+         ==================================================================== -->
+    <section id="st-impact" class="st-band">
+      <div class="st-container">
+        <div class="st-chapter-head st-reveal">
+          <div>
+            <span class="st-cn-tag">业务成果与大型项目复盘</span>
+            <h2 class="st-display-en">Impact &amp; <span>Retrospective</span></h2>
+          </div>
+          <p class="st-chapter-summary">
+            真实的企业级重构从不是一帆风顺。记录线上收益的同时，沉淀从 497.5 人天大战中总结出的产研协作与质量守则。
+          </p>
+        </div>
+
+        <div class="st-subbar st-reveal">
+          <span class="st-subbar-dot"></span>
+          <span class="st-subbar-title">核心业务价值与组织认可</span>
+          <span class="st-subbar-en">/ Measured Outcomes</span>
+          <span class="st-subbar-line"></span>
+          <span class="st-subbar-num">01</span>
+        </div>
+
+        <div class="st-grid-4 st-reveal">
+          <article class="st-card">
+            <div style="font-family:var(--font-mono);font-size:28px;font-weight:800;color:var(--st-accent);">-80%</div>
+            <h4 style="margin:8px 0 6px;font-size:15px;">日常运维工作量</h4>
+            <p class="st-prose" style="font-size:12.5px;">入口合并、PR 后补与预算非阻塞彻底释放研发与 ES 人工改单压力。</p>
+          </article>
+          <article class="st-card">
+            <div style="font-family:var(--font-mono);font-size:28px;font-weight:800;color:var(--st-accent);">+80%+</div>
+            <h4 style="margin:8px 0 6px;font-size:15px;">月结票据录入效率</h4>
+            <p class="st-prose" style="font-size:12.5px;">数电票批量解析验真替代手工逐张核对，大幅缩短财务月结周期。</p>
+          </article>
+          <article class="st-card">
+            <div style="font-family:var(--font-mono);font-size:28px;font-weight:800;color:var(--st-emerald);">+40%</div>
+            <h4 style="margin:8px 0 6px;font-size:15px;">ES 服务中心人效</h4>
+            <p class="st-prose" style="font-size:12.5px;">通过轻维表大盘、租车在线变更与 AI 政策秒答，显著降低重复咨询。</p>
+          </article>
+          <article class="st-card" style="background:var(--st-accent-soft);border-color:var(--st-border-strong);">
+            <div style="font-size:26px;">🏆</div>
+            <h4 style="margin:8px 0 6px;font-size:15px;">搜狐年度优秀员工</h4>
+            <p class="st-prose" style="font-size:12.5px;">统筹版权与差旅 9 个核心项目及 200+ 体验优化，获得团队高度认可。</p>
+          </article>
+        </div>
+
+        <div class="st-subbar st-reveal">
+          <span class="st-subbar-dot"></span>
+          <span class="st-subbar-title">四条真实产研复盘沉淀</span>
+          <span class="st-subbar-en">/ Engineering &amp; PM Lessons Learned</span>
+          <span class="st-subbar-line"></span>
+          <span class="st-subbar-num">02</span>
+        </div>
+
+        <div class="st-grid-2 st-reveal">
+          <article class="st-card">
+            <h4 style="margin:0 0 8px;font-size:15.5px;color:var(--st-accent);">01 · 老系统改造必须先“扒清”旧代码与字段逻辑</h4>
+            <p class="st-prose" style="font-size:13.5px;">历史遗留接口常藏隐性校验（如 PR 金额、冲突计算），PRD 需精准到字段口径并拆分日常运维需求，避免新接口触发历史连环 Bug。</p>
+          </article>
+          <article class="st-card">
+            <h4 style="margin:0 0 8px;font-size:15.5px;color:var(--st-accent);">02 · 复杂表单拒绝盲目套用低代码框架</h4>
+            <p class="st-prose" style="font-size:13.5px;">在项目差旅 2.0 实践中发现高度定制的联动表单仍需前端二次深改，后续明确在技术方案期即评估前端框架选型边界。</p>
+          </article>
+          <article class="st-card">
+            <h4 style="margin:0 0 8px;font-size:15.5px;color:var(--st-accent);">03 · 技术方案评审引入“研发反讲”机制</h4>
+            <p class="st-prose" style="font-size:13.5px;">杜绝“前后端理解差异”与“后半段才联调工作流/狐小e”，重大项目必须由产品、前后端与测试共同完成方案对齐和影响面评估。</p>
+          </article>
+          <article class="st-card">
+            <h4 style="margin:0 0 8px;font-size:15.5px;color:var(--st-accent);">04 · 强化全链路回归与高频接口性能守门</h4>
+            <p class="st-prose" style="font-size:13.5px;">差旅各环节字段高度耦合，提测时不能只测新页面；结合索引优化与 Redis 缓存治理，守住报预算与变更提交的毫秒级底线。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10 / Visual Ending & Detail Pager
+         ==================================================================== -->
+    <section class="st-thanks-band st-band st-band--tint">
+      <div class="st-container st-reveal">
+        <p style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;color:var(--st-accent);margin:0 0 10px;">SOHU ENTERPRISE TRAVEL SYSTEM · CASE STUDY</p>
+        <h2 class="st-thanks-title">THANKS</h2>
+        <p class="st-prose" style="max-width:560px;margin:14px auto 0;">
+          感谢浏览搜狐差旅系统产品重构与数智化升级案例。点击上方任意 Figma 界面卡片可进入全屏灯箱细览多端交互细节，也欢迎继续探索其他产研作品。
+        </p>
+      </div>
+    </section>
+
+    <nav class="detail-pager" aria-label="前后项目切换">
+      <a href="../index.html#projects" class="pager-card glass-surface glass-interactive">
+        <span class="pager-kicker">← 返回作品集</span>
+        <span class="pager-name">核心产品与产研实战目录</span>
+      </a>
+      <a href="jingyi-academy.html" class="pager-card pager-card--next glass-surface glass-interactive">
+        <span class="pager-kicker">下一个项目 →</span>
+        <span class="pager-name">鲸益学堂 · 数字化教学平台</span>
+      </a>
+    </nav>
+
+    <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
+      <div class="lightbox-shell">
+        <div class="lightbox-topbar">
+          <div class="lightbox-title-group">
+            <span id="lightbox-counter" class="lightbox-counter">01 / 10</span>
+            <span id="lightbox-caption" class="lightbox-caption">搜狐差旅系统 · Figma UI 设计稿</span>
+          </div>
+          <div class="lightbox-controls">
+            <button type="button" id="btn-lightbox-zoom" class="lightbox-btn">100% 原始宽度</button>
+            <button type="button" id="btn-lightbox-close" class="lightbox-btn" aria-label="关闭大图">✕ 关闭</button>
+          </div>
+        </div>
+        <div id="lightbox-stage" class="lightbox-stage">
+          <button type="button" id="btn-lightbox-prev" class="lightbox-arrow lightbox-arrow--prev" aria-label="上一页">‹</button>
+          <img id="lightbox-img" src="" alt="" />
+          <button type="button" id="btn-lightbox-next" class="lightbox-arrow lightbox-arrow--next" aria-label="下一页">›</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 B2light · Product Manager Portfolio</span>
+    <span><a href="../index.html" style="text-decoration: underline;">返回个人主页概览 →</a></span>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">↑ 回到顶部</button>
+  <script src="../scripts/detail.js"></script>
+  <script src="../scripts/sohu-travel.js?v=20261217a"></script>
+</body>
+</html>

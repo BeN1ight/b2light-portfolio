@@ -40,7 +40,8 @@ const B2LIGHT_DATA = {
     sohu: {
       title: "搜狐 · 版权系统 & 差旅系统（产品经理 · 年度优秀员工）",
       period: "2025.04 – 至今",
-      url: null,
+      url: "projects/sohu-travel.html",
+      urlLabel: "进入差旅系统完整详情页 →",
       items: [
         {
           name: "搜狐视频版权系统 · 采购中心 & 分端权益管理",
@@ -117,6 +118,25 @@ const B2LIGHT_DATA = {
   },
 
   projects: [
+    {
+      id: "sohu-travel",
+      category: "software",
+      categoryLabel: "软件与互联网产品",
+      year: "2025–2026",
+      title: "搜狐差旅系统 · 数智化重构",
+      summary: "主导搜狐企业差旅系统全链路重构与 AI 智能化升级，覆盖日常/国际/高管/项目四大场景、数电票批量验真、租车变更闭环与差旅 AI 助手（日常运维 -80%、月结录票提效 80%+）。",
+      tags: ["PC / 狐小e", "数电票验真", "AI Agent"],
+      url: "projects/sohu-travel.html",
+      thumb: "assets/projects/sohu-travel/cover.svg",
+      imageCount: 10,
+      themeColor: "#0891b2",
+      artType: "enterpriseTravel",
+      highlights: [
+        "合并差旅申请入口并支持 PR 单后补与无预算非阻塞提交，重构后日常运维量减少 80%。",
+        "快速落地国家数电票批量上传与自动验真，ES 月结票据录入效率提升 80%+，员工服务中心提效 40%。",
+        "完成订票防丢单治理、项目差旅 2.0 轻维表大盘、租车变更闭环及差旅 AI 子 Agent 接入。"
+      ]
+    },
     {
       id: "jingyi-school",
       category: "software",
@@ -409,6 +429,23 @@ const B2LIGHT_DATA = {
 function renderProjectArtworkSVG(proj) {
   const accent = proj.themeColor || "#0071e3";
   const presets = {
+    enterpriseTravel: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#e6f7fb"/>
+        <circle cx="520" cy="80" r="150" fill="#bae6fd" opacity="0.7"/>
+        <rect x="44" y="44" width="552" height="312" rx="22" fill="#0f172a"/>
+        <path class="svg-route-draw" d="M92 268 C 180 156, 300 218, 420 124 C 470 86, 520 108, 554 94" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="92" cy="268" r="7" fill="#38bdf8"/>
+        <circle cx="420" cy="124" r="7" fill="#22d3ee"/>
+        <g class="svg-float-card">
+          <rect x="78" y="88" width="210" height="92" rx="16" fill="#16283f" stroke="#22d3ee" stroke-opacity="0.4"/>
+          <rect x="98" y="112" width="110" height="14" rx="7" fill="#e2e8f0"/>
+          <rect x="98" y="140" width="150" height="12" rx="6" fill="#22d3ee" fill-opacity="0.7"/>
+        </g>
+        <rect x="336" y="216" width="224" height="106" rx="16" fill="#16283f" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <rect x="358" y="242" width="128" height="14" rx="7" fill="#34d399"/>
+        <rect x="358" y="270" width="174" height="12" rx="6" fill="#94a3b8" fill-opacity="0.6"/>
+      </svg>`,
     edtech: `
       <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
         <rect width="640" height="400" fill="#eef4fc"/>
@@ -836,7 +873,7 @@ function openExperienceModal(key) {
   const dialog = document.getElementById("detail-dialog");
   document.getElementById("detail-dialog-title").textContent = exp.title;
   const actionHtml = exp.url
-    ? `<a href="${exp.url}" class="btn-primary-apple">查看完整项目合集 →</a>`
+    ? `<a href="${exp.url}" class="btn-primary-apple">${exp.urlLabel || "查看完整项目合集 →"}</a>`
     : `<span class="btn-secondary-glass is-coming-soon">搜狐项目图文详情页即将上线</span>`;
   document.getElementById("detail-dialog-body").innerHTML = `
     <p style="margin-top: 0; font-family: var(--font-mono); font-size: 13px; color: var(--text-tertiary);">在职周期：${exp.period}</p>
