@@ -1221,15 +1221,16 @@ html.st-js .st-reveal.is-visible {
 }
 
 .st-circle-node {
-  width: 130px;
-  height: 130px;
+  width: 146px;
+  height: 146px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   padding: 14px;
   font-size: 13px;
   font-weight: 700;
-  line-height: 1.42;
+  line-height: 1.45;
+  text-wrap: balance;
   -webkit-backdrop-filter: blur(22px) saturate(190%);
   backdrop-filter: blur(22px) saturate(190%);
 }
@@ -1524,7 +1525,7 @@ html.st-js .st-reveal.is-visible {
 .st-figma-grid {
   display: grid;
   gap: 18px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .st-figma-grid--2 {
@@ -1536,7 +1537,11 @@ html.st-js .st-reveal.is-visible {
 }
 
 .st-figma-grid--pc-mobile {
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+}
+
+.st-figma-grid--pc-mobile .st-figma-frame--tall {
+  max-height: 760px;
 }
 
 .st-figma-side-stack {
