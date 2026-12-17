@@ -8,6 +8,56 @@ document.addEventListener("DOMContentLoaded", () => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ----------------------------------------------------------------------
+     0. Apple Liquid Glass Cursor Specular Glare & Subtle Hero 3D Tilt
+     ---------------------------------------------------------------------- */
+  const glareTargets = document.querySelectorAll(
+    ".st-glass-interactive, .st-card, .st-big-stat, .st-persona-card, .st-req-card, .st-arch-shell, .st-lab-window, .st-figma-plate"
+  );
+  glareTargets.forEach((el) => {
+    el.classList.add("st-glass-interactive");
+    if (el.dataset.stGlareBound === "1") return;
+    el.dataset.stGlareBound = "1";
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+
+  const heroStage = document.getElementById("st-hero-stage");
+  const heroDevice = document.getElementById("st-hero-device");
+  if (
+    heroStage &&
+    heroDevice &&
+    !reducedMotion &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  ) {
+    let rafId = 0;
+    let lx = 0;
+    let ly = 0;
+    const updateTilt = () => {
+      rafId = 0;
+      const r = heroStage.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) return;
+      const nx = ((lx - r.left) / r.width - 0.5) * 2;
+      const ny = ((ly - r.top) / r.height - 0.5) * 2;
+      heroDevice.style.transform = `perspective(920px) rotateX(${(-ny * 3.5).toFixed(2)}deg) rotateY(${(nx * 4.5).toFixed(2)}deg)`;
+    };
+    heroStage.addEventListener("pointermove", (e) => {
+      lx = e.clientX;
+      ly = e.clientY;
+      if (!rafId) rafId = requestAnimationFrame(updateTilt);
+    });
+    heroStage.addEventListener("pointerleave", () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      heroDevice.style.transform = "";
+    });
+  }
+
+  /* ----------------------------------------------------------------------
      1. Scroll Reveal + Animated Metric Counters (with safe fallback)
      ---------------------------------------------------------------------- */
   const revealEls = Array.from(document.querySelectorAll(".st-reveal"));

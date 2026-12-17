@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="../assets/logo-avatar.jpg" />
   <link rel="stylesheet" href="../styles/index.css" />
   <link rel="stylesheet" href="../styles/detail.css" />
-  <link rel="stylesheet" href="../styles/sohu-travel.css?v=20261217b" />
+  <link rel="stylesheet" href="../styles/sohu-travel.css?v=20261217c" />
 </head>
 <body class="detail-fullscreen-gallery st-page">
   <div class="ambient-backdrop" aria-hidden="true">
@@ -54,104 +54,106 @@
 
   <main class="detail-page-main st-main">
     <!-- ====================================================================
-         00 / Hero Cover Showcase
+         00 / Floating Apple Liquid Glass Hero Showcase
          ==================================================================== -->
     <section id="st-hero" class="st-hero">
-      <svg class="st-hero-flight-bg" viewBox="0 0 1440 720" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <circle cx="1220" cy="140" r="280" fill="#06B6D4" fill-opacity="0.14" />
-        <circle cx="200" cy="600" r="260" fill="#0284C7" fill-opacity="0.18" />
-        <path class="st-flight-arc" d="M-40 580 C 260 430, 560 180, 1180 120" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="2" />
-        <path class="st-flight-arc" d="M120 690 C 480 510, 880 390, 1490 220" stroke="#22D3EE" stroke-opacity="0.22" stroke-width="1.5" />
-        <circle cx="885" cy="186" r="5" fill="#22D3EE" />
-        <circle cx="885" cy="186" r="14" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="1.5" />
-      </svg>
-
       <div class="st-container">
-        <div class="st-hero-grid">
-          <div class="st-reveal is-visible">
-            <span class="st-hero-kicker">SOHU ENTERPRISE TRAVEL · 2025.04 – 2026.12</span>
-            <h1 class="st-hero-title">
-              搜狐差旅系统<br />
-              <span class="st-hero-title-accent">全链路重构与数智化升级</span>
-            </h1>
-            <p class="st-hero-lead">
-              统筹搜狐集团日常差旅、国际/港澳台、高管与项目差旅四大核心业务线，完成入口合并、PR 后补与非阻塞预算重构、国家数电票自动化验真、宝库订票排雷、项目差旅 2.0 租车闭环及差旅 AI 助手（接入技术平台主 Agent），在多部门复杂协同下获评<strong>「搜狐年度优秀员工」</strong>。
-            </p>
-            <div class="st-hero-badges">
-              <span class="st-hero-pill st-hero-pill--cyan">PC 工作台 · 狐小e · AI Agent</span>
-              <span class="st-hero-pill">集团 / 媒体 / 视频全员覆盖</span>
-              <span class="st-hero-pill">JDK 1.8 &amp; Spring 5.3 底座升级</span>
+        <div class="st-hero-card st-glass-interactive">
+          <svg class="st-hero-flight-bg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="1020" cy="120" r="240" fill="var(--st-accent)" fill-opacity="0.1" />
+            <circle cx="160" cy="520" r="220" fill="var(--st-accent-2)" fill-opacity="0.1" />
+            <path class="st-flight-arc" d="M-40 500 C 240 360, 500 150, 1020 110" stroke="var(--st-accent-2)" stroke-opacity="0.28" stroke-width="2" />
+            <path class="st-flight-arc" d="M120 590 C 440 430, 780 320, 1240 190" stroke="var(--st-accent)" stroke-opacity="0.22" stroke-width="1.5" />
+            <circle cx="745" cy="162" r="5" fill="var(--st-accent)" />
+            <circle cx="745" cy="162" r="14" stroke="var(--st-accent)" stroke-opacity="0.32" stroke-width="1.5" />
+          </svg>
+
+          <div class="st-hero-grid">
+            <div class="st-reveal is-visible">
+              <span class="st-hero-kicker">SOHU ENTERPRISE TRAVEL · 2025.04 – 2026.12</span>
+              <h1 class="st-hero-title">
+                搜狐差旅系统<br />
+                <span class="st-hero-title-accent">全链路重构与数智化升级</span>
+              </h1>
+              <p class="st-hero-lead">
+                统筹搜狐集团日常差旅、国际/港澳台、高管与项目差旅四大核心业务线，完成入口合并、PR 后补与非阻塞预算重构、国家数电票自动化验真、宝库订票排雷、项目差旅 2.0 租车闭环及差旅 AI 助手「狐务员」（接入技术平台主 Agent），在多部门复杂协同下获评<strong>「搜狐年度优秀员工」</strong>。
+              </p>
+              <div class="st-hero-badges">
+                <span class="st-hero-pill st-hero-pill--cyan">PC 工作台 · 狐小e · AI Agent</span>
+                <span class="st-hero-pill">集团 / 媒体 / 视频全员覆盖</span>
+                <span class="st-hero-pill">JDK 1.8 &amp; Spring 5.3 底座升级</span>
+              </div>
+              <div class="st-hero-meta-row">
+                <span>担任角色：<strong>核心产品经理（需求统筹 / 架构协同 / 全生命周期交付）</strong></span>
+                <span>对接生态：<strong>宝库 TMC · PS · PR · ERP · 云文档 · 狐小e</strong></span>
+              </div>
             </div>
-            <div class="st-hero-meta-row">
-              <span>担任角色：<strong>核心产品经理（需求统筹 / 架构协同 / 全生命周期交付）</strong></span>
-              <span>对接生态：<strong>宝库 TMC · PS · PR · ERP · 云文档 · 狐小e</strong></span>
+
+            <div class="st-hero-stage st-reveal is-visible" id="st-hero-stage">
+              <div class="st-device-pc" id="st-hero-device">
+                <div class="st-device-chrome">
+                  <div class="st-chrome-dots"><span></span><span></span><span></span></div>
+                  <span>统一差旅工作台 · 智能行程路由</span>
+                  <span class="st-chip st-chip--info" style="font-size:10px;">v3.0 Live</span>
+                </div>
+                <div class="st-device-body">
+                  <div class="st-mini-route">
+                    <div>
+                      <span class="st-mini-sub">DEPARTURE · 宝库实时资源</span>
+                      <span class="st-mini-city">北京 PEK</span>
+                    </div>
+                    <div class="st-mini-arrow">国内日常 · 自动匹配</div>
+                    <div style="text-align:right;">
+                      <span class="st-mini-sub">ARRIVAL · 预算已预占</span>
+                      <span class="st-mini-city">上海 SHA</span>
+                    </div>
+                  </div>
+                  <div class="st-mini-panels">
+                    <div class="st-mini-card">
+                      <span>数电票批量验真</span>
+                      <strong>+80% 提效</strong>
+                      <span style="display:block;margin-top:4px;color:var(--st-ink-muted);">客票号 + 抬头 + 金额自动核验</span>
+                    </div>
+                    <div class="st-mini-card">
+                      <span>日常差旅运维量</span>
+                      <strong>-80% 工单</strong>
+                      <span style="display:block;margin-top:4px;color:var(--st-ink-muted);">入口合并 · PR 后补 · 零阻塞</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="st-float-toast">
+                <span class="st-pulse-dot"></span>
+                <div>
+                  <strong>差旅 AI 子 Agent 已接入技术平台主 Agent</strong>
+                  <div style="font-size:11px;color:var(--st-emerald);">首字响应 ≤ 3s · 问题解决率 ≥ 70%</div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="st-hero-stage st-reveal is-visible">
-            <div class="st-device-pc">
-              <div class="st-device-chrome">
-                <div class="st-chrome-dots"><span></span><span></span><span></span></div>
-                <span>统一差旅工作台 · 智能行程路由</span>
-                <span class="st-chip st-chip--info" style="font-size:10px;">v3.0 Live</span>
-              </div>
-              <div class="st-device-body">
-                <div class="st-mini-route">
-                  <div>
-                    <span class="st-mini-sub">DEPARTURE · 宝库实时资源</span>
-                    <span class="st-mini-city">北京 PEK</span>
-                  </div>
-                  <div class="st-mini-arrow">国内日常 · 自动匹配</div>
-                  <div style="text-align:right;">
-                    <span class="st-mini-sub">ARRIVAL · 预算已预占</span>
-                    <span class="st-mini-city">上海 SHA</span>
-                  </div>
-                </div>
-                <div class="st-mini-panels">
-                  <div class="st-mini-card">
-                    <span>数电票批量验真</span>
-                    <strong>+80% 提效</strong>
-                    <span style="display:block;margin-top:4px;color:#94a3b8;">客票号 + 抬头 + 金额自动核验</span>
-                  </div>
-                  <div class="st-mini-card">
-                    <span>日常差旅运维量</span>
-                    <strong>-80% 工单</strong>
-                    <span style="display:block;margin-top:4px;color:#94a3b8;">入口合并 · PR 后补 · 零阻塞</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="st-float-toast">
-              <span class="st-pulse-dot"></span>
-              <div>
-                <strong>差旅 AI 子 Agent 已接入技术平台主 Agent</strong>
-                <div style="font-size:11px;color:#a7f3d0;">首字响应 ≤ 3s · 问题解决率 ≥ 70%</div>
-              </div>
-            </div>
+          <div class="st-hero-kpis st-reveal is-visible">
+            <article class="st-kpi-glass">
+              <span class="st-kpi-num" data-count-to="80" data-prefix="-" data-suffix="%">-80%</span>
+              <span class="st-kpi-label">日常差旅运维工单降幅</span>
+              <span class="st-kpi-note">合并申请入口 + 消除阻塞卡点</span>
+            </article>
+            <article class="st-kpi-glass">
+              <span class="st-kpi-num" data-count-to="80" data-prefix="+" data-suffix="%+">+80%+</span>
+              <span class="st-kpi-label">ES 月结票据录入提效</span>
+              <span class="st-kpi-note">数电票批量上传与自动验真替代人工</span>
+            </article>
+            <article class="st-kpi-glass">
+              <span class="st-kpi-num" data-count-to="40" data-prefix="+" data-suffix="%">+40%</span>
+              <span class="st-kpi-label">员工服务中心（ES）提效</span>
+              <span class="st-kpi-note">全流程在线化与 AI 自助问答分流</span>
+            </article>
+            <article class="st-kpi-glass">
+              <span class="st-kpi-num" data-count-to="200" data-suffix="+">200+</span>
+              <span class="st-kpi-label">统筹落地优化与稳定性治理</span>
+              <span class="st-kpi-note">覆盖订票、租车、预算与周度发版</span>
+            </article>
           </div>
-        </div>
-
-        <div class="st-hero-kpis st-reveal is-visible">
-          <article class="st-kpi-glass">
-            <span class="st-kpi-num" data-count-to="80" data-prefix="-" data-suffix="%">-80%</span>
-            <span class="st-kpi-label">日常差旅运维工单降幅</span>
-            <span class="st-kpi-note">合并申请入口 + 消除阻塞卡点</span>
-          </article>
-          <article class="st-kpi-glass">
-            <span class="st-kpi-num" data-count-to="80" data-prefix="+" data-suffix="%+">+80%+</span>
-            <span class="st-kpi-label">ES 月结票据录入提效</span>
-            <span class="st-kpi-note">数电票批量上传与自动验真替代人工</span>
-          </article>
-          <article class="st-kpi-glass">
-            <span class="st-kpi-num" data-count-to="40" data-prefix="+" data-suffix="%">+40%</span>
-            <span class="st-kpi-label">员工服务中心（ES）提效</span>
-            <span class="st-kpi-note">全流程在线化与 AI 自助问答分流</span>
-          </article>
-          <article class="st-kpi-glass">
-            <span class="st-kpi-num" data-count-to="200" data-suffix="+">200+</span>
-            <span class="st-kpi-label">统筹落地优化与稳定性治理</span>
-            <span class="st-kpi-note">覆盖订票、租车、预算与周度发版</span>
-          </article>
         </div>
       </div>
     </section>
@@ -1302,11 +1304,13 @@
          ==================================================================== -->
     <section class="st-thanks-band st-band st-band--tint">
       <div class="st-container st-reveal">
-        <p style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;color:var(--st-accent);margin:0 0 10px;">SOHU ENTERPRISE TRAVEL SYSTEM · CASE STUDY</p>
-        <h2 class="st-thanks-title">THANKS</h2>
-        <p class="st-prose" style="max-width:560px;margin:14px auto 0;">
-          感谢浏览搜狐差旅系统产品重构与数智化升级案例。点击上方任意 Figma 界面卡片可进入全屏灯箱细览多端交互细节，也欢迎继续探索其他产研作品。
-        </p>
+        <div class="st-thanks-card st-glass-interactive">
+          <p style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;color:var(--st-accent);margin:0 0 10px;">SOHU ENTERPRISE TRAVEL SYSTEM · CASE STUDY</p>
+          <h2 class="st-thanks-title">THANKS</h2>
+          <p class="st-prose" style="max-width:560px;margin:14px auto 0;">
+            感谢浏览搜狐差旅系统产品重构与数智化升级案例。点击上方任意 Figma 界面卡片可进入全屏灯箱细览多端交互细节，也欢迎继续探索其他产研作品。
+          </p>
+        </div>
       </div>
     </section>
 
@@ -1349,6 +1353,6 @@
 
   <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">↑ 回到顶部</button>
   <script src="../scripts/detail.js"></script>
-  <script src="../scripts/sohu-travel.js?v=20261217a"></script>
+  <script src="../scripts/sohu-travel.js?v=20261217c"></script>
 </body>
 </html>
