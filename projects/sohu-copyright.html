@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>搜狐视频版权系统 · 16年核心老系统三期重构 | B2light 产品经理作品集</title>
+  <meta
+    name="description"
+    content="搜狐视频版权系统三期重构案例（2024–2026）：将 218 个子菜单瘦身至 89 个、采购/合同/付款全链路回归专业系统（响应 7s→2s 提速 70%）、分端权益管理年避潜在诉讼损失 50 万元+、剧集级调增调减与自制剧重构，同步推进报表 BI 先行与去 O 底座升级。"
+  />
+  <link rel="icon" type="image/jpeg" href="../assets/logo-avatar.jpg" />
+  <link rel="apple-touch-icon" href="../assets/logo-avatar.jpg" />
+  <link rel="stylesheet" href="../styles/index.css" />
+  <link rel="stylesheet" href="../styles/detail.css" />
+  <link rel="stylesheet" href="../styles/sohu-copyright.css?v=20261217a" />
+</head>
+<body class="detail-fullscreen-gallery vc-page">
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="detail-nav-shell">
+    <nav id="detail-glass-nav" class="detail-nav glass-surface" aria-label="详情页导航">
+      <div class="detail-breadcrumbs">
+        <a href="../index.html" class="crumb-pill">← 返回首页</a>
+        <a href="../index.html#projects" class="crumb-pill">代表项目</a>
+        <span class="crumb-current">搜狐视频版权系统 · 三期重构</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换暖白纸本与影院碳黑主题" title="切换外观主题">◐</button>
+      </div>
+      <div class="detail-progress-track" aria-hidden="true">
+        <div id="detail-progress-bar" class="detail-progress-bar"></div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="detail-page-main vc-main">
+    <!-- Sticky Horizontal Chapter Index -->
+    <nav class="vc-chapter-strip" aria-label="版权项目章节目录">
+      <div class="vc-chapter-strip-inner">
+        <a href="#vc-hero" class="vc-strip-link is-active">TC.00 概览</a>
+        <a href="#vc-roadmap" class="vc-strip-link">01 三期演进</a>
+        <a href="#vc-arch" class="vc-strip-link">02 218→89 瘦身</a>
+        <a href="#vc-reqs" class="vc-strip-link">03 需求治理</a>
+        <a href="#vc-purchase" class="vc-strip-link">04 采购回归</a>
+        <a href="#vc-rights" class="vc-strip-link">05 分端权益</a>
+        <a href="#vc-adjust" class="vc-strip-link">06 调增调减</a>
+        <a href="#vc-inhouse" class="vc-strip-link">07 自制剧重构</a>
+        <a href="#vc-migration" class="vc-strip-link">08 去O与BI</a>
+        <a href="#vc-review" class="vc-strip-link">09 复盘</a>
+      </div>
+    </nav>
+
+    <div class="vc-container">
+      <!-- ==================================================================
+           00 / Cinema Clapperboard Hero
+           ================================================================== -->
+      <section id="vc-hero" class="vc-hero-block vc-reveal is-visible">
+        <div class="vc-clapper-top">
+          <div class="vc-clapper-stripes">
+            <span class="vc-rec-dot"></span>
+            <span>SCENE 01 · SOHU VIDEO COPYRIGHT &amp; ASSET SYSTEM</span>
+          </div>
+          <span>2010–2026 · 16年老系统重构 · 一期 / 二期 / 三期全链路交付</span>
+        </div>
+
+        <div class="vc-hero-grid">
+          <div class="vc-hero-left">
+            <h1 class="vc-hero-title">
+              搜狐视频版权系统<br />
+              <mark>回归专业 · 精简瘦身</mark>
+            </h1>
+            <p class="vc-hero-lead">
+              面对建立于 2010 年、承载 <strong>6 大版权业务类型</strong> 与 <strong>218 个子菜单</strong> 的核心老系统，主导多期采购重构、分端权益合规闭环、剧集级调增调减、自制剧立项合同解耦及去 O 报表先行治理。在保障版权影视中心、财务、法务与排播零中断的前提下，实现系统性能提速 <strong>70%</strong>、冗余菜单下线近六成。
+            </p>
+            <div class="vc-hero-tags">
+              <span class="vc-tag vc-tag--yellow">搜狐黄 · 影视制片架构风</span>
+              <span class="vc-tag">6 大业务类型 100% 闭环</span>
+              <span class="vc-tag vc-tag--green">录入效率 +30%+</span>
+              <span class="vc-tag vc-tag--red">年避诉讼损失 50 万+</span>
+            </div>
+          </div>
+
+          <div class="vc-hero-right">
+            <div class="vc-kpi-box vc-kpi-box--highlight">
+              <span class="vc-kpi-num" data-vc-count="70" data-suffix="%">70%</span>
+              <span class="vc-kpi-lbl">核心页面平均响应提速</span>
+              <span class="vc-kpi-sub">7 秒 → 2 秒（前后端分离与架构升级）</span>
+            </div>
+            <div class="vc-kpi-box">
+              <span class="vc-kpi-num">218 → 89</span>
+              <span class="vc-kpi-lbl">子菜单精简瘦身近六成</span>
+              <span class="vc-kpi-sub">下线 129 个冗余功能，降低去 O 成本</span>
+            </div>
+            <div class="vc-kpi-box">
+              <span class="vc-kpi-num" data-vc-count="50" data-suffix="万+">50万+</span>
+              <span class="vc-kpi-lbl">年规避潜在诉讼损失</span>
+              <span class="vc-kpi-sub">分端权益精细化管控 + 重叠/超期拦截</span>
+            </div>
+            <div class="vc-kpi-box">
+              <span class="vc-kpi-num" data-vc-count="195" data-suffix="人天">195人天</span>
+              <span class="vc-kpi-lbl">年度综合人效与运维节省</span>
+              <span class="vc-kpi-sub">采购/ERP/权益/自制全链路提效之和</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vc-ticker-wrap" aria-hidden="true">
+          <div class="vc-ticker-track">
+            <span><b>PO → CONTRACT → PAYMENT → ASSET → RIGHTS</b></span>
+            <span>单部剧 / 打包剧 / 全剧库 / 付费分成 / 保底分成 / 自制剧</span>
+            <span><b>EBS 预算 ≥ 采购总金额 ≥ 合同金额 ≥ 已付款金额</b></span>
+            <span>Oracle 11g → MySQL 8.4.10 MGR 渐进迁库</span>
+            <span><b>PO → CONTRACT → PAYMENT → ASSET → RIGHTS</b></span>
+            <span>单部剧 / 打包剧 / 全剧库 / 付费分成 / 保底分成 / 自制剧</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           01 / 系统背景与三期演进路线
+           ================================================================== -->
+      <section id="vc-roadmap" class="vc-section">
+        <header class="vc-sec-header vc-reveal">
+          <div>
+            <span class="vc-sec-num">CHAPTER 01 · BACKGROUND &amp; ROADMAP</span>
+            <h2 class="vc-sec-title">十六年核心老系统：为什么改、分几步改？</h2>
+          </div>
+          <p class="vc-sec-desc">
+            2010 年起迭代至今的视频版权系统，曾独立自建采购、合同、付款、供应商等非核心模块，导致“重复造轮子、页面 7 秒卡顿、法务与数据口径断层”。
+          </p>
+        </header>
+
+        <div class="vc-grid-4 vc-reveal" style="margin-bottom:18px;">
+          <article class="vc-card">
+            <span class="vc-tag vc-tag--red">痛点 01 · 架构老旧</span>
+            <h3 style="margin:12px 0 8px;font-size:16px;">Java 1.6 + 平均响应 7s</h3>
+            <p class="vc-prose">JSP/Struts 老 WAR 工程与 Oracle 存储过程、DBLink 深度耦合，业务方大量时间耗在等待与运维工单上。</p>
+          </article>
+          <article class="vc-card">
+            <span class="vc-tag vc-tag--yellow">痛点 02 · 重复造轮子</span>
+            <h3 style="margin:12px 0 8px;font-size:16px;">218 菜单严重膨胀</h3>
+            <p class="vc-prose">自建供应商、合同、付款与审批流，供应商需在双系统重复注册，变更单频繁依赖 ERP 人工改库。</p>
+          </article>
+          <article class="vc-card">
+            <span class="vc-tag vc-tag--red">痛点 03 · 法律诉讼风险</span>
+            <h3 style="margin:12px 0 8px;font-size:16px;">历史 100+ 版权诉讼</h3>
+            <p class="vc-prose">上下线分散在 3 处菜单、缺乏分端权益记录与重叠时间提醒，曾产生 10+ 起赔付案件（单笔约 5 万）。</p>
+          </article>
+          <article class="vc-card">
+            <span class="vc-tag vc-tag--green">痛点 04 · 剧集调整僵化</span>
+            <h3 style="margin:12px 0 8px;font-size:16px;">已付款/资产无法维护</h3>
+            <p class="vc-prose">因风险艺人下线删剧、集数增减或换剧时，原系统锁死编辑且无法自动释放占用的 PR 预算。</p>
+          </article>
+        </div>
+
+        <div class="vc-grid-3 vc-reveal">
+          <article class="vc-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="vc-tag vc-tag--yellow">一期 · 2024.05 – 09</span>
+              <span style="font-family:var(--font-mono);font-size:12px;font-weight:800;">260 人天</span>
+            </div>
+            <h3 style="margin:0 0 8px;font-size:17px;">单部剧 / 打包剧回归采购</h3>
+            <p class="vc-prose">搭建采购中心公共底座，实现采购申请（47% 字段复用）与付款（81% 字段复用）迁移，页面响应从 <strong>7s 提速至 2s</strong>，审批精简 2–3 节点，年省 ERP 变更单 50 人天。</p>
+          </article>
+          <article class="vc-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="vc-tag vc-tag--yellow">二期 · 2025.05 – 09</span>
+              <span style="font-family:var(--font-mono);font-size:12px;font-weight:800;">226 人天</span>
+            </div>
+            <h3 style="margin:0 0 8px;font-size:17px;">全剧库 / 付费 / 保底分成迁移</h3>
+            <p class="vc-prose">三类最复杂业务场景 100% 接入统一采购中心，跨系统重复录入归零，供应商免重复注册，录入效率提升 <strong>30%+</strong>（年省 80 人天）。</p>
+          </article>
+          <article class="vc-card vc-card--yellow">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="vc-tag" style="background:#111216;color:#ffd000;">三期 · 2025.11 – 2026.10</span>
+              <span style="font-family:var(--font-mono);font-size:12px;font-weight:800;">307+ 人天</span>
+            </div>
+            <h3 style="margin:0 0 8px;font-size:17px;">权益、自制剧、调增调减 &amp; 去 O</h3>
+            <p class="vc-prose" style="color:var(--vc-yellow-ink);">3 处上下线合一、剧集级调增调减、自制剧立项/合同/付款剥离、129 菜单批量下线，并启动报表 BI 与 Oracle→MySQL 底座治理。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           02 / 用户群、外部生态与 218->89 菜单瘦身矩阵
+           ================================================================== -->
+      <section id="vc-arch" class="vc-section">
+        <header class="vc-sec-header vc-reveal">
+          <div>
+            <span class="vc-sec-num">CHAPTER 02 · USERS, ECOSYSTEM &amp; PRUNING</span>
+            <h2 class="vc-sec-title">8 类角色协同 × 8 大能力域 218→89 瘦身大盘</h2>
+          </div>
+          <p class="vc-sec-desc">
+            统一账号与 RBAC 角色隔离下，将采购、合同、付款、供应商主数据下沉至公司专业系统，只守住贴近视频版权业务的八大核心域。
+          </p>
+        </header>
+
+        <div class="vc-grid-2 vc-reveal">
+          <article class="vc-card">
+            <h3 style="margin:0 0 12px;font-size:16.5px;">8 类核心内部用户群</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <span class="vc-tag">版权采购专员</span>
+              <span class="vc-tag">自制剧制片人</span>
+              <span class="vc-tag vc-tag--red">法务合规专员</span>
+              <span class="vc-tag vc-tag--yellow">版权财务/资产核算</span>
+              <span class="vc-tag">内审风控</span>
+              <span class="vc-tag">分销业务员</span>
+              <span class="vc-tag">换剧业务员</span>
+              <span class="vc-tag">业务线审批领导</span>
+            </div>
+            <p class="vc-prose" style="margin-top:12px;">通过统一账号体系实现权限按角色隔离；针对自制剧管理层设立「自制负责人」只读全局视图，兼顾数据安全与全盘统筹。</p>
+          </article>
+          <article class="vc-card">
+            <h3 style="margin:0 0 12px;font-size:16.5px;">8 大外部联动专业系统</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <span class="vc-tag vc-tag--yellow">采购系统（采/合/付/剧集）</span>
+              <span class="vc-tag">合同系统（签订/补充协议）</span>
+              <span class="vc-tag">PR 系统（立项/付款单）</span>
+              <span class="vc-tag">供应商系统（主数据/银行）</span>
+              <span class="vc-tag">EBS（资产/预算同步）</span>
+              <span class="vc-tag">KIS（剧集主数据）</span>
+              <span class="vc-tag">VRS（上下线播控）</span>
+              <span class="vc-tag">QS（付费分成收入）</span>
+            </div>
+            <p class="vc-prose" style="margin-top:12px;">明确系统边界：版权系统专注「剧集资产、排播、分端权益与自制制片」，非核心商业流全部交还集团专业中台。</p>
+          </article>
+        </div>
+
+        <!-- Interactive 8-Domain Menu Pruning Explorer -->
+        <div class="vc-panel vc-reveal">
+          <div class="vc-panel-head">
+            <span class="vc-panel-title">✂️ 菜单瘦身交互大盘（点击下方 8 大能力域查看保留 vs 下线明细 · 总计保留 89 / 下线 129）</span>
+            <span class="vc-tag vc-tag--yellow">瘦身比例 59.2%</span>
+          </div>
+          <div class="vc-panel-body">
+            <div class="vc-domain-grid">
+              <button type="button" class="vc-domain-btn is-active" data-domain="purchase">
+                <span class="vc-domain-name">① 采购管理</span>
+                <span class="vc-domain-counts">留 5 · 下线 34</span>
+              </button>
+              <button type="button" class="vc-domain-btn" data-domain="rights">
+                <span class="vc-domain-name">② 权益管理</span>
+                <span class="vc-domain-counts">留 9 · 下线 11</span>
+              </button>
+              <button type="button" class="vc-domain-btn" data-domain="inhouse">
+                <span class="vc-domain-name">③ 自制管理</span>
+                <span class="vc-domain-counts">留 12 · 下线 23</span>
+              </button>
+              <button type="button" class="vc-domain-btn" data-domain="finance">
+                <span class="vc-domain-name">④ 财务管理</span>
+                <span class="vc-domain-counts">留 19 · 下线 18</span>
+              </button>
+              <button type="button" class="vc-domain-btn" data-domain="distrib">
+                <span class="vc-domain-name">⑤ 分销/换剧/IP</span>
+                <span class="vc-domain-counts">留 27 · 下线 5</span>
+              </button>
+              <button type="button" class="vc-domain-btn" data-domain="query">
+                <span class="vc-domain-name">⑥ 剧集查询</span>
+                <span class="vc-domain-counts">留 8 · 下线 5</span>
+              </button>
+              <button type="button" class="vc-domain-btn" data-domain="report">
+                <span class="vc-domain-name">⑦ 报表管理</span>
+                <span class="vc-domain-counts">留 0 · 下线 24</span>
+              </button>
+              <button type="button" class="vc-domain-btn" data-domain="admin">
+                <span class="vc-domain-name">⑧ 管理员功能</span>
+                <span class="vc-domain-counts">留 9 · 下线 9</span>
+              </button>
+            </div>
+
+            <div style="padding:16px;border:1.5px solid var(--vc-border);border-radius:8px;background:var(--vc-surface-alt);">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <strong id="vc-dom-title" style="font-size:15.5px;"></strong>
+                <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--vc-ink-muted);">黄色=保留核心 · 红色=剥离/下线</span>
+              </div>
+              <div class="vc-pruning-bar"><div id="vc-dom-keep-bar" class="vc-pruning-keep" style="width:13%;"></div></div>
+              <div class="vc-grid-2">
+                <div>
+                  <span class="vc-tag vc-tag--green" style="margin-bottom:8px;">保留核心能力</span>
+                  <ul id="vc-dom-keep-list" style="margin:0;padding-left:18px;font-size:13px;line-height:1.7;"></ul>
+                </div>
+                <div>
+                  <span class="vc-tag vc-tag--red" style="margin-bottom:8px;">下线 / 回归专业系统清单</span>
+                  <ul id="vc-dom-drop-list" style="margin:0;padding-left:18px;font-size:13px;line-height:1.7;"></ul>
+                </div>
+              </div>
+              <p id="vc-dom-note" class="vc-prose" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--vc-border-soft);font-weight:600;"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           03 / 需求收集与优先级决策
+           ================================================================== -->
+      <section id="vc-reqs" class="vc-section">
+        <header class="vc-sec-header vc-reveal">
+          <div>
+            <span class="vc-sec-num">CHAPTER 03 · DISCOVERY &amp; PRIORITIZATION</span>
+            <h2 class="vc-sec-title">需求如何收集与分优先级？</h2>
+          </div>
+          <p class="vc-sec-desc">
+            版权业务涉及大额资金与法务红线，通过“支出占比盘点 + 历史诉讼倒查 + ERP 工单统计 + 去 O 依赖拆解”确定改造顺序。
+          </p>
+        </header>
+
+        <div class="vc-grid-3 vc-reveal">
+          <article class="vc-card">
+            <span class="vc-tag vc-tag--red">P0 优先级 · 法律红线与支出主力</span>
+            <h3 style="margin:12px 0 8px;font-size:16.5px;">分端权益防诉讼 &amp; 全量采购闭环</h3>
+            <p class="vc-prose">盘点集团全年采购支出（版权采购 6,173 万、自制 7,771 万）与历史 100+ 版权诉讼（年赔付风险约 50 万），优先把 6 大剧集全量拉入合规可追溯轨道。</p>
+          </article>
+          <article class="vc-card">
+            <span class="vc-tag vc-tag--yellow">P1 优先级 · 高频运维止血</span>
+            <h3 style="margin:12px 0 8px;font-size:16.5px;">剧集调增调减 &amp; 自制剧解耦</h3>
+            <p class="vc-prose">统计发现 15% 的版权运维源自权益变更数据单、年均 15 单调减需 ERP 人工介入（30 人天/年），因此列为三期核心改造项。</p>
+          </article>
+          <article class="vc-card">
+            <span class="vc-tag vc-tag--green">P2 优先级 · 技术降债先行</span>
+            <h3 style="margin:12px 0 8px;font-size:16.5px;">下线 129 菜单 + 报表与 BI 剥离</h3>
+            <p class="vc-prose">先通过数据库扫描近 4 年表血缘与报表调用率，下线僵尸菜单并把 24 张强耦合 DBLink 的报表迁出 Oracle，为整库去 O 铺平道路。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           04 / 核心实战一：采购中心统一（一期 & 二期）
+           ================================================================== -->
+      <section id="vc-purchase" class="vc-section">
+        <header class="vc-sec-header vc-reveal">
+          <div>
+            <span class="vc-sec-num">CHAPTER 04 · CORE SOLUTION 01</span>
+            <h2 class="vc-sec-title">采购中心统一：6 大主营业务 100% 归拢闭环</h2>
+          </div>
+          <p class="vc-sec-desc">
+            围绕“让业务方无感知切换、消除多系统重复注册、复用集团标准审批”原则，分两期完成非自制与全剧库/分成业务迁移。
+          </p>
+        </header>
+
+        <div class="vc-grid-2 vc-reveal">
+          <article class="vc-card">
+            <h3 style="margin:0 0 12px;font-size:16.5px;">高复用公共能力沉淀</h3>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.8;color:var(--vc-ink-sub);">
+              <li><strong>字段与流程高复用</strong>：采购申请复用 47%（8/17 字段），采购付款复用 81%（13/16 字段），免去重复造轮子。</li>
+              <li><strong>合同与 PR 灵活多对多</strong>：支持补充协议与跨合同付款分摊，并直接复用 PR 付款的电票验真与科目自学习。</li>
+              <li><strong>三端无缝审批</strong>：直接接入 MyFamily、狐小e 与 PC 端，审批节点精简 2–3 步。</li>
+            </ul>
+          </article>
+          <article class="vc-card">
+            <h3 style="margin:0 0 12px;font-size:16.5px;">二期复杂场景 7 项典型收益</h3>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.8;color:var(--vc-ink-sub);">
+              <li><strong>全剧库 / 付费分成 / 保底分成统一维护</strong>：通过采购单直接维护剧集与付款，过程全可追溯。</li>
+              <li><strong>供应商无需双系统重复注册</strong>：联动 QS 同步供应商与银行账户信息。</li>
+              <li><strong>剧集变更自动服务号通知</strong>：换剧、改单部/打包为保底分成告别人工工单，录入提效 <strong>30%+</strong>（年省 80 人天）。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="vc-shot-slot vc-reveal">
+          <div>
+            <span class="vc-slot-code">VC-SLOT-01 · 采购中心统一工作台 &amp; 全剧库/付费分成申请页（待补充截图）</span>
+            <h4>预留展示位：新采购中心剧集采买流程界面</h4>
+            <p>支持补充脱敏后台截图至 <code>assets/projects/sohu-copyright/shot-01-purchase.png</code>，即可开启点击放大。</p>
+          </div>
+          <span class="vc-tag">16:10 · 待截图</span>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           05 / 核心实战二：分端权益管理与合规校验演练台
+           ================================================================== -->
+      <section id="vc-rights" class="vc-section">
+        <header class="vc-sec-header vc-reveal">
+          <div>
+            <span class="vc-sec-num">CHAPTER 05 · CORE SOLUTION 02</span>
+            <h2 class="vc-sec-title">分端权益统一与法务风控闭环</h2>
+          </div>
+          <p class="vc-sec-desc">
+            删除旧版 3 处分散上下线菜单，以单一工作台承接采购、自制、换剧、赠送、付费分成全类型剧集，用系统强校验替代人工排雷。
+          </p>
+        </header>
+
+        <!-- Interactive Terminal Rights Compliance Simulator -->
+        <div class="vc-panel vc-reveal">
+          <div class="vc-panel-head">
+            <span class="vc-panel-title">🛡️ 分端权益合规校验演练台（依据三期 PRD 真实规则构建 · 点击勾选测试触发条件）</span>
+            <button type="button" id="vc-btn-run-rights" class="vc-btn vc-btn--primary">▶ 执行合规与重叠校验</button>
+          </div>
+          <div class="vc-panel-body">
+            <div class="vc-rights-grid">
+              <div>
+                <div style="font-size:12.5px;font-weight:800;margin-bottom:8px;">1. 选择待上线剧集类型（对应待操作 4 个 Tab）：</div>
+                <div class="vc-btn-group" style="margin-bottom:16px;">
+                  <button type="button" class="vc-btn is-active" data-sim-type="purchase">采购剧集</button>
+                  <button type="button" class="vc-btn" data-sim-type="inhouse">自制剧</button>
+                  <button type="button" class="vc-btn" data-sim-type="paid">付费分成</button>
+                  <button type="button" class="vc-btn" data-sim-type="swap">换剧剧集</button>
+                </div>
+
+                <div style="font-size:12.5px;font-weight:800;">2. 勾选接收授权终端（支持同步时间一键刷齐）：</div>
+                <div class="vc-check-row">
+                  <label class="vc-check-chip"><input type="checkbox" name="vc-term" value="PC" checked /> PC</label>
+                  <label class="vc-check-chip"><input type="checkbox" name="vc-term" value="PAD" checked /> PAD</label>
+                  <label class="vc-check-chip"><input type="checkbox" name="vc-term" value="Mobile" checked /> Mobile</label>
+                  <label class="vc-check-chip"><input type="checkbox" name="vc-term" value="OTT悦厅TV" /> OTT 悦厅 TV</label>
+                  <label class="vc-check-chip"><input type="checkbox" name="vc-term" value="IPTV" /> IPTV</label>
+                </div>
+
+                <div style="font-size:12.5px;font-weight:800;">3. 模拟触发合规风控边界条件：</div>
+                <div class="vc-check-row" style="margin-bottom:0;">
+                  <label class="vc-check-chip"><input type="checkbox" id="vc-chk-overdue" checked /> 生效时间超期（前7后15）</label>
+                  <label class="vc-check-chip"><input type="checkbox" id="vc-chk-unsigned" /> 采购单暂未签署合同</label>
+                  <label class="vc-check-chip"><input type="checkbox" id="vc-chk-overlap" /> KIS ID 历史权益重叠</label>
+                  <label class="vc-check-chip"><input type="checkbox" id="vc-chk-late16" /> 16:00 后选择当日播通</label>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:12.5px;font-weight:800;margin-bottom:8px;">系统实时合规校验与流转反馈（示例剧集：《长安旧事》 KIS-20260812）：</div>
+                <div id="vc-rights-output" class="vc-alert-box"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vc-shot-slot vc-reveal">
+          <div>
+            <span class="vc-slot-code">VC-SLOT-02 · 权益管理分端设置页 / 权益重叠校验弹窗（待补充截图）</span>
+            <h4>预留展示位：统一权益管理与狐小e 法务延期审批页面</h4>
+            <p>支持补充脱敏截图至 <code>assets/projects/sohu-copyright/shot-02-rights.png</code>。</p>
+          </div>
+          <span class="vc-tag">16:10 · 待截图</span>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           06 / 核心实战三：剧集级调增调减与全链路一致性
+           ================================================================== -->
+      <section id="vc-adjust" class="vc-section">
+        <header class="vc-sec-header vc-reveal">
+          <div>
+            <span class="vc-sec-num">CHAPTER 06 · CORE SOLUTION 03</span>
+            <h2 class="vc-sec-title">剧集级调增调减：守住全链路数据一致性</h2>
+          </div>
+          <p class="vc-sec-desc">
+            确立“采购单是剧集数据唯一真实来源”，解除已上线、已转资产剧集的僵化限制，实现单据级金额增减与 PR 预算自动释放。
+          </p>
+        </header>
+
+        <!-- Interactive Episode Adjustment Sandbox -->
+        <div class="vc-panel vc-reveal">
+          <div class="vc-panel-head">
+            <span class="vc-panel-title">⚖️ 金额铁律与剧集 Diff 沙盘（切换业务类型观察金额校验与状态颜色标记）</span>
+            <div class="vc-btn-group">
+              <button type="button" class="vc-btn is-active" data-adj-mode="swap">不变类（换剧/缩端）</button>
+              <button type="button" class="vc-btn" data-adj-mode="reduce">调减类（风险删剧）</button>
+              <button type="button" class="vc-btn" data-adj-mode="increase">调增类（增补采买）</button>
+            </div>
+          </div>
+          <div class="vc-panel-body">
+            <div class="vc-grid-4" style="margin-bottom:14px;">
+              <div class="vc-kpi-box"><span class="vc-kpi-sub">EBS 预算上限</span><strong id="vc-adj-ebs" style="font-family:var(--font-mono);font-size:18px;">¥1,500 万</strong></div>
+              <div class="vc-kpi-box"><span class="vc-kpi-sub">≥ 采购总金额</span><strong id="vc-adj-po" style="font-family:var(--font-mono);font-size:18px;color:var(--vc-yellow);">¥1,200 万</strong></div>
+              <div class="vc-kpi-box"><span class="vc-kpi-sub">≥ 合同金额</span><strong id="vc-adj-contract" style="font-family:var(--font-mono);font-size:18px;">¥1,200 万</strong></div>
+              <div class="vc-kpi-box"><span class="vc-kpi-sub">≥ 已付款底线</span><strong id="vc-adj-paid" style="font-family:var(--font-mono);font-size:18px;color:var(--vc-red);">¥400 万</strong></div>
+            </div>
+
+            <div id="vc-adj-rule" class="vc-alert-box vc-alert-box--warn" style="margin-bottom:14px;font-weight:600;"></div>
+
+            <div class="vc-table-wrap">
+              <table class="vc-table">
+                <thead>
+                  <tr>
+                    <th>剧集名称</th>
+                    <th>剧集价格变化（旧值 → 新值）</th>
+                    <th>授权终端变化</th>
+                    <th>系统硬校验规则</th>
+                    <th>预览/审批冻结状态</th>
+                  </tr>
+                </thead>
+                <tbody id="vc-adj-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="vc-shot-slot vc-reveal">
+          <div>
+            <span class="vc-slot-code">VC-SLOT-03 · 剧集维护列表 &amp; 红黄绿 Diff 预览页（待补充截图）</span>
+            <h4>预留展示位：剧集调增调减编辑与状态轨迹预览界面</h4>
+            <p>支持补充脱敏截图至 <code>assets/projects/sohu-copyright/shot-03-adjust.png</code>。</p>
+          </div>
+          <span class="vc-tag">16:10 · 待截图</span>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           07 / 核心实战四：自制剧重构与专业系统解耦
+           ================================================================== -->
+      <section id="vc-inhouse" class="vc-section">
+        <header class="vc-sec-header vc-reveal">
+          <div>
+            <span class="vc-sec-num">CHAPTER 07 · CORE SOLUTION 04</span>
+            <h2 class="vc-sec-title">自制剧重构：保留制片工作台，剥离合同与付款</h2>
+          </div>
+          <p class="vc-sec-desc">
+            围绕“一个立项单 → 多个合同 → 多个付款单”结构重构自制工作台，串联 7 大核心节点并支持剧集授权与三端移动审批。
+          </p>
+        </header>
+
+        <div class="vc-panel vc-reveal">
+          <div class="vc-panel-head">
+            <span class="vc-panel-title">🎬 自制剧 7 节点串联工作台（点击节点查看跨系统归属与流转规则）</span>
+            <span class="vc-tag vc-tag--green">年省 20 人天</span>
+          </div>
+          <div class="vc-panel-body">
+            <div class="vc-pipeline">
+              <button type="button" class="vc-pipe-step is-active" data-pipe-idx="0"><span class="vc-pipe-idx">NODE 01</span><span class="vc-pipe-name">自制意向</span></button>
+              <button type="button" class="vc-pipe-step" data-pipe-idx="1"><span class="vc-pipe-idx">NODE 02</span><span class="vc-pipe-name">立项 &amp; PR</span></button>
+              <button type="button" class="vc-pipe-step" data-pipe-idx="2"><span class="vc-pipe-idx">NODE 03</span><span class="vc-pipe-name">自制合同</span></button>
+              <button type="button" class="vc-pipe-step" data-pipe-idx="3"><span class="vc-pipe-idx">NODE 04</span><span class="vc-pipe-name">自制付款</span></button>
+              <button type="button" class="vc-pipe-step" data-pipe-idx="4"><span class="vc-pipe-idx">NODE 05</span><span class="vc-pipe-name">排播调度</span></button>
+              <button type="button" class="vc-pipe-step" data-pipe-idx="5"><span class="vc-pipe-idx">NODE 06</span><span class="vc-pipe-name">权益上线</span></button>
+              <button type="button" class="vc-pipe-step" data-pipe-idx="6"><span class="vc-pipe-idx">NODE 07</span><span class="vc-pipe-name">结案 &amp; VV</span></button>
+            </div>
+            <div id="vc-pipe-detail" class="vc-alert-box">
+              <strong>01 · 自制意向（网络剧专属）</strong>（归属：版权系统 · 制片工作台）<div style="margin-top:4px;color:var(--vc-ink-sub);">记录题材、IP 归属与市场机会分析；草稿或驳回态可随时修改，未过立项也可直接删除。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vc-shot-slot vc-reveal">
+          <div>
+            <span class="vc-slot-code">VC-SLOT-04 · 自制工作台详情 &amp; 7 节点进度条（待补充截图）</span>
+            <h4>预留展示位：自制剧工作台串联立项单/合同单/付款单界面</h4>
+            <p>支持补充脱敏截图至 <code>assets/projects/sohu-copyright/shot-04-inhouse.png</code>。</p>
+          </div>
+          <span class="vc-tag">16:10 · 待截图</span>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           08 / 底座治理与“去 O”渐进式迁库先行方案
+           ================================================================== -->
+      <section id="vc-migration" class="vc-section">
+        <header class="vc-sec-header vc-reveal">
+          <div>
+            <span class="vc-sec-num">CHAPTER 08 · INFRASTRUCTURE &amp; DE-ORACLE</span>
+            <h2 class="vc-sec-title">底座治理与「去 O」：先报表 BI 解耦，后核心库迁移</h2>
+          </div>
+          <p class="vc-sec-desc">
+            针对 Oracle 11g 老库与 Java 1.6 老 WAR 系统，拒绝“一次性大爆炸上线”，制定“报表先行 + 表级血缘 + JaCoCo 覆盖 + XXL-JOB”四阶段平稳方案。
+          </p>
+        </header>
+
+        <div class="vc-panel vc-reveal">
+          <div class="vc-panel-head">
+            <span class="vc-panel-title">🗄️ Oracle 11g → MySQL 8.4.10 MGR 四阶段共存切换拓扑（点击切换阶段）</span>
+            <div class="vc-btn-group">
+              <button type="button" class="vc-btn is-active" data-db-stage="s1">Stage 1 影子验证</button>
+              <button type="button" class="vc-btn" data-db-stage="s2">Stage 2 灰度切换</button>
+              <button type="button" class="vc-btn" data-db-stage="s3">Stage 3 全量报表</button>
+              <button type="button" class="vc-btn" data-db-stage="s4">Stage 4 整库迁移</button>
+            </div>
+          </div>
+          <div class="vc-panel-body">
+            <h3 id="vc-db-title" style="margin:0 0 14px;font-size:16px;">Stage 1 · 影子验证（Oracle 唯一写源，MySQL 异步对账）</h3>
+            <div class="vc-grid-3">
+              <div class="vc-card" style="box-shadow:none;">
+                <span class="vc-tag vc-tag--red">Oracle 11g（旧库）</span>
+                <p id="vc-db-oracle" class="vc-prose" style="margin-top:10px;">继续承接全部核心交易写操作与旧版页面直读。</p>
+              </div>
+              <div class="vc-card" style="box-shadow:none;">
+                <span class="vc-tag vc-tag--yellow">Java 异步报表服务（桥接层）</span>
+                <p id="vc-db-java" class="vc-prose" style="margin-top:10px;">本地异步报表服务同时读 Oracle 口径、组装资产结果并双写 MySQL 影子库。</p>
+              </div>
+              <div class="vc-card" style="box-shadow:none;">
+                <span class="vc-tag vc-tag--green">MySQL 8.4.10 MGR（新库）</span>
+                <p id="vc-db-mysql" class="vc-prose" style="margin-top:10px;">保存影子结果供数据比对，彻底摆脱 DBLink 与存储过程黑盒。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vc-shot-slot vc-reveal">
+          <div>
+            <span class="vc-slot-code">VC-SLOT-05 · BI 资产报表 / 数据迁移拓扑图（待补充截图）</span>
+            <h4>预留展示位：版权系统资产统计与 BI 改造画面</h4>
+            <p>支持补充脱敏截图至 <code>assets/projects/sohu-copyright/shot-05-bi.png</code>。</p>
+          </div>
+          <span class="vc-tag">16:10 · 待截图</span>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           09 / 成果总结与老系统重构复盘
+           ================================================================== -->
+      <section id="vc-review" class="vc-section">
+        <header class="vc-sec-header vc-reveal">
+          <div>
+            <span class="vc-sec-num">CHAPTER 09 · OUTCOMES &amp; RETROSPECTIVE</span>
+            <h2 class="vc-sec-title">项目成果总览与核心系统重构方法论</h2>
+          </div>
+        </header>
+
+        <div class="vc-grid-2 vc-reveal">
+          <article class="vc-card">
+            <h3 style="margin:0 0 10px;font-size:16px;">01 · “专业能力归专业系统”优于单点打补丁</h3>
+            <p class="vc-prose">十六年老系统最忌继续堆砌非核心功能。将采购、合同、付款交还集团专业中台，不仅节省 195 人天/年，更自然获得电票验真与三端移动审批红利。</p>
+          </article>
+          <article class="vc-card">
+            <h3 style="margin:0 0 10px;font-size:16px;">02 · 用系统强规则取代“法务人肉盯防”</h3>
+            <p class="vc-prose">将前 7 后 15 超期校验、KIS ID 跨类型查重与未签合同提醒固化进权益提交闸口，把诉讼风险拦截在上线动作发生之前。</p>
+          </article>
+          <article class="vc-card">
+            <h3 style="margin:0 0 10px;font-size:16px;">03 · 先用表级血缘做“减法”，再谈去 O 迁移</h3>
+            <p class="vc-prose">直接把 218 个菜单和废弃存储过程全部平移成本极高。先下线 129 个僵尸菜单并先剥离报表 BI，是降低去 O 风险的关键前哨战。</p>
+          </article>
+          <article class="vc-card">
+            <h3 style="margin:0 0 10px;font-size:16px;">04 · 业务无感切换与单据唯一真实源</h3>
+            <p class="vc-prose">坚守“采购单为剧集唯一真实源”与金额铁律，在跨部门多系统并行修改时守住采购—合同—付款—资产—版权的一致性底线。</p>
+          </article>
+        </div>
+
+        <div class="vc-ending vc-reveal">
+          <h2>CUT · WRAP IT UP</h2>
+          <p style="max-width:560px;margin:12px auto 0;font-size:14.5px;font-weight:600;color:var(--vc-yellow-ink);">
+            搜狐视频版权系统三期重构案例呈现完毕。点击下方切换浏览「搜狐差旅系统（苹果液态玻璃风格）」或其他代表作品。
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <nav class="detail-pager" aria-label="前后项目切换">
+      <a href="sohu-travel.html" class="pager-card glass-surface glass-interactive">
+        <span class="pager-kicker">← 上一个项目</span>
+        <span class="pager-name">搜狐差旅系统 · 数智化重构（Liquid Glass）</span>
+      </a>
+      <a href="jingyi-academy.html" class="pager-card pager-card--next glass-surface glass-interactive">
+        <span class="pager-kicker">下一个项目 →</span>
+        <span class="pager-name">鲸益学堂 · 数字化教学平台</span>
+      </a>
+    </nav>
+
+    <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
+      <div class="lightbox-shell">
+        <div class="lightbox-topbar">
+          <div class="lightbox-title-group">
+            <span id="lightbox-counter" class="lightbox-counter">01 / 01</span>
+            <span id="lightbox-caption" class="lightbox-caption">搜狐视频版权系统</span>
+          </div>
+          <div class="lightbox-controls">
+            <button type="button" id="btn-lightbox-zoom" class="lightbox-btn">100% 原始宽度</button>
+            <button type="button" id="btn-lightbox-close" class="lightbox-btn" aria-label="关闭大图">✕ 关闭</button>
+          </div>
+        </div>
+        <div id="lightbox-stage" class="lightbox-stage">
+          <button type="button" id="btn-lightbox-prev" class="lightbox-arrow lightbox-arrow--prev" aria-label="上一页">‹</button>
+          <img id="lightbox-img" src="" alt="" />
+          <button type="button" id="btn-lightbox-next" class="lightbox-arrow lightbox-arrow--next" aria-label="下一页">›</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 B2light · Product Manager Portfolio</span>
+    <span><a href="../index.html" style="text-decoration: underline;">返回个人主页概览 →</a></span>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">↑ 回到顶部</button>
+  <script src="../scripts/detail.js"></script>
+  <script src="../scripts/sohu-copyright.js?v=20261217a"></script>
+</body>
+</html>

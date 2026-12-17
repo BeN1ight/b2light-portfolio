@@ -40,8 +40,10 @@ const B2LIGHT_DATA = {
     sohu: {
       title: "搜狐 · 版权系统 & 差旅系统（产品经理 · 年度优秀员工）",
       period: "2025.04 – 至今",
-      url: "projects/sohu-travel.html",
-      urlLabel: "进入差旅系统完整详情页 →",
+      url: "projects/sohu-copyright.html",
+      urlLabel: "进入视频版权系统详情页 →",
+      secondaryUrl: "projects/sohu-travel.html",
+      secondaryLabel: "进入差旅系统详情页 →",
       items: [
         {
           name: "搜狐视频版权系统 · 采购中心 & 分端权益管理",
@@ -118,6 +120,25 @@ const B2LIGHT_DATA = {
   },
 
   projects: [
+    {
+      id: "sohu-copyright",
+      category: "software",
+      categoryLabel: "软件与互联网产品",
+      year: "2024–2026",
+      title: "搜狐视频版权系统 · 三期重构",
+      summary: "主导 16 年老系统三期重构与去 O 演进：将 218 个菜单瘦身至 89 个，采购/合同/付款回归专业系统（7s→2s 提速 70%），分端权益年避诉损 50 万+，完成调增调减与自制重构。",
+      tags: ["菜单 218→89", "分端权益风控", "去O与BI先行"],
+      url: "projects/sohu-copyright.html",
+      thumb: "assets/projects/sohu-copyright/cover.svg",
+      imageCount: 5,
+      themeColor: "#eab308",
+      artType: "videoCopyright",
+      highlights: [
+        "采购中心统一 6 大主营剧集类型，页面响应从 7s 降至 2s（+70%），录入效率提升 30%+（年省 80 人天）。",
+        "3 处上下线入口合一，支持分端权益自主管理、前7后15超期附件与 KIS ID 跨类型重叠校验，年避潜在诉讼损失 50 万+。",
+        "完成剧集级调增调减、自制剧 7 节点串联重构，以及 129 菜单下线与 Oracle→MySQL 渐进底座治理。"
+      ]
+    },
     {
       id: "sohu-travel",
       category: "software",
@@ -429,6 +450,16 @@ const B2LIGHT_DATA = {
 function renderProjectArtworkSVG(proj) {
   const accent = proj.themeColor || "#0071e3";
   const presets = {
+    videoCopyright: `
+      <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <rect width="640" height="400" fill="#0e1015"/>
+        <rect x="44" y="44" width="552" height="312" rx="12" fill="#161820" stroke="#ffd000" stroke-width="2"/>
+        <rect x="74" y="74" width="160" height="24" rx="4" fill="#ffd000"/>
+        <rect x="74" y="116" width="240" height="18" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+        <rect x="74" y="154" width="180" height="12" rx="4" fill="#9ca3af" fill-opacity="0.55"/>
+        <rect x="356" y="74" width="208" height="120" rx="8" fill="#1f232e" stroke="#ffd000"/>
+        <rect x="356" y="210" width="208" height="114" rx="8" fill="#ffd000"/>
+      </svg>`,
     enterpriseTravel: `
       <svg class="project-svg-layer" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none">
         <rect width="640" height="400" fill="#e6f7fb"/>
@@ -873,7 +904,7 @@ function openExperienceModal(key) {
   const dialog = document.getElementById("detail-dialog");
   document.getElementById("detail-dialog-title").textContent = exp.title;
   const actionHtml = exp.url
-    ? `<a href="${exp.url}" class="btn-primary-apple">${exp.urlLabel || "查看完整项目合集 →"}</a>`
+    ? `<a href="${exp.url}" class="btn-primary-apple">${exp.urlLabel || "查看完整项目合集 →"}</a>${exp.secondaryUrl ? `<a href="${exp.secondaryUrl}" class="btn-secondary-glass">${exp.secondaryLabel}</a>` : ""}`
     : `<span class="btn-secondary-glass is-coming-soon">搜狐项目图文详情页即将上线</span>`;
   document.getElementById("detail-dialog-body").innerHTML = `
     <p style="margin-top: 0; font-family: var(--font-mono); font-size: 13px; color: var(--text-tertiary);">在职周期：${exp.period}</p>
