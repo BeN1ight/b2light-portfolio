@@ -1,312 +1,296 @@
 /* ==========================================================================
-   B2light — Google Flow-Inspired Interactive Ambient Background Engine
-   Flowing light ribbons, cursor-reactive studio halo, tilted ambient cards,
-   and drifting luminous motes harmonized with Apple Liquid Glass themes.
+   B2light — Minimalist WebGL Liquid Silk Shader Background
+   Domain-warped fluid aurora currents with silk-crest specular sheen,
+   anodized micro-grain dither, smooth Dark/Light crossfade & Canvas 2D fallback.
    ========================================================================== */
 
 (() => {
   const canvas = document.getElementById("ambient-flow-canvas");
   if (!canvas) return;
-  const ctx = canvas.getContext("2d", { alpha: true });
-  if (!ctx) return;
 
-  const THEMES = {
-    dark: {
-      composite: "lighter",
-      haloStops: ["rgba(41, 151, 255, 0.22)", "rgba(34, 211, 238, 0.08)", "rgba(10, 10, 14, 0)"],
-      ribbonColors: [
-        { line: "rgba(59, 130, 246, 0.34)", glow: "rgba(41, 151, 255, 0.10)" },
-        { line: "rgba(34, 211, 238, 0.28)", glow: "rgba(50, 215, 147, 0.08)" },
-        { line: "rgba(147, 197, 253, 0.24)", glow: "rgba(59, 130, 246, 0.07)" },
-        { line: "rgba(255, 159, 67, 0.20)", glow: "rgba(255, 159, 67, 0.06)" },
-        { line: "rgba(56, 189, 248, 0.26)", glow: "rgba(34, 211, 238, 0.07)" },
-      ],
-      cardFill: "rgba(255, 255, 255, 0.035)",
-      cardStroke: "rgba(255, 255, 255, 0.13)",
-      cardAccent: ["rgba(59, 130, 246, 0.17)", "rgba(34, 211, 238, 0.14)", "rgba(255, 159, 67, 0.13)"],
-      particleRgb: "168, 218, 255",
-      particleBaseAlpha: 0.36,
-    },
-    light: {
-      composite: "source-over",
-      haloStops: ["rgba(0, 113, 227, 0.14)", "rgba(20, 184, 166, 0.06)", "rgba(245, 245, 247, 0)"],
-      ribbonColors: [
-        { line: "rgba(0, 113, 227, 0.24)", glow: "rgba(0, 113, 227, 0.08)" },
-        { line: "rgba(20, 184, 166, 0.22)", glow: "rgba(20, 184, 166, 0.07)" },
-        { line: "rgba(56, 189, 248, 0.20)", glow: "rgba(56, 189, 248, 0.06)" },
-        { line: "rgba(245, 158, 11, 0.16)", glow: "rgba(245, 158, 11, 0.05)" },
-        { line: "rgba(14, 165, 233, 0.20)", glow: "rgba(0, 113, 227, 0.06)" },
-      ],
-      cardFill: "rgba(255, 255, 255, 0.48)",
-      cardStroke: "rgba(15, 23, 42, 0.09)",
-      cardAccent: ["rgba(0, 113, 227, 0.14)", "rgba(20, 184, 166, 0.13)", "rgba(245, 158, 11, 0.12)"],
-      particleRgb: "0, 113, 227",
-      particleBaseAlpha: 0.26,
-    },
-  };
+  const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isDarkTheme = () => document.documentElement.getAttribute("data-theme") === "dark";
 
   const state = {
     width: 0,
     height: 0,
-    dpr: 1,
-    isMobile: false,
-    isDark: document.documentElement.getAttribute("data-theme") === "dark",
-    reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    pointerX: 0.5,
-    pointerY: 0.35,
-    targetX: 0.5,
-    targetY: 0.35,
+    themeVal: isDarkTheme() ? 1 : 0,
+    targetThemeVal: isDarkTheme() ? 1 : 0,
+    pointerX: 0.52,
+    pointerY: 0.36,
+    targetX: 0.52,
+    targetY: 0.36,
     pointerActive: false,
     scrollNorm: 0,
     time: 0,
     lastTs: 0,
     rafId: 0,
     resizeTimer: 0,
-    ribbons: [],
-    cards: [],
-    particles: [],
   };
 
-  /** Build deterministic-feeling ambient ribbons, peripheral cards, and motes for viewport size. */
-  function rebuildScene() {
-    const ribbonCount = state.isMobile ? 3 : 5;
-    state.ribbons = Array.from({ length: ribbonCount }, (_, i) => ({
-      baseY: 0.2 + (i / Math.max(1, ribbonCount - 1)) * 0.62,
-      amp: (state.isMobile ? 26 : 44) + (i % 3) * 14,
-      freq: 0.0022 + i * 0.00055,
-      speed: (0.28 + i * 0.07) * (i % 2 === 0 ? 1 : -1),
-      phase: i * 1.35,
-      lineWidth: state.isMobile ? 1.4 : 1.75,
-      glowWidth: state.isMobile ? 14 : 24,
-      colorIndex: i,
-    }));
+  /** Create a WebGL program from vertex & fragment GLSL sources, or return null on failure. */
+  function initWebGL(gl) {
+    const vertSrc = `
+      attribute vec2 a_pos;
+      void main() {
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }
+    `;
 
-    const desktopCardSpecs = [
-      { rx: 0.06, ry: 0.16, w: 124, h: 152, rot: -0.22, kind: 0, depth: 1.1, phase: 0.2 },
-      { rx: 0.93, ry: 0.2, w: 132, h: 144, rot: 0.2, kind: 1, depth: 1.3, phase: 1.4 },
-      { rx: 0.04, ry: 0.54, w: 112, h: 132, rot: 0.17, kind: 2, depth: 0.9, phase: 2.6 },
-      { rx: 0.95, ry: 0.58, w: 120, h: 148, rot: -0.18, kind: 0, depth: 1.2, phase: 3.7 },
-      { rx: 0.11, ry: 0.84, w: 130, h: 118, rot: -0.14, kind: 1, depth: 1.0, phase: 4.5 },
-      { rx: 0.88, ry: 0.86, w: 118, h: 126, rot: 0.24, kind: 2, depth: 1.15, phase: 5.4 },
-    ];
-    const mobileCardSpecs = [
-      { rx: 0.06, ry: 0.14, w: 86, h: 102, rot: -0.2, kind: 0, depth: 0.7, phase: 0.4 },
-      { rx: 0.94, ry: 0.46, w: 88, h: 106, rot: 0.2, kind: 1, depth: 0.8, phase: 2.1 },
-      { rx: 0.08, ry: 0.82, w: 84, h: 96, rot: 0.15, kind: 2, depth: 0.75, phase: 4.2 },
-    ];
-    state.cards = (state.isMobile ? mobileCardSpecs : desktopCardSpecs).map((spec, idx) => ({
-      ...spec,
-      accentIdx: idx % 3,
-    }));
+    const fragSrc = `
+      precision highp float;
+      uniform vec2 u_res;
+      uniform float u_time;
+      uniform vec2 u_mouse;
+      uniform float u_scroll;
+      uniform float u_theme;
 
-    const particleCount = state.isMobile ? 20 : 44;
-    state.particles = Array.from({ length: particleCount }, (_, i) => {
-      const seed = (i * 1.6180339) % 1;
-      const seed2 = ((i + 7) * 0.754877) % 1;
-      return {
-        x: seed,
-        y: 0.08 + seed2 * 0.84,
-        vx: 0.008 + (i % 5) * 0.003,
-        size: 1.1 + (i % 4) * 0.55,
-        phase: i * 0.9,
-      };
-    });
+      vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+      vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+      vec3 permute(vec3 x) { return mod289(((x * 34.0) + 1.0) * x); }
+
+      float snoise(vec2 v) {
+        const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+        vec2 i  = floor(v + dot(v, C.yy));
+        vec2 x0 = v - i + dot(i, C.xx);
+        vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+        vec4 x12 = x0.xyxy + C.xxzz;
+        x12.xy -= i1;
+        i = mod289(i);
+        vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+        vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+        m = m * m;
+        m = m * m;
+        vec3 x = 2.0 * fract(p * C.www) - 1.0;
+        vec3 h = abs(x) - 0.5;
+        vec3 ox = floor(x + 0.5);
+        vec3 a0 = x - ox;
+        m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
+        vec3 g;
+        g.x  = a0.x  * x0.x  + h.x  * x0.y;
+        g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+        return 130.0 * dot(m, g);
+      }
+
+      float fbm(vec2 p) {
+        float val = 0.0;
+        float amp = 0.62;
+        mat2 rot = mat2(0.84, -0.54, 0.54, 0.84);
+        for (int i = 0; i < 2; i++) {
+          val += amp * snoise(p);
+          p = rot * p * 1.68 + vec2(2.3, 5.7);
+          amp *= 0.38;
+        }
+        return val;
+      }
+
+      float hash12(vec2 p) {
+        vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+        p3 += dot(p3, p3.yzx + 33.33);
+        return fract((p3.x + p3.y) * p3.z);
+      }
+
+      void main() {
+        vec2 uv01 = gl_FragCoord.xy / u_res.xy;
+        float aspect = u_res.x / max(1.0, u_res.y);
+        vec2 p = vec2((uv01.x - 0.5) * aspect, uv01.y - 0.5);
+
+        // Broad diagonal studio coordinates + gentle pointer inertia & scroll glide
+        vec2 mp = vec2((u_mouse.x - 0.5) * aspect, (0.5 - u_mouse.y));
+        float pDist = length(p - mp);
+        vec2 diag = vec2(p.x * 0.52 + p.y * 0.24, p.y * 0.58 - p.x * 0.18);
+        vec2 flowCoord = diag + vec2(0.0, -u_scroll * 0.28) + (p - mp) * exp(-pDist * 1.45) * 0.08;
+
+        float t = u_time * 0.075;
+
+        // Broad, serene domain-warped silk drapes (zero noisy eddies)
+        vec2 q;
+        q.x = fbm(flowCoord + vec2(0.0, t * 0.72));
+        q.y = fbm(flowCoord + vec2(3.4, 1.9) - vec2(t * 0.48, 0.0));
+
+        vec2 r;
+        r.x = fbm(flowCoord + 0.78 * q + vec2(1.7, 6.2) + 0.26 * t);
+        r.y = fbm(flowCoord + 0.78 * q + vec2(5.1, 2.4) - 0.22 * t);
+
+        float f = fbm(flowCoord + 0.68 * r);
+        float fold = clamp(0.5 + 0.48 * f, 0.0, 1.0);
+        float crest = pow(smoothstep(0.32, 0.94, clamp(0.5 + 0.46 * (f + 0.28 * r.x), 0.0, 1.0)), 1.35);
+        float ribbon = smoothstep(0.16, 0.88, clamp(0.5 + 0.42 * (q.x - r.y), 0.0, 1.0));
+
+        // Dark Titanium luxury palette (calm obsidian + sculpted deep sapphire/teal silk)
+        vec3 dObsidian = vec3(0.0235, 0.0275, 0.0431); // #06070b
+        vec3 dNavy     = vec3(0.0471, 0.1098, 0.2118); // #0c1c36
+        vec3 dSapphire = vec3(0.0824, 0.2431, 0.4588); // #153e75
+        vec3 dTeal     = vec3(0.0745, 0.3137, 0.3804); // #135061
+        vec3 dBronze   = vec3(0.1686, 0.1176, 0.0941); // #2b1e18
+        vec3 dSilver   = vec3(0.4510, 0.7216, 0.9804); // #73b8fa
+
+        vec3 darkCol = mix(dObsidian, dNavy, smoothstep(0.15, 0.68, fold));
+        darkCol = mix(darkCol, dSapphire, smoothstep(0.42, 0.90, fold) * 0.64);
+        darkCol = mix(darkCol, dTeal, smoothstep(0.28, 0.86, ribbon) * 0.40);
+        float warmZone = smoothstep(1.15, 0.12, length(p - vec2(0.46 * aspect, -0.34)));
+        darkCol = mix(darkCol, dBronze, warmZone * (0.24 + 0.26 * ribbon) * 0.50);
+        darkCol += dSilver * crest * 0.19;
+        darkCol += vec3(0.14, 0.44, 0.82) * exp(-pDist * 2.1) * 0.09;
+
+        // Daylight Silver luxury palette (clean porcelain + whisper-soft sky/alabaster folds)
+        vec3 lPorcelain = vec3(0.9608, 0.9686, 0.9843); // #f5f7fb
+        vec3 lSky       = vec3(0.8667, 0.9137, 0.9843); // #dde9fb
+        vec3 lMistTeal  = vec3(0.8745, 0.9451, 0.9412); // #dff1f0
+        vec3 lAlabaster = vec3(0.9647, 0.9255, 0.8941); // #f6ece4
+        vec3 lPearl     = vec3(1.0000, 1.0000, 1.0000);
+
+        vec3 lightCol = mix(lPorcelain, lSky, smoothstep(0.22, 0.78, fold) * 0.82);
+        lightCol = mix(lightCol, lMistTeal, smoothstep(0.28, 0.86, ribbon) * 0.52);
+        lightCol = mix(lightCol, lAlabaster, warmZone * 0.38);
+        lightCol = mix(lightCol, lPearl, crest * 0.48);
+        lightCol += vec3(0.90, 0.95, 1.0) * exp(-pDist * 2.3) * 0.05;
+
+        vec3 col = mix(lightCol, darkCol, u_theme);
+
+        // Micro cinema grain to eliminate 8-bit gradient banding
+        float grain = (hash12(gl_FragCoord.xy + fract(u_time) * 100.0) - 0.5) * mix(0.007, 0.012, u_theme);
+        col = clamp(col + grain, 0.0, 1.0);
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `;
+
+    function compile(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        gl.deleteShader(s);
+        return null;
+      }
+      return s;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, vertSrc);
+    const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+    if (!vs || !fs) return null;
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      gl.deleteProgram(prog);
+      return null;
+    }
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+    const posLoc = gl.getAttribLocation(prog, "a_pos");
+    gl.useProgram(prog);
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+    return {
+      gl,
+      prog,
+      uRes: gl.getUniformLocation(prog, "u_res"),
+      uTime: gl.getUniformLocation(prog, "u_time"),
+      uMouse: gl.getUniformLocation(prog, "u_mouse"),
+      uScroll: gl.getUniformLocation(prog, "u_scroll"),
+      uTheme: gl.getUniformLocation(prog, "u_theme"),
+    };
+  }
+
+  /** Clean volumetric Canvas 2D fallback when WebGL is unavailable. */
+  function drawCanvas2DFallback(ctx2d) {
+    const w = state.width;
+    const h = state.height;
+    const dark = state.themeVal > 0.5;
+    const t = state.time * 0.25;
+
+    ctx2d.clearRect(0, 0, w, h);
+    ctx2d.fillStyle = dark ? "#07080c" : "#f3f5fa";
+    ctx2d.fillRect(0, 0, w, h);
+
+    const lobes = dark
+      ? [
+          { x: 0.24 + Math.sin(t) * 0.08, y: 0.22 + Math.cos(t * 0.8) * 0.06, r: 0.65, c0: "rgba(26,74,143,0.45)", c1: "rgba(26,74,143,0)" },
+          { x: 0.78 + Math.cos(t * 0.7) * 0.07, y: 0.34 + Math.sin(t * 0.9) * 0.07, r: 0.58, c0: "rgba(24,102,120,0.34)", c1: "rgba(24,102,120,0)" },
+          { x: 0.72 + Math.sin(t * 0.6) * 0.05, y: 0.82, r: 0.52, c0: "rgba(56,38,30,0.32)", c1: "rgba(56,38,30,0)" },
+          { x: state.pointerX, y: state.pointerY, r: 0.44, c0: "rgba(65,138,224,0.16)", c1: "rgba(65,138,224,0)" },
+        ]
+      : [
+          { x: 0.24 + Math.sin(t) * 0.08, y: 0.22 + Math.cos(t * 0.8) * 0.06, r: 0.68, c0: "rgba(213,230,252,0.85)", c1: "rgba(213,230,252,0)" },
+          { x: 0.78 + Math.cos(t * 0.7) * 0.07, y: 0.34 + Math.sin(t * 0.9) * 0.07, r: 0.62, c0: "rgba(216,240,238,0.75)", c1: "rgba(216,240,238,0)" },
+          { x: 0.72 + Math.sin(t * 0.6) * 0.05, y: 0.82, r: 0.55, c0: "rgba(247,235,226,0.70)", c1: "rgba(247,235,226,0)" },
+          { x: state.pointerX, y: state.pointerY, r: 0.45, c0: "rgba(255,255,255,0.45)", c1: "rgba(255,255,255,0)" },
+        ];
+
+    const maxDim = Math.max(w, h);
+    for (const lobe of lobes) {
+      const gx = lobe.x * w;
+      const gy = lobe.y * h;
+      const grad = ctx2d.createRadialGradient(gx, gy, 0, gx, gy, lobe.r * maxDim);
+      grad.addColorStop(0, lobe.c0);
+      grad.addColorStop(1, lobe.c1);
+      ctx2d.fillStyle = grad;
+      ctx2d.fillRect(0, 0, w, h);
+    }
+  }
+
+  let webgl = null;
+  let ctx2d = null;
+
+  const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
+  if (gl) webgl = initWebGL(gl);
+
+  if (webgl) {
+    canvas.dataset.renderer = "webgl";
+  } else {
+    ctx2d = canvas.getContext("2d", { alpha: false });
+    if (!ctx2d) return;
+    canvas.dataset.renderer = "2d";
   }
 
   function resizeCanvas() {
-    state.width = window.innerWidth;
-    state.height = window.innerHeight;
-    state.isMobile = state.width <= 768;
-    state.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.max(1, Math.floor(state.width * state.dpr));
-    canvas.height = Math.max(1, Math.floor(state.height * state.dpr));
-    ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
-    rebuildScene();
-  }
-
-  function drawRoundedRectPath(x, y, w, h, r) {
-    const radius = Math.min(r, w * 0.5, h * 0.5);
-    ctx.beginPath();
-    ctx.moveTo(x + radius, y);
-    ctx.lineTo(x + w - radius, y);
-    ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-    ctx.lineTo(x + w, y + h - radius);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-    ctx.lineTo(x + radius, y + h);
-    ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
-    ctx.lineTo(x, y + radius);
-    ctx.quadraticCurveTo(x, y, x + radius, y);
-    ctx.closePath();
-  }
-
-  function drawHalo(palette) {
-    const cx = state.pointerX * state.width;
-    const cy = state.pointerY * state.height;
-    const radius = Math.max(state.width, state.height) * 0.42;
-    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-    grad.addColorStop(0, palette.haloStops[0]);
-    grad.addColorStop(0.45, palette.haloStops[1]);
-    grad.addColorStop(1, palette.haloStops[2]);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, state.width, state.height);
-  }
-
-  function evalRibbonY(ribbon, x, t) {
-    const pointerOffset = (state.pointerY - 0.5) * 34;
-    const scrollOffset = state.scrollNorm * 26 * (ribbon.colorIndex % 2 === 0 ? 1 : -1);
-    const wave1 = Math.sin(x * ribbon.freq + t * ribbon.speed + ribbon.phase);
-    const wave2 = Math.cos(x * ribbon.freq * 0.52 - t * ribbon.speed * 0.7 + ribbon.phase * 1.4);
-    return (
-      ribbon.baseY * state.height +
-      (wave1 * 0.68 + wave2 * 0.32) * ribbon.amp +
-      pointerOffset +
-      scrollOffset
-    );
-  }
-
-  function drawRibbons(palette, t) {
-    const step = state.isMobile ? 28 : 22;
-    ctx.save();
-    ctx.globalCompositeOperation = palette.composite;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-
-    for (const ribbon of state.ribbons) {
-      const style = palette.ribbonColors[ribbon.colorIndex % palette.ribbonColors.length];
-      ctx.beginPath();
-      for (let x = -step; x <= state.width + step; x += step) {
-        const y = evalRibbonY(ribbon, x, t);
-        if (x === -step) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = style.glow;
-      ctx.lineWidth = ribbon.glowWidth;
-      ctx.stroke();
-
-      ctx.strokeStyle = style.line;
-      ctx.lineWidth = ribbon.lineWidth;
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  /** Draw minimal Google Flow studio motif inside each tilted peripheral glass card. */
-  function drawCardMotif(card, accent, t) {
-    const hw = card.w * 0.5;
-    const hh = card.h * 0.5;
-    ctx.strokeStyle = accent;
-    ctx.fillStyle = accent;
-
-    if (card.kind === 0) {
-      // Equalizer bars motif
-      const bars = 6;
-      const barW = (card.w * 0.56) / bars;
-      const startX = -card.w * 0.28;
-      for (let i = 0; i < bars; i++) {
-        const ratio = 0.24 + 0.34 * (0.5 + 0.5 * Math.sin(t * 1.4 + card.phase + i * 0.9));
-        const bh = card.h * ratio;
-        drawRoundedRectPath(startX + i * barW * 1.12, hh * 0.45 - bh, barW * 0.7, bh, 3);
-        ctx.fill();
-      }
-    } else if (card.kind === 1) {
-      // Sequencer dot grid motif
-      const cols = 4;
-      const rows = 4;
-      const gapX = (card.w * 0.62) / (cols - 1);
-      const gapY = (card.h * 0.56) / (rows - 1);
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const active = Math.sin(t * 1.1 + card.phase + r * 1.1 + c * 0.7) > 0.15;
-          ctx.globalAlpha = active ? 1 : 0.35;
-          ctx.beginPath();
-          ctx.arc(-card.w * 0.31 + c * gapX, -card.h * 0.28 + r * gapY, active ? 3.5 : 2.3, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      ctx.globalAlpha = 1;
+    state.width = Math.max(1, window.innerWidth);
+    state.height = Math.max(1, window.innerHeight);
+    if (webgl) {
+      const scale = Math.min(window.devicePixelRatio || 1, 1.0) * 0.72;
+      canvas.width = Math.max(1, Math.floor(state.width * scale));
+      canvas.height = Math.max(1, Math.floor(state.height * scale));
+      webgl.gl.viewport(0, 0, canvas.width, canvas.height);
     } else {
-      // Flowing waveform arc inside card
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let px = -hw * 0.68; px <= hw * 0.68; px += 6) {
-        const py = Math.sin(px * 0.08 + t * 1.5 + card.phase) * (hh * 0.26);
-        if (px === -hw * 0.68) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-    }
-  }
-
-  function drawCards(palette, t) {
-    const px = (state.pointerX - 0.5) * 26;
-    const py = (state.pointerY - 0.5) * 20;
-
-    for (const card of state.cards) {
-      const driftX = Math.sin(t * 0.28 + card.phase) * 10;
-      const driftY = Math.cos(t * 0.34 + card.phase) * 12;
-      const scrollY = (state.scrollNorm - 0.5) * 32 * card.depth;
-      const cx = card.rx * state.width + driftX - px * card.depth;
-      const cy = card.ry * state.height + driftY - py * card.depth - scrollY;
-      const rot = card.rot + Math.sin(t * 0.22 + card.phase) * 0.04;
-
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(rot);
-
-      drawRoundedRectPath(-card.w * 0.5, -card.h * 0.5, card.w, card.h, 16);
-      ctx.fillStyle = palette.cardFill;
-      ctx.fill();
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = palette.cardStroke;
-      ctx.stroke();
-
-      drawCardMotif(card, palette.cardAccent[card.accentIdx], t);
-      ctx.restore();
-    }
-  }
-
-  function drawParticles(palette, t, dt) {
-    const pointerPxX = state.pointerX * state.width;
-    const pointerPxY = state.pointerY * state.height;
-
-    for (const p of state.particles) {
-      if (dt > 0) {
-        p.x = (p.x + p.vx * dt) % 1;
-      }
-      const x = p.x * state.width;
-      const waveY = Math.sin(x * 0.003 + t * 0.55 + p.phase) * 22;
-      const y = p.y * state.height + waveY;
-
-      const dx = x - pointerPxX;
-      const dy = y - pointerPxY;
-      const dist = Math.hypot(dx, dy);
-      const boost = dist < 180 ? (1 - dist / 180) * 0.45 : 0;
-      const twinkle = 0.55 + 0.45 * Math.sin(t * 1.8 + p.phase);
-      const alpha = Math.min(0.85, palette.particleBaseAlpha * twinkle + boost);
-
-      ctx.beginPath();
-      ctx.arc(x, y, p.size + boost * 1.4, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${palette.particleRgb}, ${alpha.toFixed(3)})`;
-      ctx.fill();
+      const scale = 0.5;
+      canvas.width = Math.max(1, Math.floor(state.width * scale));
+      canvas.height = Math.max(1, Math.floor(state.height * scale));
+      ctx2d.setTransform(scale, 0, 0, scale, 0, 0);
     }
   }
 
   function renderFrame(dt) {
     if (!state.pointerActive) {
-      state.targetX = 0.5 + Math.sin(state.time * 0.24) * 0.14;
-      state.targetY = 0.36 + Math.cos(state.time * 0.19) * 0.1;
+      state.targetX = 0.52 + Math.sin(state.time * 0.16) * 0.12;
+      state.targetY = 0.36 + Math.cos(state.time * 0.13) * 0.08;
     }
-    const ease = dt > 0 ? 1 - Math.exp(-3.6 * dt) : 1;
-    state.pointerX += (state.targetX - state.pointerX) * ease;
-    state.pointerY += (state.targetY - state.pointerY) * ease;
 
-    const palette = state.isDark ? THEMES.dark : THEMES.light;
-    ctx.clearRect(0, 0, state.width, state.height);
+    const pointerEase = dt > 0 ? 1 - Math.exp(-2.6 * dt) : 1;
+    const themeEase = dt > 0 ? 1 - Math.exp(-6.5 * dt) : 1;
+    state.pointerX += (state.targetX - state.pointerX) * pointerEase;
+    state.pointerY += (state.targetY - state.pointerY) * pointerEase;
+    state.themeVal += (state.targetThemeVal - state.themeVal) * themeEase;
 
-    drawHalo(palette);
-    drawRibbons(palette, state.time);
-    drawCards(palette, state.time);
-    drawParticles(palette, state.time, dt);
+    if (webgl) {
+      const g = webgl.gl;
+      g.useProgram(webgl.prog);
+      g.uniform2f(webgl.uRes, canvas.width, canvas.height);
+      g.uniform1f(webgl.uTime, state.time);
+      g.uniform2f(webgl.uMouse, state.pointerX, state.pointerY);
+      g.uniform1f(webgl.uScroll, state.scrollNorm);
+      g.uniform1f(webgl.uTheme, state.themeVal);
+      g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+    } else if (ctx2d) {
+      drawCanvas2DFallback(ctx2d);
+    }
   }
 
   function tick(ts) {
@@ -314,13 +298,12 @@
     const dt = Math.min(0.05, Math.max(0, (ts - state.lastTs) / 1000));
     state.lastTs = ts;
     state.time += dt;
-
     renderFrame(dt);
     state.rafId = requestAnimationFrame(tick);
   }
 
   function startLoop() {
-    if (state.reducedMotion || state.rafId || document.hidden) return;
+    if (REDUCED_MOTION || state.rafId || document.hidden) return;
     state.lastTs = 0;
     state.rafId = requestAnimationFrame(tick);
   }
@@ -331,10 +314,10 @@
     state.rafId = 0;
   }
 
-  // Track theme changes triggered by the navigation toggle
   const themeObserver = new MutationObserver(() => {
-    state.isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    if (state.reducedMotion || !state.rafId) {
+    state.targetThemeVal = isDarkTheme() ? 1 : 0;
+    if (REDUCED_MOTION || !state.rafId) {
+      state.themeVal = state.targetThemeVal;
       renderFrame(0);
     }
   });
@@ -343,7 +326,6 @@
     attributeFilter: ["data-theme"],
   });
 
-  // Pointer & scroll reactivity
   window.addEventListener(
     "pointermove",
     (e) => {
