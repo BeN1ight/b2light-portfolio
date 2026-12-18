@@ -133,18 +133,20 @@
         darkCol += dSilver * crest * 0.19;
         darkCol += vec3(0.14, 0.44, 0.82) * exp(-pDist * 2.1) * 0.09;
 
-        // Daylight Silver luxury palette (clean porcelain + whisper-soft sky/alabaster folds)
-        vec3 lPorcelain = vec3(0.9608, 0.9686, 0.9843); // #f5f7fb
-        vec3 lSky       = vec3(0.8667, 0.9137, 0.9843); // #dde9fb
-        vec3 lMistTeal  = vec3(0.8745, 0.9451, 0.9412); // #dff1f0
-        vec3 lAlabaster = vec3(0.9647, 0.9255, 0.8941); // #f6ece4
+        // Daylight Silver luxury palette (rich sculpted sky/glacier-aqua/champagne silk)
+        vec3 lPorcelain = vec3(0.8941, 0.9176, 0.9608); // #e4eaf5
+        vec3 lSky       = vec3(0.6196, 0.7647, 0.9725); // #9ec3f8
+        vec3 lAzure     = vec3(0.4275, 0.6392, 0.9490); // #6da3f2
+        vec3 lMistTeal  = vec3(0.5412, 0.8588, 0.8471); // #8adbd8
+        vec3 lAlabaster = vec3(0.9569, 0.7843, 0.6510); // #f4c8a6
         vec3 lPearl     = vec3(1.0000, 1.0000, 1.0000);
 
-        vec3 lightCol = mix(lPorcelain, lSky, smoothstep(0.22, 0.78, fold) * 0.82);
-        lightCol = mix(lightCol, lMistTeal, smoothstep(0.28, 0.86, ribbon) * 0.52);
-        lightCol = mix(lightCol, lAlabaster, warmZone * 0.38);
-        lightCol = mix(lightCol, lPearl, crest * 0.48);
-        lightCol += vec3(0.90, 0.95, 1.0) * exp(-pDist * 2.3) * 0.05;
+        vec3 lightCol = mix(lPorcelain, lSky, smoothstep(0.14, 0.68, fold) * 0.85);
+        lightCol = mix(lightCol, lAzure, smoothstep(0.46, 0.92, fold) * 0.48);
+        lightCol = mix(lightCol, lMistTeal, smoothstep(0.22, 0.82, ribbon) * 0.56);
+        lightCol = mix(lightCol, lAlabaster, warmZone * (0.34 + 0.30 * ribbon) * 0.68);
+        lightCol = mix(lightCol, lPearl, crest * 0.72);
+        lightCol += vec3(0.32, 0.58, 0.96) * exp(-pDist * 2.0) * 0.10;
 
         vec3 col = mix(lightCol, darkCol, u_theme);
 
@@ -208,7 +210,7 @@
     const t = state.time * 0.25;
 
     ctx2d.clearRect(0, 0, w, h);
-    ctx2d.fillStyle = dark ? "#07080c" : "#f3f5fa";
+    ctx2d.fillStyle = dark ? "#07080c" : "#e4eaf5";
     ctx2d.fillRect(0, 0, w, h);
 
     const lobes = dark
@@ -219,10 +221,10 @@
           { x: state.pointerX, y: state.pointerY, r: 0.44, c0: "rgba(65,138,224,0.16)", c1: "rgba(65,138,224,0)" },
         ]
       : [
-          { x: 0.24 + Math.sin(t) * 0.08, y: 0.22 + Math.cos(t * 0.8) * 0.06, r: 0.68, c0: "rgba(213,230,252,0.85)", c1: "rgba(213,230,252,0)" },
-          { x: 0.78 + Math.cos(t * 0.7) * 0.07, y: 0.34 + Math.sin(t * 0.9) * 0.07, r: 0.62, c0: "rgba(216,240,238,0.75)", c1: "rgba(216,240,238,0)" },
-          { x: 0.72 + Math.sin(t * 0.6) * 0.05, y: 0.82, r: 0.55, c0: "rgba(247,235,226,0.70)", c1: "rgba(247,235,226,0)" },
-          { x: state.pointerX, y: state.pointerY, r: 0.45, c0: "rgba(255,255,255,0.45)", c1: "rgba(255,255,255,0)" },
+          { x: 0.24 + Math.sin(t) * 0.08, y: 0.22 + Math.cos(t * 0.8) * 0.06, r: 0.68, c0: "rgba(158,195,248,0.78)", c1: "rgba(158,195,248,0)" },
+          { x: 0.78 + Math.cos(t * 0.7) * 0.07, y: 0.34 + Math.sin(t * 0.9) * 0.07, r: 0.62, c0: "rgba(138,219,216,0.68)", c1: "rgba(138,219,216,0)" },
+          { x: 0.72 + Math.sin(t * 0.6) * 0.05, y: 0.82, r: 0.55, c0: "rgba(244,200,166,0.66)", c1: "rgba(244,200,166,0)" },
+          { x: state.pointerX, y: state.pointerY, r: 0.45, c0: "rgba(255,255,255,0.58)", c1: "rgba(255,255,255,0)" },
         ];
 
     const maxDim = Math.max(w, h);
