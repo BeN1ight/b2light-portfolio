@@ -94,13 +94,41 @@ body.vc-page {
   border-top: 1px solid var(--vc-border-soft);
 }
 
-/* Main Container */
-.vc-main {
+/* Abstract Full-Viewport Video Signal & Optical Line Backdrop */
+.vc-abstract-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  color: var(--vc-gold);
+  opacity: 0.24;
+}
+
+html[data-theme="dark"] .vc-abstract-bg {
+  opacity: 0.18;
+}
+
+.vc-abstract-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Main Container — Higher specificity overrides detail.css fullscreen-gallery padding:0 */
+body.vc-page .detail-page-main.vc-main {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
-  padding: 132px 0 56px;
+  padding: 144px 0 56px;
   color: var(--vc-ink);
+}
+
+.vc-section,
+.vc-theater-hero {
+  scroll-margin-top: 144px;
 }
 
 .vc-container {
@@ -112,7 +140,7 @@ body.vc-page {
 /* Streaming Chapter Scrubber Bar (Lighter, Sleeker Player Nav) */
 .vc-chapter-strip {
   position: fixed;
-  top: 74px;
+  top: 78px;
   left: 0;
   right: 0;
   z-index: 42;
@@ -1121,8 +1149,12 @@ html:not([data-theme="dark"]) .vc-ending h2 {
 }
 
 @media (max-width: 680px) {
-  .vc-main {
-    padding-top: 124px;
+  body.vc-page .detail-page-main.vc-main {
+    padding-top: 132px;
+  }
+  .vc-section,
+  .vc-theater-hero {
+    scroll-margin-top: 132px;
   }
   .vc-chapter-strip {
     top: 66px;
