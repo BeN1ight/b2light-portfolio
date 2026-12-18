@@ -19,14 +19,18 @@
     imagesizes="(max-width: 768px) 320px, 470px"
     fetchpriority="high"
   />
-  <link rel="stylesheet" href="styles/index.css?v=20261215a" />
+  <link rel="stylesheet" href="styles/index.css?v=20261218a" />
 </head>
 <body>
-  <!-- Ambient Refractive Light Spheres -->
+  <!-- Ambient Refractive Light Spheres & Flow Canvas -->
   <div class="ambient-backdrop" aria-hidden="true">
     <div class="ambient-orb ambient-orb--one"></div>
     <div class="ambient-orb ambient-orb--two"></div>
     <div class="ambient-orb ambient-orb--three"></div>
+    <div class="ambient-orb ambient-orb--four"></div>
+    <canvas id="ambient-flow-canvas" class="ambient-flow-canvas"></canvas>
+    <div class="ambient-grid"></div>
+    <div class="ambient-vignette"></div>
   </div>
 
   <!-- Floating Apple Liquid Glass Navigation -->
@@ -484,5 +488,6 @@
   <div id="glass-toast" class="glass-toast glass-surface" role="status" aria-live="polite"></div>
 
   <script src="scripts/main.js?v=20261217d"></script>
+  <script src="scripts/ambient-flow.js?v=20261218a" defer></script>
 </body>
 </html>
