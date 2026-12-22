@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-Hans" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,20 +7,22 @@
   <meta name="description" content="保留多年汽车交通工具手绘板绘、产品设计快速方案草图及创意数字插画作品，记录早期从笔尖形态推演向商业视觉转化成长的珍贵底稿。" />
   <link rel="icon" type="image/jpeg" href="../assets/logo-avatar.jpg" />
   <link rel="apple-touch-icon" href="../assets/logo-avatar.jpg" />
-  <link rel="stylesheet" href="../styles/index.css" />
-  <link rel="stylesheet" href="../styles/detail.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles/index.css?v=20261222a" />
+  <link rel="stylesheet" href="../styles/detail.css?v=20261222a" />
 </head>
 <body>
-  <div class="ambient-backdrop" aria-hidden="true">
-    <div class="ambient-orb ambient-orb--one"></div>
-    <div class="ambient-orb ambient-orb--two"></div>
-    <div class="ambient-orb ambient-orb--three"></div>
-  </div>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
 
   <header class="detail-nav-shell">
     <nav id="detail-glass-nav" class="detail-nav glass-surface" aria-label="详情页导航">
       <div class="detail-breadcrumbs">
-        <a href="../index.html" class="crumb-pill">← 返回首页</a><a href="other-works.html" class="crumb-pill">← 工业设计与动效归档</a><span class="crumb-current">插画与手绘设计</span>
+        <a href="../index.html" class="crumb-pill">返回首页</a><a href="other-works.html" class="crumb-pill">← 工业设计与动效归档</a><span class="crumb-current">插画与手绘设计</span>
       </div>
       <div class="nav-actions">
         <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换浅色银白与深空钛金属主题" title="切换外观主题">◐</button>
@@ -41,15 +43,15 @@
       <p class="detail-subtitle">保留多年汽车交通工具手绘板绘、产品设计快速方案草图及创意数字插画作品，记录早期从笔尖形态推演向商业视觉转化成长的珍贵底稿。</p>
       <div class="detail-highlights-grid">
         <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 01</span>
+          <span class="detail-highlight-idx">要点 01</span>
           涵盖多款交通工具概念侧面剪影、透视渲染练习与结构拆解速写，笔触干练且形体张力十足。
         </div>
         <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 02</span>
+          <span class="detail-highlight-idx">要点 02</span>
           探索不同质感高光处理（金属漆、磨砂玻璃与环境光溢色），成为今天液态玻璃界面审美直觉源头。
         </div>
         <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 03</span>
+          <span class="detail-highlight-idx">要点 03</span>
           部分插画视觉思维已直接服务于业务品牌 IP 衍生与活动营销运营场景。
         </div>
       </div>
@@ -127,11 +129,11 @@
     </dialog>
     <nav class="detail-pager" aria-label="前后项目切换">
       <a href="exhibition-boards.html" class="pager-card glass-surface glass-interactive">
-        <span class="pager-kicker">← 上一个项目</span>
+        <span class="pager-kicker">上一个项目</span>
         <span class="pager-name">展板设计合集</span>
       </a>
       <a href="industrial-gallery.html" class="pager-card pager-card--next glass-surface glass-interactive">
-        <span class="pager-kicker">下一个项目 →</span>
+        <span class="pager-kicker">下一个项目</span>
         <span class="pager-name">工业设计作品集（展板与汽车板绘）</span>
       </a>
     </nav>
@@ -139,10 +141,10 @@
 
   <footer class="site-footer">
     <span>© 2026 B2light · Product Manager Portfolio</span>
-    <span><a href="../index.html" style="text-decoration: underline;">返回个人主页概览 →</a></span>
+    <span><a href="../index.html" style="text-decoration: underline;">返回首页</a></span>
   </footer>
 
-  <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">↑ 回到顶部</button>
+  <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">回到顶部</button>
   <script src="../scripts/detail.js"></script>
 </body>
 </html>

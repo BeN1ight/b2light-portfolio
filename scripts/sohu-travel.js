@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
      0. Apple Liquid Glass Cursor Specular Glare & Subtle Hero 3D Tilt
      ---------------------------------------------------------------------- */
   const glareTargets = document.querySelectorAll(
-    ".st-glass-interactive, .st-card, .st-big-stat, .st-persona-card, .st-req-card, .st-arch-shell, .st-lab-window, .st-figma-plate"
+    ".st-hero-card, .st-arch-shell, .st-lab-window, .st-thanks-card"
   );
   glareTargets.forEach((el) => {
     el.classList.add("st-glass-interactive");
@@ -69,21 +69,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const target = Number(el.dataset.countTo || 0);
     const prefix = el.dataset.prefix || "";
     const suffix = el.dataset.suffix || "";
-    if (reducedMotion || !Number.isFinite(target)) {
-      el.textContent = `${prefix}${target}${suffix}`;
-      return;
-    }
-    const duration = 900;
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const val = Math.round(target * eased);
-      el.textContent = `${prefix}${val}${suffix}`;
-      if (p < 1) requestAnimationFrame(tick);
-      else el.textContent = `${prefix}${target}${suffix}`;
-    };
-    requestAnimationFrame(tick);
+    const formatted = target >= 1000 ? target.toLocaleString("en-US") : String(target);
+    el.textContent = `${prefix}${formatted}${suffix}`;
   }
 
   const revealVisibleImmediate = () => {
@@ -152,9 +139,9 @@ document.addEventListener("DOMContentLoaded", () => {
      ---------------------------------------------------------------------- */
   const archInfoMap = {
     touchpoints:
-      "<strong>多端触点层</strong>：整合 PC 端工作台、移动端「狐小e」与差旅 AI 助手（PC 右侧抽屉 + 移动首页入口），实现日常/国际/高管/项目四类场景同源数据展示与移动审批卡片优化。",
+      "<strong>多端触点层</strong>：整合 PC 工作台、移动端「狐小e」与差旅 AI 矩阵（狐务员右侧抽屉/全屏、员工端 AI 智能行程规划、管理端 AI 差旅数据看板 / NL2BI），实现日常/国际/高管/项目四类场景同源展示与智能服务闭环。",
     engines:
-      "<strong>核心业务引擎层</strong>：承载统一申请路由、变更&超标合流、PR 预占用与后补校验、宝库订票调度（bookCode 防覆盖）、数电票批量解析验真、项目差旅轻维表同步及租车双维审批。",
+      "<strong>核心业务与 AI 引擎层</strong>：承载统一申请路由、变更&超标合流、PR 预占用与后补校验、宝库订票调度（bookCode 防覆盖）、数电票批量解析验真、项目差旅轻维表同步、租车双维审批，以及「静态制度 RAG + 职级动态规则 + Function Calling 工具调用」AI 引擎。",
     external:
       "<strong>外部商旅生态层</strong>：对接宝库商旅引擎（每日 0 点同步城市库与三字码映射）、元通/UATP 及国航两方结算渠道、国家税务数电票接口，打通全球航线预订与行程单数字化。",
     foundation:
@@ -319,6 +306,16 @@ document.addEventListener("DOMContentLoaded", () => {
       q: "火车晚点导致需要改签，差旅单需要重新审批吗？",
       a: "根据当前差旅变更与预算占用规则：\n1. 若改签后票价未超出原差旅单已批预算，且出发/到达城市未跨类型变动，可直接通过宝库改签并自动同步票号。\n2. 若行程要素变更或预算超出原额度，系统将把「变更与超标」合流提交，审批页仅高亮变动行程。",
       disclaimer: "提示：信息仅供参考，实际是否触发审批以差旅系统校验结果为准。"
+    },
+    plan: {
+      q: "下周三至周五从北京去上海出差，偏好早班高铁和静安区酒店，帮我规划合规行程并生成申请单。",
+      a: "已结合您的职级差标（上海住宿上限示例）、历史出行偏好与当日车次酒店报价，生成 2 套合规最优方案（演示示例）：\n• 方案 A（推荐 · 全部合规）：去程 G1（早班高铁直达上海虹桥，二等座）+ 静安寺商圈协议酒店（含税单晚不超标，距地铁步行 4 分钟）+ 返程周五晚班高铁。\n• 方案 B（更低成本）：去程早班次高铁错峰发车，住宿选静安边缘协议店，总预算较方案 A 再省约 12%。\n• 下一步：确认方案后点击「一键带入差旅申请单」，自动回填往返行程、城市与参考预算，无需手工重复录入。",
+      disclaimer: "提示：以上为交互演示示例；实际车次、协议价与差标金额以系统实时接口返回为准。"
+    },
+    nl2bi: {
+      q: "查看部门本季度差旅费用大盘、高频航线和超标主要原因。",
+      a: "已通过组织架构权限校验并生成部门差旅 NL2BI 洞察摘要（交互演示数据，非真实保密账单）：\n• 费用结构：机票占比最高，酒店与打车/火车次之，结构与集团基线接近。\n• 高频航线 TOP：北京–上海、北京–深圳、北京–广州位列前三，集中于业务线跨区项目支持与客户拜访。\n• 超标热点归因：主要由临近出发（≤ 2 天）高折扣舱位减少及重点展会期间核心商圈酒店溢价引起。\n• 支持继续下钻追问：「对比上季度临近订票占比」或「定位超标率最高的出差项目」。",
+      disclaimer: "提示：演示回答仅展示 NL2BI 交互形态与归因结构，未披露真实未公开部门财务明细。"
     }
   };
 

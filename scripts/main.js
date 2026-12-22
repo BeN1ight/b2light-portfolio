@@ -6,87 +6,87 @@ const B2LIGHT_DATA = {
   timeline: [
     {
       range: "2016.09 – 2020.06",
-      copy: "<strong>河北工业大学 · 工业设计工学学士</strong>：专业排名 6/51，获三好学生、英语六级及计算机二级，系统夯实产品系统设计、人机工程学、设计心理学与计算机编程基础。",
-      kpi: "工科审美 + 设计心理学筑基",
+      copy: "<strong>河北工业大学 · 工业设计学士</strong>：专业排名 6/51，获三好学生、英语六级和计算机二级，打下产品系统设计、人机工程学、设计心理学和编程基础。",
+      kpi: "工业设计与人机工程基础",
       progress: 0.2
     },
     {
       range: "2020.09 – 2023.01",
-      copy: "<strong>华东理工大学 · 工业设计工程硕士</strong>：专业排名 3/68（上海市优秀毕业生、一等奖学金），发表 2 篇 EI + 2 篇北大核心，申请 13 项专利软著，斩获美国星火金奖等 250+ 项国际/国家设计荣誉。",
-      kpi: "4 篇核心论文 · 250+ 奖项",
+      copy: "<strong>华东理工大学 · 工业设计工程硕士</strong>：专业排名 3/68，上海市优秀毕业生、一等奖学金；发表 2 篇 EI 和 2 篇北大核心，申请 13 项专利软著，累计获 250+ 项设计奖项。",
+      kpi: "4 篇核心论文，250+ 奖项",
       progress: 0.4
     },
     {
       range: "2021.09 – 2022.11",
-      copy: "<strong>蔚来产品经理（实习）</strong>：负责加电 App 补能地图/路书/旅程/路径规划（准确率 95%+、筛选 +32%、找站 +25%），并主导能源云 UX、虚拟人及换电大屏落地。",
-      kpi: "准确率 95%+ · 找站 +25%",
+      copy: "<strong>蔚来产品经理（实习）</strong>：负责加电 App（含海外版）补能地图、近场 3D 资源路书、补能旅程与路径规划（准确率 95%+、筛选 +32%、找站 +25%），参与能源云五大平台 UX、虚拟人与换电站大屏。",
+      kpi: "准确率 95%+，找站 +25%",
       progress: 0.6
     },
     {
       range: "2022.12 – 2025.04",
-      copy: "<strong>京东产品经理（23届 JDS）</strong>：0→1 完成 5 个系统与 80+ 需求，推进学习平台 AI 接入与营销增长（自营月增用户 +22%、销售额 +56%、转化率 +32%）。",
-      kpi: "5 个 0→1 系统 · 转化 +32%",
+      copy: "<strong>京东产品经理（23 届 JDS）</strong>：0→1 上线 5 个系统、80+ 核心需求，落地大模型文案/封面生成、AI 考试与评论区 AI 问答（助手使用率 75%），带动自营月增 +22%、月销售额 +56%、转化率 +32%。",
+      kpi: "5 个新系统，转化率 +32%",
       progress: 0.78
     },
     {
       range: "2025.04 – 至今",
-      copy: "<strong>搜狐 · 产品经理（年度优秀员工）</strong>：统筹版权系统与差旅系统两大业务线 9 个核心项目，主导采购/权益/差旅重构与数电票落地（录入 +30%/80%+、运维 -50%/80%），落地 200 余项优化。",
-      kpi: "年度优秀员工 · 版权/差旅重构",
+      copy: "<strong>搜狐 · 产品经理（年度优秀员工）</strong>：统筹版权与差旅 9 个重点项目，全量落地差旅 AI 矩阵（狐务员问答、智能行程规划、NL2BI 看板）；2025.04 接手推进版权二、三期重构，持续完成 200+ 项优化。",
+      kpi: "年度优秀员工",
       progress: 1
     }
   ],
 
   experiences: {
     sohu: {
-      title: "搜狐 · 版权系统 & 差旅系统（产品经理 · 年度优秀员工）",
+      title: "搜狐 · 版权系统与差旅系统（年度优秀员工）",
       period: "2025.04 – 至今",
       url: "projects/sohu-copyright.html",
-      urlLabel: "进入视频版权系统详情页 →",
+      urlLabel: "视频版权案例页",
       secondaryUrl: "projects/sohu-travel.html",
-      secondaryLabel: "进入差旅系统详情页 →",
+      secondaryLabel: "企业差旅案例页",
       items: [
         {
-          name: "搜狐视频版权系统 · 采购中心 & 分端权益管理",
-          desc: "将全剧库、付费分成、保底分成剧集统一纳入采购中心管理，精简菜单与供应商入驻；实现全类型剧集分端权益自主变更与合规性/权源风险校验，年省约 80 人天、信息录入效率提升 30%，运维减少 15%–50%，年规避潜在诉讼损失 50 万元+。"
+          name: "企业差旅系统 · 差旅 AI Agent 矩阵全量落地",
+          desc: "从 0 到 1 建成差旅 AI 助手「狐务员」（静态制度 RAG + 登录态职级动态规则 + 权限隔离单据查询），覆盖 PC 抽屉/全屏与狐小e 并作为子 Agent 接入公司技术平台主 Agent；同步上线员工端 AI 智能行程规划（综合偏好、历史与差标生成最优合规方案并一键提单）及管理端 AI 差旅数据看板 / NL2BI 问答。达成首字响应 ≤ 3s、强规则政策准确率 ≥ 90%、一次解决率 ≥ 70%，目标压降 ES 重复咨询 ≥ 30%。"
         },
         {
-          name: "搜狐视频版权系统 · 调增调减 & 自制剧链路重构",
-          desc: "构建剧集级别金额与资产可调整机制，保证采购-合同-付款-资产-版权全链路数据一致（运维量减少约 20%）；剥离非版权核心功能，串联自制立项单、合同单与付款单。"
+          name: "企业差旅系统 · 流程重构与数电票合规",
+          desc: "服务集团、媒体、视频三大板块（年均 4,360 单、2,030 万+ 商旅成本），合并国内外入口并按行程自动路由，支持 PR 单后补与无预算非阻塞提交；配合数电票政策上线批量上传与自动验真，完成宝库防丢单及高管/项目租车 2.0 闭环。日常运维减少 80%，ES 月结录票提效 80%+，ES 整体提效 40%。"
         },
         {
-          name: "企业差旅系统 · 日常差旅重构与全链路风控优化",
-          desc: "合并差旅申请入口按行程自动匹配类型并支持 PR 单后补，解决事前审批与阻塞问题（重构后运维量减少 80%）；完成订票全链路防风控拦截与高管/项目租车场景覆盖。"
+          name: "视频版权系统 · 2025.04 接手主导二、三期重构",
+          desc: "将全剧库、付费与保底分成剧集纳入采购中心，精简菜单（218 → 89），核心页面 7s → 2s（提速 70%），录入效率提升 30%+（年省约 80 人天）；整合分端权益合规校验，运维减少 15%–50%、年避潜在诉讼损失 50 万元+。"
         },
         {
-          name: "企业差旅系统 · 电子行程单与数电票自动验真",
-          desc: "快速响应国家数电票政策，支持电子发票批量上传与系统自动校验替代人工核对，ES 月结票据录入效率提升 80% 以上，员工服务中心整体提效 40%。"
+          name: "视频版权系统 · 调增调减与自制剧解耦",
+          desc: "建立剧集级金额与资产动态调整机制，保障采购、合同、付款、资产和版权全链路一致（相关运维减少约 20%）；剥离非核心模块，串联自制剧立项单、合同单与付款单。"
         },
         {
-          name: "项目统筹与年度优秀员工",
-          desc: "统筹两大业务线 9 个核心项目全生命周期与 200 余项体验效率优化，获评「搜狐年度优秀员工」。"
+          name: "跨业务线统筹与年度优秀员工",
+          desc: "统筹版权与差旅 9 个重点项目全生命周期，持续落地 200+ 项体验与稳定性优化，获评搜狐年度优秀员工。"
         }
       ]
     },
     jd: {
-      title: "京东 · 产品经理（23届 JDS）",
+      title: "京东 · 产品经理（23 届 JDS）",
       period: "2022.12 – 2025.04",
       url: "projects/jd.html",
       items: [
         {
-          name: "学习平台（微信小程序 / PC）",
-          desc: "0→1 完成课程学习、直播授课、学习日历（微信提醒）、RBAC 多租户账号权限及京东大模型平台端深度接入（课程文案与智能封面生成）。上线后直播使用率达 75%、学习日历 62%、智能助手使用率 75%。"
+          name: "AI 教学矩阵（大模型创作 / AI 考试 / 评论区答疑）",
+          desc: "推动京东大模型集成管理端，上线课程文案与智能封面 AIGC 生成；落地 AI 考试（按大纲智能组卷、主观题 AI 辅助批阅与薄弱项诊断）及基于课程知识库的评论区 AI 自动问答，AI 助手使用率达 75%。"
         },
         {
-          name: "营销工具与商业化增长闭环",
-          desc: "0→1 主导商品购买（微信直连/网银支付）、会员、拼团/折扣/秒杀、二级分销返佣及移动工作台。上线后自营租户月均新增用户 +22%、月销售额 +56%；累计 200+ 优化与 AB 测试，购买转化率 +32%、分销转化率 +10%。"
+          name: "学习平台与 RBAC 多租户中台",
+          desc: "从 0 到 1 完成 PC / 小程序跨设备续学、三方 ISV 高并发直播与回放（支持直播卖货）、学习日历及 RBAC 多租户权限；上线后直播使用率 75%、学习日历 62%。"
         },
         {
-          name: "证书系统 & 生态课程创作平台",
-          desc: "0→1 建设证书模板配置、批量签发与扫码验真，以及模板化线上课程创作、“任务广场”悬赏机制与资源中台标签智能调用，共计完成 5 个系统 0→1 落地与 80+ 功能需求。"
+          name: "营销工具、双支付与商业化增长",
+          desc: "打通微信直连与网银在线双支付，上线会员、拼团/折扣/秒杀、二级分销返佣与移动工作台。自营租户月均新增注册 +22%、月销售额 +56%；经 200+ 项优化和 AB 测试，购买转化率 +32%、分销转化率 +10%。"
         },
         {
-          name: "UI/UX 规范、课程专著与 3D/VI 体系化建设",
-          desc: "制定 PC & 移动端共 115 项教育自研系统设计规范；参编《大模型时代的人工智能基础与实践》与《地狼 AGV 智能生产管理》；输出 257 张解决方案 VI 视觉、20 本书封面与 82 个产业学院 3D 模型元素。"
+          name: "证书系统、创作生态与教材基建",
+          desc: "上线电子证书批量签发与扫码验真、创作平台「任务广场」，累计 5 个系统 0→1 与 80+ 需求；输出 115 项多端规范、257 张 VI 图、82 个 3D 模型，参编《大模型时代的人工智能基础与实践》与《地狼 AGV 智能生产管理》。"
         }
       ]
     },
@@ -96,24 +96,24 @@ const B2LIGHT_DATA = {
       url: "projects/nio.html",
       items: [
         {
-          name: "加电 App 补能服务平台（C 端与海外版）",
-          desc: "负责补能地图、资源路书（支持近场切换 3D 导航模式）、补能旅程（地图游玩频道）与路径规划功能设计与优化；补能地图资源展示准确率提升至 95% 以上，用户筛选效率提高 32%，找站成功率提升 25%。"
+          name: "加电 App 智能补能（含海外版）",
+          desc: "负责补能地图、上滑资源卡、近场 3D 导航资源路书（解决「最后 100 米找桩」）、补能旅程和动态最优路径规划；资源展示准确率 95%+，筛选效率 +32%，找站成功率 +25%。"
         },
         {
-          name: "蔚来充换电 B 端能源云产品",
-          desc: "深入物联平台、数据平台、算法平台、能量全生命周期管理系统及能量辅助仿真决策系统，主导 UX/UI 体验重构与操作效率提升。"
+          name: "充换电 B 端能源云",
+          desc: "参与物联平台、数据平台、算法平台、能量全生命周期管理及仿真决策系统的交互优化与产品规划。"
         },
         {
-          name: "蔚来加电虚拟人项目（2022.1 – 2022.8）",
-          desc: "定义虚拟人人设定位并联动设计研发完成 2D/3D 可交互模型与动效，实现加电 App 与换电站硬件大屏端的多触点情感化陪伴引导。"
+          name: "加电虚拟人（2022.1 – 2022.8）",
+          desc: "梳理虚拟人定位并配合设计研发落地 2D/3D 模型与动效，用于加电 App 和换电站大屏的交互引导。"
         },
         {
           name: "换电站主驾侧交互大屏（2021.9 – 2021.12）",
-          desc: "开展实地人机调研与用户访谈，在大屏端输出换电关键状态感知、异常安抚推送及视觉/语音反馈设计。"
+          desc: "做实地人机调研和车主访谈，输出大屏换电状态提示、异常安抚文案和视觉语音反馈方案。"
         },
         {
-          name: "万人级道路服务专员社区 & 实验中心 ESP 考勤管理",
-          desc: "从 0 到 1 搭建飞书小程序 + PowerGO 专员社区，以及覆盖排班、人员分配、打卡与审批流的 ESP 考勤管理系统。"
+          name: "道路服务专员社区与 ESP 考勤",
+          desc: "从 0 到 1 搭起飞书小程序 + PowerGO 专员社区，以及覆盖排班、打卡与审批的 ESP 考勤管理系统。"
         }
       ]
     }
@@ -124,9 +124,9 @@ const B2LIGHT_DATA = {
       id: "sohu-copyright",
       category: "software",
       categoryLabel: "软件与互联网产品",
-      year: "2024–2026",
+      year: "2025.04–至今",
       title: "搜狐视频版权系统 · 三期重构",
-      summary: "主导 16 年老系统三期重构与去 O 演进：将 218 个菜单瘦身至 89 个，采购/合同/付款回归专业系统（7s→2s 提速 70%），分端权益年避诉损 50 万+，完成调增调减与自制重构。",
+      summary: "2025.04 接手推进 16 年老系统二、三期重构与去 O 演进：将 218 个菜单瘦身至 89 个，采购/合同/付款回归专业系统（7s→2s 提速 70%），分端权益年避诉损 50 万+，完成调增调减与自制重构。",
       tags: ["菜单 218→89", "分端权益风控", "去O与BI先行"],
       url: "projects/sohu-copyright.html",
       thumb: "assets/projects/sohu-copyright/cover.svg?v=20261217c",
@@ -143,19 +143,19 @@ const B2LIGHT_DATA = {
       id: "sohu-travel",
       category: "software",
       categoryLabel: "软件与互联网产品",
-      year: "2025–2026",
-      title: "搜狐差旅系统 · 数智化重构",
-      summary: "主导搜狐企业差旅系统全链路重构与 AI 智能化升级，覆盖日常/国际/高管/项目四大场景、数电票批量验真、租车变更闭环与差旅 AI 助手（日常运维 -80%、月结录票提效 80%+）。",
-      tags: ["PC / 狐小e", "数电票验真", "AI Agent"],
+      year: "2025.04–至今",
+      title: "搜狐差旅系统 · 重构与 AI 矩阵",
+      summary: "全链路重构日常/国际/高管/项目四大差旅场景，全量落地「狐务员」AI 问答与主 Agent 接入、AI 智能行程规划一键提单、管理端 AI 数据看板 / NL2BI 洞察（日常运维 -80%、月结录票提效 80%+）。",
+      tags: ["AI Agent 矩阵", "行程规划 / NL2BI", "数电票与重构"],
       url: "projects/sohu-travel.html",
       thumb: "assets/projects/sohu-travel/cover.svg",
       imageCount: 10,
       themeColor: "#0891b2",
       artType: "enterpriseTravel",
       highlights: [
-        "合并差旅申请入口并支持 PR 单后补与无预算非阻塞提交，重构后日常运维量减少 80%。",
-        "快速落地国家数电票批量上传与自动验真，ES 月结票据录入效率提升 80%+，员工服务中心提效 40%。",
-        "完成订票防丢单治理、项目差旅 2.0 轻维表大盘、租车变更闭环及差旅 AI 子 Agent 接入。"
+        "上线「狐务员」双轨政策/单据问答（首字 ≤ 3s、强规则准确率 ≥ 90%）并接入集团主 Agent，同步落地 AI 智能行程规划一键提单与管理端 NL2BI 数据看板。",
+        "合并国内外申请入口并支持 PR 单后补与无预算非阻塞提交，重构后日常运维量减少 80%。",
+        "快速落地数电票批量上传与自动验真，ES 月结票据录入效率提升 80%+，员工服务中心提效 40%。"
       ]
     },
     {
@@ -172,9 +172,9 @@ const B2LIGHT_DATA = {
       themeColor: "#0071e3",
       artType: "edtech",
       highlights: [
-        "打通注册登录 → 课程试听 → 拼团/秒杀/会员 → 支付 → 证书核验的商业化黄金链路。",
-        "接入多租户资质配置与交付工作台，适配院校及政企定制化部署诉求。",
-        "引入 AI 文生文与智能客服能力，辅助教研课程生成与学员即时答疑。"
+        "打通注册登录 → 课程试听 → 拼团/秒杀/会员 → 支付 → 证书核验的商业化黄金链路，自营月销售额 +56%、购买转化率 +32%。",
+        "接入 RBAC 多租户权限与交付工作台，适配院校及政企定制化部署，直播使用率 75%、学习日历 62%。",
+        "集成京东大模型实现文案与封面 AIGC 生成，落地 AI 考试智能组卷/辅助批阅及评论区 AI 自动问答（助手使用率 75%）。"
       ]
     },
     {
@@ -798,7 +798,7 @@ function renderProjects(filter = "software") {
       const hudText = proj.tags.slice(0, 2).join(" · ");
 
       return `
-        <article class="project-card glass-surface glass-interactive reveal-item is-visible" data-project-id="${proj.id}" style="--reveal-delay: ${idx * 40}ms;" tabindex="0" role="article">
+        <article class="project-card glass-surface glass-interactive reveal-item is-visible${((filter === "software" && (idx < 2 || idx >= 5)) || (filter === "hardware" && idx < 2) || filter === "visual" || (filter === "all" && idx < 2)) ? " is-wide" : ""}" data-project-id="${proj.id}" style="--reveal-delay: ${idx * 40}ms;" tabindex="0" role="article">
           <div class="project-media-wrap">
             ${renderProjectArtworkSVG(proj)}
             ${thumbImg}
@@ -818,7 +818,7 @@ function renderProjects(filter = "software") {
             </div>
             <div class="project-footer">
               <a href="${proj.url}" class="project-jump-link" data-jump-link>
-                查看高清详情 →
+                查看详情
               </a>
               <button type="button" class="project-preview-btn" data-preview-id="${proj.id}">
                 快速预览
@@ -885,8 +885,8 @@ function renderPapers() {
           <p class="paper-abstract" style="margin-top: 8px;">${paper.abstract}</p>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-          <button type="button" class="project-preview-btn" data-paper-idx="${i}">展开完整摘要</button>
-          ${paper.pdf ? `<a href="${paper.pdf}" target="_blank" rel="noopener noreferrer" class="project-jump-link">打开论文 PDF ↗</a>` : ""}
+          <button type="button" class="project-preview-btn" data-paper-idx="${i}">展开摘要</button>
+          ${paper.pdf ? `<a href="${paper.pdf}" target="_blank" rel="noopener noreferrer" class="project-jump-link">打开论文 PDF</a>` : ""}
         </div>
       </article>
     `
@@ -907,8 +907,8 @@ function openExperienceModal(key) {
   const dialog = document.getElementById("detail-dialog");
   document.getElementById("detail-dialog-title").textContent = exp.title;
   const actionHtml = exp.url
-    ? `<a href="${exp.url}" class="btn-primary-apple">${exp.urlLabel || "查看完整项目合集 →"}</a>${exp.secondaryUrl ? `<a href="${exp.secondaryUrl}" class="btn-secondary-glass">${exp.secondaryLabel}</a>` : ""}`
-    : `<span class="btn-secondary-glass is-coming-soon">搜狐项目图文详情页即将上线</span>`;
+    ? `<a href="${exp.url}" class="btn-primary-apple">${exp.urlLabel || "查看项目合集"}</a>${exp.secondaryUrl ? `<a href="${exp.secondaryUrl}" class="btn-secondary-glass">${exp.secondaryLabel}</a>` : ""}`
+    : `<span class="btn-secondary-glass is-coming-soon">项目详情页整理中</span>`;
   document.getElementById("detail-dialog-body").innerHTML = `
     <p style="margin-top: 0; font-family: var(--font-mono); font-size: 13px; color: var(--text-tertiary);">在职周期：${exp.period}</p>
     <div class="modal-sub-list">
@@ -931,7 +931,7 @@ function openExperienceModal(key) {
 
 function openProjectDetailModal(proj) {
   const dialog = document.getElementById("detail-dialog");
-  document.getElementById("detail-dialog-title").textContent = `${proj.title} · 项目要点速览`;
+  document.getElementById("detail-dialog-title").textContent = `${proj.title} · 预览`;
   const thumbHtml = proj.thumb
     ? `<img class="project-real-thumb" src="${proj.thumb}" alt="${proj.title}" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'" />`
     : "";
@@ -952,7 +952,7 @@ function openProjectDetailModal(proj) {
         .map(
           (h, i) => `
         <div class="modal-sub-item">
-          <h4>核心看点 0${i + 1}</h4>
+          <h4>要点 0${i + 1}</h4>
           <p>${h}</p>
         </div>`
         )
@@ -960,7 +960,7 @@ function openProjectDetailModal(proj) {
     </div>
     <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
       <a href="${proj.url}" class="btn-primary-apple">
-        进入完整项目详情页 →
+        打开项目详情页
       </a>
     </div>
   `;
@@ -977,7 +977,7 @@ function openPaperModal(paper) {
       <p style="font-size: 15px; line-height: 1.75;">${paper.abstract}</p>
     </div>
     <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
-      ${paper.pdf ? `<a href="${paper.pdf}" target="_blank" rel="noopener noreferrer" class="btn-primary-apple">查看 / 下载论文 PDF ↗</a>` : ""}
+      ${paper.pdf ? `<a href="${paper.pdf}" target="_blank" rel="noopener noreferrer" class="btn-primary-apple">打开论文 PDF</a>` : ""}
     </div>
   `;
   dialog.showModal();
@@ -1002,23 +1002,23 @@ function renderCmdResults(query = "") {
   const q = query.trim().toLowerCase();
   const items = [
     {
-      title: "搜狐 · 版权系统与差旅系统产研经历",
-      sub: "2025.04–至今 · 采购/权益/差旅重构/数电票（全景速览）",
+      title: "搜狐 · 版权系统与差旅系统经历",
+      sub: "2025.04 – 至今 · 采购、权益、差旅与数电票重构",
       action: () => { openExperienceModal("sohu"); }
     },
     {
-      title: "京东 · 产研经历 (23届 JDS)",
-      sub: "2022.12–2025.04 · 数字化教学 / 营销增长 / 证书 / 创作平台",
+      title: "京东 · 23 届 JDS 经历",
+      sub: "2022.12 – 2025.04 · 教学平台、营销增长、证书与创作平台",
       action: () => { window.location.href = B2LIGHT_DATA.experiences.jd.url; }
     },
     {
-      title: "蔚来 · 产研经历 (实习)",
-      sub: "2021.09–2022.11 · 加电 App / 能源云 / 虚拟人 / 换电大屏",
+      title: "蔚来 · 实习经历",
+      sub: "2021.09 – 2022.11 · 加电 App、能源云、虚拟人与换电大屏",
       action: () => { window.location.href = B2LIGHT_DATA.experiences.nio.url; }
     },
     ...B2LIGHT_DATA.projects.map((p) => ({
       title: p.title,
-      sub: `${p.categoryLabel} · 进入高清详情页`,
+      sub: `${p.categoryLabel} · 项目详情`,
       action: () => { window.location.href = p.url; }
     }))
   ];
@@ -1038,7 +1038,7 @@ function renderCmdResults(query = "") {
           <div style="font-weight: 600; font-size: 14.5px;">${it.title}</div>
           <div style="font-size: 12.5px; color: var(--text-tertiary);">${it.sub}</div>
         </div>
-        <span style="font-size: 13px; color: var(--accent-blue); font-weight: 600;">打开 →</span>
+        <span style="font-size: 13px; color: var(--accent-blue); font-weight: 500;">打开</span>
       </button>
     `
     )

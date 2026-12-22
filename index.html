@@ -1,14 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-Hans" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>B2light — 产品经理个人主页与作品集 | Apple Liquid Glass</title>
+  <title>B2light — 产品经理作品集</title>
   <link rel="icon" type="image/jpeg" href="assets/logo-avatar.jpg" />
   <link rel="apple-touch-icon" href="assets/logo-avatar.jpg" />
   <meta
     name="description"
-    content="B2light 个人官网：现任搜狐产品经理（年度优秀员工），曾任京东（JDS）与蔚来（实习）产品经理。4 年 ToB/ToC 产研经验，华东理工大学工业设计工程硕士，深耕视频版权与差旅系统、数字化教学增长平台、智能补能生态及 AI 应用。"
+    content="B2light 个人作品集：4 年大厂产研经验，现任搜狐产品经理（年度优秀员工），曾任京东（23 届 JDS）与蔚来（实习）产品经理。聚焦企业级核心系统重构、商业化增长与 AI 大模型应用落地。"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
   />
   <link
     rel="preload"
@@ -16,41 +22,40 @@
     type="image/webp"
     href="assets/hero-pm-3d-cartoon.webp?v=20261215a"
     imagesrcset="assets/hero-pm-3d-cartoon-sm.webp?v=20261215a 480w, assets/hero-pm-3d-cartoon.webp?v=20261215a 768w"
-    imagesizes="(max-width: 768px) 320px, 470px"
+    imagesizes="(max-width: 768px) 260px, 440px"
     fetchpriority="high"
   />
-  <link rel="stylesheet" href="styles/index.css?v=20261218b" />
+  <link rel="stylesheet" href="styles/index.css?v=20261222b" />
 </head>
 <body>
-  <!-- WebGL Liquid Silk Fluid Backdrop -->
   <div class="ambient-backdrop ambient-backdrop--flow" aria-hidden="true">
     <canvas id="ambient-flow-canvas" class="ambient-flow-canvas"></canvas>
     <div class="ambient-vignette"></div>
   </div>
 
-  <!-- Floating Apple Liquid Glass Navigation -->
   <header class="nav-shell">
     <nav id="apple-glass-nav" class="glass-nav glass-surface" aria-label="主导航">
       <a href="#hero" class="brand-mark" id="nav-brand-link">
-        <img src="assets/logo-avatar.jpg" alt="B2light" class="brand-dot" width="28" height="28" />
+        <span class="brand-dot" aria-hidden="true"></span>
         <span>B2light</span>
       </a>
 
       <div class="nav-links">
         <a href="#hero" class="nav-link is-active">概览</a>
-        <a href="#experience" class="nav-link">产研履历</a>
+        <a href="#experience" class="nav-link">工作经历</a>
         <a href="#projects" class="nav-link">代表项目</a>
-        <a href="#academics" class="nav-link">学术与荣誉</a>
-        <a href="#skills" class="nav-link">技能矩阵</a>
+        <a href="#academics" class="nav-link">教育与论文</a>
+        <a href="#skills" class="nav-link">擅长方向</a>
         <a href="#contact" class="nav-link">联系</a>
       </div>
 
       <div class="nav-actions">
-        <button type="button" id="btn-cmd-k" class="glass-pill-btn" aria-label="快速检索作品与页面">
-          <span>索引</span>
+        <a href="#projects" class="glass-pill-btn mobile-proj-link">项目</a>
+        <button type="button" id="btn-cmd-k" class="glass-pill-btn" aria-label="快速搜索作品与页面">
+          <span>搜索</span>
           <span id="kbd-shortcut-hint" class="kbd-hint">⌘K</span>
         </button>
-        <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换浅色银白与深空钛金属主题" title="切换外观主题">
+        <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换浅色银白与深空钛金属主题" title="切换外观">
           ◐
         </button>
       </div>
@@ -58,18 +63,20 @@
   </header>
 
   <main class="page-main">
-    <!-- 01 / Hero Glass Showcase -->
     <section id="hero" class="hero-glass glass-surface glass-interactive reveal-item is-visible">
       <div class="hero-top-grid">
         <div class="hero-copy-col">
-          <p class="hero-kicker">B2LIGHT.TOP · PRODUCT MANAGER PORTFOLIO</p>
-          <h1 class="hero-title">以系统思维与体验温度，<br />构建软硬一体的数字产品</h1>
+          <p class="hero-kicker">产品经理 · b2light.top</p>
+          <h1 class="hero-title">做能落地的复杂系统，<br />也重视<span class="nw">好用顺手</span>的细节</h1>
           <p class="hero-lead">
-            你好，我是 <strong>B2light</strong>。现任<strong>搜狐产品经理（年度优秀员工）</strong>，曾任<strong>京东（JDS）产品经理</strong>与<strong>蔚来产品经理（实习）</strong>。拥有 4 年 ToB/ToC 产研实战，华东理工大学工业设计工程硕士，深耕视频版权与差旅系统、数字化教学增长平台、智能补能生态及 AI 应用。
+            我是 <strong>B2light</strong>，4 年大厂产研经验，现任<strong>搜狐产品经理（年度优秀员工）</strong>，曾任<strong><span class="nw">京东（23 届 JDS）</span></strong>和<strong><span class="nw">蔚来（实习）</span></strong><span class="nw">产品经理。</span>华东理工大学<span class="nw">工业设计工程硕士</span>，聚焦企业级核心系统重构（版权/差旅）、0 到 1 商业化增长，以及 RAG、Function Calling、<span class="nw">Multi-Agent</span>、<span class="nw">NL2BI</span> 与 AIGC 等 <span class="nw">AI 应用落地。</span>
           </p>
           <div class="hero-actions">
             <a href="#projects" id="btn-hero-explore" class="btn-primary-apple">
-              探索代表项目 ↓
+              查看代表项目
+            </a>
+            <a href="#experience" class="btn-secondary-glass">
+              工作经历
             </a>
           </div>
         </div>
@@ -82,12 +89,12 @@
                 <source
                   type="image/webp"
                   srcset="assets/hero-pm-3d-cartoon-sm.webp?v=20261215a 480w, assets/hero-pm-3d-cartoon.webp?v=20261215a 768w"
-                  sizes="(max-width: 768px) 320px, 470px"
+                  sizes="(max-width: 768px) 260px, 440px"
                 />
                 <img
                   id="hero-portrait-img"
                   src="assets/hero-pm-3d-cartoon.png?v=20261215a"
-                  alt="B2light 3D 卡通产品经理形象"
+                  alt="B2light 3D 卡通形象"
                   class="hero-portrait-img"
                   width="768"
                   height="732"
@@ -97,49 +104,44 @@
               </picture>
             </div>
           </div>
-          <div class="hero-float-chip hero-float-chip--tl" aria-hidden="true">✨ AI &amp; 软硬一体</div>
-          <div class="hero-float-chip hero-float-chip--br" aria-hidden="true">📐 工业设计 × PM</div>
         </div>
       </div>
 
       <div class="hero-metrics-grid" aria-label="核心履历指标">
         <article class="metric-glass-tile">
-          <span class="metric-value">3 家头部大厂</span>
-          <span class="metric-label">4 年产研实战</span>
-          <span class="metric-desc">搜狐 · 京东 · 蔚来</span>
+          <span class="metric-value">3 家大厂</span>
+          <span class="metric-label">4 年产品实践</span>
+          <span class="metric-desc">搜狐、京东、蔚来</span>
         </article>
         <article class="metric-glass-tile">
           <span class="metric-value">4 篇论文</span>
-          <span class="metric-label">数据与体验研究</span>
-          <span class="metric-desc">EI 国际会议 2 篇 · 北大核心 2 篇</span>
+          <span class="metric-label">用户与数据研究</span>
+          <span class="metric-desc">EI 会议 2 篇、北大核心 2 篇</span>
         </article>
         <article class="metric-glass-tile">
           <span class="metric-value">13 项专利</span>
-          <span class="metric-label">产学研创新沉淀</span>
-          <span class="metric-desc">实用新型 4 项 · 外观 7 项 · 软著 2 项</span>
+          <span class="metric-label">知识产权成果</span>
+          <span class="metric-desc">实用新型 4、外观 7、软著 2</span>
         </article>
         <article class="metric-glass-tile">
           <span class="metric-value">250+ 项</span>
-          <span class="metric-label">国内外设计大奖</span>
-          <span class="metric-desc">美国星火金奖 · 上海白玉兰杯一等奖</span>
+          <span class="metric-label">设计竞赛奖项</span>
+          <span class="metric-desc">美国星火金奖、白玉兰杯一等奖</span>
         </article>
       </div>
     </section>
 
-    <!-- 02 / Flagship Work Experience (京东 & 蔚来) -->
     <section id="experience" class="section-block">
       <div class="section-header reveal-item">
         <div>
-          <span class="section-eyebrow">01 / CAREER &amp; PRODUCT IMPACT</span>
-          <h2 class="section-title">头部大厂产研履历</h2>
-          <p class="section-subtitle">兼顾商业化闭环、复杂 B 端多租户架构与 C 端软硬件全触点体验。</p>
+          <h2 class="section-title">工作与成长经历</h2>
+          <p class="section-subtitle">从工业设计背景出发，先后负责智能补能交互、教学增长平台和集团级<span class="nw">老系统重构。</span></p>
         </div>
       </div>
 
-      <!-- Interactive Personal Career Timeline -->
-      <div id="career-timeline" class="timeline-glass glass-surface reveal-item" aria-label="个人成长与产研时间轴">
+      <div id="career-timeline" class="timeline-glass glass-surface reveal-item" aria-label="个人成长时间轴">
         <div class="timeline-head-row">
-          <h3 class="timeline-heading">INTERACTIVE TIMELINE · 跨界产研演进脉络</h3>
+          <h3 class="timeline-heading">学习与工作时间线</h3>
           <span id="timeline-active-range" class="timeline-detail-badge">2025.04 – 至今</span>
         </div>
         <div class="timeline-track-rail" aria-hidden="true">
@@ -149,27 +151,27 @@
           <button type="button" id="tl-node-0" class="timeline-node-btn" role="tab" aria-selected="false" data-tl-idx="0">
             <span class="timeline-node-year">2016 – 2020</span>
             <span class="timeline-node-title">河北工业大学</span>
-            <span class="timeline-node-sub">工业设计学士 · 6/51</span>
+            <span class="timeline-node-sub">工业设计学士，排名 6/51</span>
           </button>
           <button type="button" id="tl-node-1" class="timeline-node-btn" role="tab" aria-selected="false" data-tl-idx="1">
             <span class="timeline-node-year">2020 – 2023</span>
             <span class="timeline-node-title">华东理工大学</span>
-            <span class="timeline-node-sub">硕士 3/68 · 250+设计大奖</span>
+            <span class="timeline-node-sub">硕士 3/68，250+ 项奖项</span>
           </button>
           <button type="button" id="tl-node-2" class="timeline-node-btn" role="tab" aria-selected="false" data-tl-idx="2">
             <span class="timeline-node-year">2021.09 – 2022.11</span>
-            <span class="timeline-node-title">蔚来 · 实习</span>
-            <span class="timeline-node-sub">C端补能 · 能源云 · 虚拟人</span>
+            <span class="timeline-node-title">蔚来（实习）</span>
+            <span class="timeline-node-sub">补能产品、能源云、虚拟人</span>
           </button>
           <button type="button" id="tl-node-3" class="timeline-node-btn" role="tab" aria-selected="false" data-tl-idx="3">
             <span class="timeline-node-year">2022.12 – 2025.04</span>
-            <span class="timeline-node-title">京东 · JDS</span>
-            <span class="timeline-node-sub">5 个 0→1 系统 · 转化 +32%</span>
+            <span class="timeline-node-title">京东（JDS）</span>
+            <span class="timeline-node-sub">5 个新系统，转化率 +32%</span>
           </button>
           <button type="button" id="tl-node-4" class="timeline-node-btn" role="tab" aria-selected="true" data-tl-idx="4">
             <span class="timeline-node-year">2025.04 – 至今</span>
             <span class="timeline-node-title">搜狐 · 产品经理</span>
-            <span class="timeline-node-sub">版权/差旅重构 · 年度优秀员工</span>
+            <span class="timeline-node-sub">版权与差旅重构，年度优秀</span>
           </button>
         </div>
         <div id="timeline-detail-strip" class="timeline-detail-strip">
@@ -179,155 +181,148 @@
       </div>
 
       <div class="experience-grid">
-        <!-- 搜狐（全宽旗舰卡） -->
         <article class="exp-card exp-card--featured glass-surface glass-interactive reveal-item">
           <div>
             <div class="exp-card-top">
               <div class="exp-company-badge">
                 <img
                   src="assets/logo-sohu.png?v=20261211h"
-                  alt="搜狐 Logo"
+                  alt="搜狐"
                   class="exp-logo-img"
                   width="44"
                   height="44"
                 />
                 <div>
-                  <h3 class="exp-company-name">搜狐 · 版权系统 &amp; 差旅系统</h3>
-                  <p class="exp-role-line">产品经理 · 获评「搜狐年度优秀员工」</p>
+                  <h3 class="exp-company-name">搜狐 · 版权系统与差旅系统</h3>
+                  <p class="exp-role-line">产品经理，获评搜狐年度优秀员工</p>
                 </div>
               </div>
               <span class="exp-period">2025.04 – 至今</span>
             </div>
 
             <ul class="exp-highlights exp-highlights--two-col" style="margin-top: 20px;">
-              <li><strong>搜狐视频 · 版权系统重构</strong>：主导采购中心、分端权益管理、剧集调增调减与自制剧链路重构；上线后信息录入效率提升 <strong>30%</strong>（年省 80 人天），运维工作量减少 <strong>50%</strong>，年规避潜在诉讼损失 <strong>50 万元+</strong>。</li>
-              <li><strong>企业差旅系统与数电票落地</strong>：合并差旅申请入口并支持 PR 单后补，快速响应国家数电票政策实现电子行程单批量上传与自动验真；ES 月结票据录入效率提升 <strong>80%+</strong>，员工服务中心提效 <strong>40%</strong>，运维量减少 <strong>80%</strong>。</li>
-              <li><strong>多业务线项目统筹与风控治理</strong>：统筹版权与差旅两大业务线 <strong>9 个核心项目</strong>全生命周期，打通订票风控拦截、租车变更与自制剧采购-合同-付款数据一致性闭环。</li>
-              <li><strong>体验与效率持续迭代</strong>：基于运营数据与用户反馈统筹落地 <strong>200 余项</strong>功能优化，因表现突出获评<strong>「搜狐年度优秀员工」</strong>。</li>
+              <li><strong>差旅 AI Agent 矩阵全量落地</strong>：从 0 到 1 建成差旅 AI 助手「狐务员」（静态制度 RAG + 登录态职级动态规则 + 权限隔离单据查询），覆盖 PC 抽屉/全屏与狐小e 并作为子 Agent 接入公司技术平台主 Agent；同步落地<strong>员工端 AI 智能行程规划</strong>（结合偏好、历史与差标生成最优合规方案并联动一键提单）和<strong>管理端 AI 差旅数据看板 / NL2BI 问答</strong>；达成流式首字响应 <strong>≤ 3s</strong>、强规则政策准确率 <strong>≥ 90%</strong>、一次会话解决率 <strong>≥ 70%</strong>，目标压降 ES 重复咨询 <strong>≥ 30%</strong>。</li>
+              <li><strong>企业差旅重构与数电票合规</strong>：面向集团、媒体、视频三大板块（年均 4,360 单、2,030 万+ 商旅成本），合并国内外入口并按行程自动路由，上线 PR 单后补、无预算非阻塞提交、数电票批量上传自动验真、宝库防丢单治理及高管/项目租车 2.0 闭环；日常运维减少 <strong>80%</strong>，ES 月结录票提效 <strong>80%+</strong>，员工服务中心提效 <strong>40%</strong>。</li>
+              <li><strong>视频版权系统重构与风控治理</strong>：2025.04 接手主导 16 年老系统二、三期改造，统一全剧库、付费与保底分成采购，协同精简冗余菜单（<strong>218 → 89</strong>），核心页面 <strong>7s → 2s（提速 70%）</strong>，录入提效 <strong>30%+（年省 80 人天）</strong>；整合分端权益合规校验，运维减少 <strong>15%–50%</strong>、年规避潜在诉讼损失 <strong>50 万元+</strong>，并完成剧集调增调减与自制剧解耦。</li>
+              <li><strong>跨业务线统筹与年度认可</strong>：统筹差旅与版权 <strong>9 个重点项目</strong>全生命周期，联动研发、法务、财务及 ES 持续落地 <strong>200+ 项</strong>体验与稳定性优化，因综合交付突出获评<strong>搜狐年度优秀员工</strong>。</li>
             </ul>
           </div>
 
           <div class="exp-actions">
             <button type="button" id="btn-sohu-modal" class="btn-primary-apple">
-              全景速览（版权 &amp; 差旅）
+              查看搜狐经历详情
             </button>
             <a href="projects/sohu-copyright.html" id="link-sohu-copyright" class="btn-secondary-glass">
-              视频版权详情页 →
+              视频版权案例页
             </a>
             <a href="projects/sohu-travel.html" id="link-sohu-travel" class="btn-secondary-glass">
-              差旅系统详情页 →
+              企业差旅案例页
             </a>
           </div>
         </article>
 
-        <!-- 京东 -->
         <article class="exp-card glass-surface glass-interactive reveal-item">
           <div>
             <div class="exp-card-top">
               <div class="exp-company-badge">
                 <img
                   src="assets/logo-jd.png?v=20261211h"
-                  alt="京东 Logo"
+                  alt="京东"
                   class="exp-logo-img"
                   width="44"
                   height="44"
                 />
                 <div>
-                  <h3 class="exp-company-name">京东 · 23届 JDS</h3>
-                  <p class="exp-role-line">产品经理 · 0→1 产研与商业化增长</p>
+                  <h3 class="exp-company-name">京东 · 23 届 JDS</h3>
+                  <p class="exp-role-line">产品经理，教学平台从 0 到 1 与商业化</p>
                 </div>
               </div>
               <span class="exp-period">2022.12 – 2025.04</span>
             </div>
 
             <ul class="exp-highlights" style="margin-top: 20px;">
-              <li><strong>0→1 学习平台与商业闭环</strong>：完成 <strong>5 个系统</strong> 0→1 落地与 <strong>80+ 功能需求</strong>；直播与京东大模型 AI 助手使用率达 <strong>75%</strong>、学习日历 <strong>62%</strong>，构建 RBAC 多租户权限架构。</li>
-              <li><strong>营销工具与用户增长</strong>：搭建商品购买、会员、拼团秒杀与二级分销返佣体系，驱动自营租户月均新增注册用户 <strong>+22%</strong>、月销售额 <strong>+56%</strong>；累计 <strong>200+ 优化改进</strong>，购买转化率 <strong>+32%</strong>、分销转化率 <strong>+10%</strong>。</li>
-              <li><strong>证书系统、创作平台与 UI/3D 基建</strong>：0→1 建设证书批量签发与生态课程创作平台；制定 PC &amp; 移动 115 项设计规范、257 张 VI 视觉与 82 个 3D 模型元素。</li>
-              <li><strong>大模型与智能物流教材编写</strong>：参与撰写《大模型时代的人工智能基础与实践》与《地狼 AGV 智能生产管理》。</li>
+              <li><strong>AI 教学矩阵落地</strong>：推动<strong>京东大模型</strong>接入管理端，实现课程文案与智能封面 AIGC 生成；落地 <strong>AI 考试测评</strong>（基于大纲智能组卷、主观题 AI 辅助批阅与薄弱项诊断）与<strong>课程评论区 AI 自动问答</strong>（依托课程知识库回复高频提问），AI 智能助手使用率达 <strong>75%</strong>。</li>
+              <li><strong>核心教学与 RBAC 多租户</strong>：0→1 建设 PC 与小程序跨设备续学、三方 ISV 高并发直播与回放（支持直播卖货）及个性化学习日历，搭建 RBAC 多租户权限；上线后直播使用率 <strong>75%</strong>、学习日历 <strong>62%</strong>。</li>
+              <li><strong>商业化增长与双支付闭环</strong>：打通微信直连与网银在线双支付，上线会员、拼团/秒杀/折扣、二级分销与移动工作台；通过漏斗归因与 AB 测试推进 <strong>200+ 项优化</strong>，自营租户月均新增注册 <strong>+22%</strong>、月销售额 <strong>+56%</strong>、购买转化率 <strong>+32%</strong>、分销转化率 <strong>+10%</strong>。</li>
+              <li><strong>生态基建与教材编撰</strong>：累计 0→1 上线 <strong>5 个系统</strong>、<strong>80+ 核心需求</strong>，完成电子证书扫码验真、创作平台「任务广场」、115 项多端规范、257 张 VI 图与 82 个 3D 模型，参编《大模型时代的人工智能基础与实践》《地狼 AGV 智能生产管理》。</li>
             </ul>
           </div>
 
           <div class="exp-actions">
             <a href="projects/jd.html" id="link-jd-origin" class="btn-primary-apple">
-              查看京东产研项目集 →
+              京东项目合集
             </a>
             <button type="button" id="btn-jd-modal" class="btn-secondary-glass">
-              全景速览
+              查看详情
             </button>
           </div>
         </article>
 
-        <!-- 蔚来 -->
         <article class="exp-card glass-surface glass-interactive reveal-item" style="--reveal-delay: 80ms;">
           <div>
             <div class="exp-card-top">
               <div class="exp-company-badge">
                 <img
                   src="assets/logo-nio.png?v=20261211h"
-                  alt="蔚来 Logo"
+                  alt="蔚来"
                   class="exp-logo-img"
                   width="44"
                   height="44"
                 />
                 <div>
-                  <h3 class="exp-company-name">蔚来 · 实习</h3>
-                  <p class="exp-role-line">产品经理 · 实习</p>
+                  <h3 class="exp-company-name">蔚来（实习）</h3>
+                  <p class="exp-role-line">产品经理，充换电产品与人机交互</p>
                 </div>
               </div>
               <span class="exp-period">2021.09 – 2022.11</span>
             </div>
 
             <ul class="exp-highlights" style="margin-top: 20px;">
-              <li><strong>充换电 C 端产品（加电 App / 蔚来 App）</strong>：主导补能地图、3D 模式资源路书、补能旅程与路径规划；资源展示准确率提升至 <strong>95%+</strong>、筛选效率 <strong>+32%</strong>、找站成功率 <strong>+25%</strong>。</li>
-              <li><strong>充换电 B 端能源云平台</strong>：参与物联平台、数据平台、算法平台、能量全生命周期管理系统与仿真决策系统的 UX/UI 优化与产品规划。</li>
-              <li><strong>加电虚拟人 &amp; 换电站主驾交互大屏</strong>：统筹 2D/3D 虚拟人形象与换电状态大屏动效、异常安抚推送及语音提示，打通手机—车机—换电站人机交互体验。</li>
-              <li><strong>万人级道路服务专员社区 &amp; ESP 排班系统</strong>：0→1 搭建飞书小程序 + PowerGO B 端协同工作台，支撑排班、考勤、审批全流程闭环。</li>
+              <li><strong>加电 App 智能补能（含海外版）</strong>：负责补能地图、资源路书、补能旅程与路径规划四大模块，优化筛选与上滑资源卡，引入<strong>近场 3D 导航资源路书</strong>解决「最后 100 米找桩」；资源展示准确率达 <strong>95%+</strong>，筛选效率 <strong>+32%</strong>，找站成功率 <strong>+25%</strong>。</li>
+              <li><strong>B 端能源云平台</strong>：参与物联、数据、算法、能量全生命周期管理及仿真决策系统 UX 重构与规划。</li>
+              <li><strong>虚拟人与换电站大屏</strong>：协同推进 2D/3D 加电虚拟人及换电站主驾侧交互大屏（状态可视、异常安抚与语音引导），衔接手机、车机与站点体验。</li>
+              <li><strong>专员飞书生态与 ESP 协同</strong>：0→1 参与搭建万人级道路服务专员飞书社区及 PowerGO 工作台，打通 ESP 排班、考勤与审批闭环。</li>
             </ul>
           </div>
 
           <div class="exp-actions">
             <a href="projects/nio.html" id="link-nio-origin" class="btn-primary-apple">
-              查看蔚来产研项目集 →
+              蔚来项目合集
             </a>
             <button type="button" id="btn-nio-modal" class="btn-secondary-glass">
-              全景速览
+              查看详情
             </button>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 03 / Featured Projects Grid (All rebuilt static detail subpages) -->
     <section id="projects" class="section-block">
       <div class="section-header reveal-item">
         <div>
-          <span class="section-eyebrow">02 / SELECTED PORTFOLIO &amp; SUBPAGES</span>
-          <h2 class="section-title">核心产品项目与作品详情导航</h2>
-          <p class="section-subtitle">精选 ToB/ToC 核心产品实战、智能硬件工业设计与跨媒介视觉作品。</p>
+          <h2 class="section-title">代表项目</h2>
+          <p class="section-subtitle">涵盖企业级 B 端重构、多端商业化软件、智能硬件工业设计与展板插画。</p>
         </div>
       </div>
 
       <div class="projects-toolbar reveal-item">
         <div id="project-segmented-control" class="segmented-control" role="tablist" aria-label="作品分类筛选">
           <div id="segmented-indicator" class="segmented-indicator" aria-hidden="true"></div>
-          <button type="button" id="seg-software" class="segment-btn" role="tab" aria-selected="true" data-filter="software">核心产品与产研实战 (7)</button>
+          <button type="button" id="seg-software" class="segment-btn" role="tab" aria-selected="true" data-filter="software">核心产品 (7)</button>
           <button type="button" id="seg-hardware" class="segment-btn" role="tab" aria-selected="false" data-filter="hardware">智能硬件与工业设计 (5)</button>
-          <button type="button" id="seg-visual" class="segment-btn" role="tab" aria-selected="false" data-filter="visual">视觉、展板与动效 (2)</button>
-          <button type="button" id="seg-all" class="segment-btn" role="tab" aria-selected="false" data-filter="all">全部作品合集 (14)</button>
+          <button type="button" id="seg-visual" class="segment-btn" role="tab" aria-selected="false" data-filter="visual">视觉与展板 (2)</button>
+          <button type="button" id="seg-all" class="segment-btn" role="tab" aria-selected="false" data-filter="all">全部作品 (14)</button>
         </div>
       </div>
 
       <div id="projects-grid" class="projects-grid"></div>
     </section>
 
-    <!-- 04 / Education, Academic Papers & 250+ Honors -->
     <section id="academics" class="section-block">
       <div class="section-header reveal-item">
         <div>
-          <span class="section-eyebrow">03 / ACADEMICS, PATENTS &amp; 250+ HONORS</span>
-          <h2 class="section-title">教育背景、学术研究与设计荣誉</h2>
-          <p class="section-subtitle">工业设计工程工学背景与数据挖掘方法论结合，将感性工学、Kano/QFD、TRIZ 与大数据情感分析应用于真实产品决策。</p>
+          <h2 class="section-title">教育、论文与奖项</h2>
+          <p class="section-subtitle">工业设计工程背景配合数据分析，把 Kano/QFD、TRIZ 和评论挖掘用于<span class="nw">具体需求判断。</span></p>
         </div>
       </div>
 
@@ -335,24 +330,24 @@
         <article class="edu-card glass-surface reveal-item">
           <div class="edu-top">
             <h3 class="edu-school">华东理工大学</h3>
-            <span class="edu-rank">专业排名 3 / 68 · 一等奖学金</span>
+            <span class="edu-rank">排名 3 / 68 · 一等奖学金</span>
           </div>
           <p class="edu-degree">2020.09 – 2023.01 · 工业设计工程（机械）· 工学硕士</p>
           <p class="edu-detail">
             <strong>荣誉：</strong>上海市优秀毕业生、优秀学生（专业前 5%）。<br />
-            <strong>研究方向：</strong>用户研究、交互与体验设计、感性工学、大数据需求预测；主修设计管理、体验设计、人机工学与艺术工学研究。
+            <strong>方向：</strong>用户研究、交互设计、感性工学与大数据需求预测；主修设计管理、体验设计、人机工学等。
           </p>
         </article>
 
         <article class="edu-card glass-surface reveal-item" style="--reveal-delay: 80ms;">
           <div class="edu-top">
             <h3 class="edu-school">河北工业大学</h3>
-            <span class="edu-rank">专业排名 6 / 51 · 三好学生</span>
+            <span class="edu-rank">排名 6 / 51 · 三好学生</span>
           </div>
           <p class="edu-degree">2016.09 – 2020.06 · 工业设计 · 工学学士</p>
           <p class="edu-detail">
-            <strong>荣誉：</strong>三好学生（专业前 10%）、英语六级、计算机二级证书。<br />
-            <strong>核心训练：</strong>产品系统设计、用户研究、设计心理学、服务设计、人机工程学、产品语义学及计算机程序设计。
+            <strong>荣誉：</strong>三好学生（专业前 10%）、英语六级、计算机二级。<br />
+            <strong>课程：</strong>产品系统设计、用户研究、设计心理学、服务设计、人机工程学与程序设计基础。
           </p>
         </article>
       </div>
@@ -361,60 +356,57 @@
 
       <div class="honors-banner glass-surface reveal-item">
         <div style="flex: 1; min-width: 260px;">
-          <span class="section-eyebrow" style="margin-bottom: 4px;">AWARDS &amp; INTELLECTUAL PROPERTY VAULT</span>
-          <h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em;">累计获得国内外设计奖项 250 余项 · 专利软著 13 项</h3>
+          <h3 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.015em;">国内外设计奖项 250 余项，专利与软著 13 项</h3>
           <div class="honors-headline-list">
-            <span class="honor-chip">美国星火国际设计大奖金奖 ×2</span>
-            <span class="honor-chip">上海“白玉兰杯”一等奖</span>
-            <span class="honor-chip">汇创青春上海一等奖 ×2</span>
-            <span class="honor-chip">两岸新锐华灿奖一等奖 ×5</span>
-            <span class="honor-chip">中国好创意国赛一等奖 ×2</span>
-            <span class="honor-chip">EI 论文 2 篇 · 北大核心 2 篇</span>
+            <span class="honor-chip">美国星火金奖 ×2</span>
+            <span class="honor-chip">白玉兰杯一等奖</span>
+            <span class="honor-chip">汇创青春一等奖 ×2</span>
+            <span class="honor-chip">华灿奖一等奖 ×5</span>
+            <span class="honor-chip">中国好创意一等奖 ×2</span>
+            <span class="honor-chip">EI 2 篇 · 北大核心 2 篇</span>
           </div>
         </div>
         <button type="button" id="btn-open-awards" class="btn-primary-apple">
-          浏览全部 250+ 项荣誉与专利清单 →
+          浏览全部奖项与专利
         </button>
       </div>
     </section>
 
-    <!-- 05 / Skills & Contact -->
     <section id="skills" class="section-block">
       <div class="section-header reveal-item">
         <div>
-          <span class="section-eyebrow">04 / CAPABILITIES &amp; TOOLSTACK</span>
-          <h2 class="section-title">产品、数据与全栈设计能力矩阵</h2>
+          <h2 class="section-title">擅长方向</h2>
         </div>
       </div>
 
       <div class="skills-grid">
         <article class="skill-card glass-surface reveal-item">
-          <h3>产品架构与企业级系统</h3>
-          <p>4 年 B/C 端产研经验，精通视频版权采购/权益/ERP 差旅重构、RBAC 多租户权限及复杂交易链路（分销/会员/拼团），擅长将抽象需求转为可落地 PRD。</p>
+          <h3>复杂 B 端重构与商业增长</h3>
+          <p>4 年 B/C 端实战，历任搜狐、京东、蔚来，负责过视频版权与 ERP 差旅重构、数电票合规、RBAC 多租户及支付/拼团/分销增长；擅长把模糊诉求拆成清晰可落地的方案并推动全生命周期交付。</p>
           <div class="tool-chips">
-            <span class="tool-chip">版权 / 差旅系统</span>
+            <span class="tool-chip">版权与差旅重构</span>
             <span class="tool-chip">RBAC 多租户</span>
-            <span class="tool-chip">ToB / ToC 闭环</span>
-            <span class="tool-chip">PRD &amp; 全生命周期管理</span>
+            <span class="tool-chip">AB 测试与增长</span>
+            <span class="tool-chip">Kano / QFD</span>
           </div>
         </article>
 
         <article class="skill-card glass-surface reveal-item" style="--reveal-delay: 70ms;">
-          <h3>AI 大模型应用与数据洞察</h3>
-          <p>具备 AI 编程与大模型应用能力，擅长用 AI 工具编写脚本与落地 AIGC 功能；结合 API 协同、Kano/QFD、LDA 与 AB 测试精准驱动业务指标增长。</p>
+          <h3>AI 产品落地与技术协同</h3>
+          <p>熟悉 RAG 知识库、Function Calling、Multi-Agent 协同、NL2BI 数据洞察与 AIGC 产品化设计，落地过差旅子 Agent、智能行程规划、AI 考试与评论区答疑；重视评测集构建与防幻觉兜底，具备 AI 编程快速做高保真原型的能力。</p>
           <div class="tool-chips">
-            <span class="tool-chip">AI 编程 / AIGC 落地</span>
-            <span class="tool-chip">API 协同</span>
-            <span class="tool-chip">AB 测试 / 指标增长</span>
-            <span class="tool-chip">Kano &amp; QFD</span>
+            <span class="tool-chip">RAG / Agent</span>
+            <span class="tool-chip">NL2BI / AIGC</span>
+            <span class="tool-chip">评测与防幻觉</span>
+            <span class="tool-chip">AI 编程原型</span>
           </div>
         </article>
 
         <article class="skill-card glass-surface reveal-item" style="--reveal-delay: 140ms;">
-          <h3>UI/UX、动效与 3D 空间表达</h3>
-          <p>能独立输出高保真 UI 规范与交互动效，并兼备工业设计级 3D 建模与 VI 展板能力，大幅缩短需求从概念验证到商业交付的周期。</p>
+          <h3>界面、动效与 3D 表达</h3>
+          <p>熟练使用 Figma、Sketch、Axure 与流程图工具输出高质量原型和 UI/UX 规范，同时具备 Rhino、C4D、3ds Max 等 3D 建模与动效表达能力，在方案评审早期即可把概念可视化对齐。</p>
           <div class="tool-chips">
-            <span class="tool-chip">Figma / Sketch</span>
+            <span class="tool-chip">Figma / Axure</span>
             <span class="tool-chip">ProtoPie / AE / PR</span>
             <span class="tool-chip">Rhino / C4D / 3ds Max</span>
             <span class="tool-chip">PS / AI</span>
@@ -424,8 +416,7 @@
 
       <div id="contact" class="contact-glass glass-surface reveal-item">
         <div>
-          <span class="section-eyebrow" style="margin-bottom: 4px;">05 / GET IN TOUCH</span>
-          <h2 class="section-title" style="font-size: clamp(24px, 3vw, 32px);">欢迎交流产品机会、AI 创新与体验设计</h2>
+          <h2 class="section-title" style="font-size: clamp(22px, 2.8vw, 30px);">欢迎交流产品机会、AI 落地或体验设计</h2>
         </div>
         <div class="contact-actions">
           <button type="button" id="btn-copy-email" class="copy-pill">
@@ -440,49 +431,46 @@
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 B2light · Product Manager Portfolio</span>
+    <span>© 2026 B2light · 产品经理作品集</span>
     <span><a href="projects/jd.html" style="text-decoration: underline;">京东产研</a> · <a href="projects/nio.html" style="text-decoration: underline;">蔚来产研</a> · <a href="projects/other-works.html" style="text-decoration: underline;">更多作品</a></span>
   </footer>
 
-  <!-- Project / Experience / Paper Quick-View Dialog -->
   <dialog id="detail-dialog" class="glass-dialog" closedby="any" aria-labelledby="detail-dialog-title">
     <div class="dialog-head">
-      <h2 id="detail-dialog-title" class="dialog-title">详情速览</h2>
+      <h2 id="detail-dialog-title" class="dialog-title">详情</h2>
       <button type="button" id="btn-close-detail" class="dialog-close-btn" aria-label="关闭窗口">✕</button>
     </div>
     <div id="detail-dialog-body" class="dialog-body"></div>
   </dialog>
 
-  <!-- 250+ Awards & Patents Search Dialog -->
   <dialog id="awards-dialog" class="glass-dialog" closedby="any" aria-labelledby="awards-dialog-title">
     <div class="dialog-head">
-      <h2 id="awards-dialog-title" class="dialog-title">荣誉奖项、专利与学术成果库（250+ 项）</h2>
+      <h2 id="awards-dialog-title" class="dialog-title">奖项、专利与论文清单（250+ 项）</h2>
       <button type="button" id="btn-close-awards" class="dialog-close-btn" aria-label="关闭窗口">✕</button>
     </div>
     <div class="dialog-body">
       <div class="awards-search-bar">
-        <input type="search" id="awards-search-input" class="glass-input" placeholder="输入关键词搜索，例如：星火、白玉兰、专利、EI、上海、一等奖…" aria-label="搜索荣誉与专利" />
+        <input type="search" id="awards-search-input" class="glass-input" placeholder="搜索关键词，如：星火、白玉兰、专利、EI、一等奖" aria-label="搜索荣誉与专利" />
       </div>
       <div id="awards-count-hint" style="font-size: 13px; color: var(--text-tertiary); margin-bottom: 12px;"></div>
       <div id="awards-list" class="awards-list"></div>
     </div>
   </dialog>
 
-  <!-- Quick Command Jump Dialog (⌘K) -->
   <dialog id="cmd-dialog" class="glass-dialog" closedby="any" aria-labelledby="cmd-dialog-title">
     <div class="dialog-head">
-      <h2 id="cmd-dialog-title" class="dialog-title">快速索引跳转 (<span id="cmd-dialog-kbd">⌘K</span>)</h2>
-      <button type="button" id="btn-close-cmd" class="dialog-close-btn" aria-label="关闭索引窗口">✕</button>
+      <h2 id="cmd-dialog-title" class="dialog-title">快速搜索 (<span id="cmd-dialog-kbd">⌘K</span>)</h2>
+      <button type="button" id="btn-close-cmd" class="dialog-close-btn" aria-label="关闭搜索窗口">✕</button>
     </div>
     <div class="dialog-body">
-      <input type="search" id="cmd-search-input" class="glass-input" style="width: 100%;" placeholder="搜索项目名称、京东、蔚来、论文或设计作品…" aria-label="快速检索作品与经历" />
+      <input type="search" id="cmd-search-input" class="glass-input" style="width: 100%;" placeholder="搜索项目、搜狐、京东、蔚来或论文" aria-label="快速检索作品与经历" />
       <div id="cmd-results" class="cmd-list"></div>
     </div>
   </dialog>
 
   <div id="glass-toast" class="glass-toast glass-surface" role="status" aria-live="polite"></div>
 
-  <script src="scripts/main.js?v=20261217d"></script>
+  <script src="scripts/main.js?v=20261222c"></script>
   <script src="scripts/ambient-flow.js?v=20261218c" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-Hans" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,20 +7,22 @@
   <meta name="description" content="参与能源业务线内部运营工具快速构建平台建设，梳理可视化表单、流程引擎与权限模型交互细节，加速内部轻量系统敏捷交付。" />
   <link rel="icon" type="image/jpeg" href="../assets/logo-avatar.jpg" />
   <link rel="apple-touch-icon" href="../assets/logo-avatar.jpg" />
-  <link rel="stylesheet" href="../styles/index.css" />
-  <link rel="stylesheet" href="../styles/detail.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles/index.css?v=20261222a" />
+  <link rel="stylesheet" href="../styles/detail.css?v=20261222a" />
 </head>
 <body>
-  <div class="ambient-backdrop" aria-hidden="true">
-    <div class="ambient-orb ambient-orb--one"></div>
-    <div class="ambient-orb ambient-orb--two"></div>
-    <div class="ambient-orb ambient-orb--three"></div>
-  </div>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
 
   <header class="detail-nav-shell">
     <nav id="detail-glass-nav" class="detail-nav glass-surface" aria-label="详情页导航">
       <div class="detail-breadcrumbs">
-        <a href="../index.html" class="crumb-pill">← 返回首页</a><a href="nio.html" class="crumb-pill">← 蔚来 NIO Power 项目集</a><span class="crumb-current">蔚来 aPaaS 低代码平台项目</span>
+        <a href="../index.html" class="crumb-pill">返回首页</a><a href="nio.html" class="crumb-pill">← 蔚来 NIO Power 项目集</a><span class="crumb-current">蔚来 aPaaS 低代码平台项目</span>
       </div>
       <div class="nav-actions">
         <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换浅色银白与深空钛金属主题" title="切换外观主题">◐</button>
@@ -41,15 +43,15 @@
       <p class="detail-subtitle">参与能源业务线内部运营工具快速构建平台建设，梳理可视化表单、流程引擎与权限模型交互细节，加速内部轻量系统敏捷交付。</p>
       <div class="detail-highlights-grid">
         <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 01</span>
+          <span class="detail-highlight-idx">要点 01</span>
           围绕运维巡检、物资领用等长尾需求抽象通用数据模型与列表模板，实现零代码快速拼装发布。
         </div>
         <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 02</span>
+          <span class="detail-highlight-idx">要点 02</span>
           优化拖拽画布的属性面板层级与规则校验提示，降低业务运营人员自主搭建应用的学习曲线。
         </div>
         <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 03</span>
+          <span class="detail-highlight-idx">要点 03</span>
           统一生成页面的样式规范，确保内部系统交互习惯与主站 B 端生态保持一致。
         </div>
       </div>
@@ -106,11 +108,11 @@
     </dialog>
     <nav class="detail-pager" aria-label="前后项目切换">
       <a href="nio-esp.html" class="pager-card glass-surface glass-interactive">
-        <span class="pager-kicker">← 上一个项目</span>
+        <span class="pager-kicker">上一个项目</span>
         <span class="pager-name">蔚来 ESP 考勤管理项目</span>
       </a>
       <a href="nio-digital-twin.html" class="pager-card pager-card--next glass-surface glass-interactive">
-        <span class="pager-kicker">下一个项目 →</span>
+        <span class="pager-kicker">下一个项目</span>
         <span class="pager-name">蔚来能源数字孪生项目</span>
       </a>
     </nav>
@@ -118,10 +120,10 @@
 
   <footer class="site-footer">
     <span>© 2026 B2light · Product Manager Portfolio</span>
-    <span><a href="../index.html" style="text-decoration: underline;">返回个人主页概览 →</a></span>
+    <span><a href="../index.html" style="text-decoration: underline;">返回首页</a></span>
   </footer>
 
-  <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">↑ 回到顶部</button>
+  <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">回到顶部</button>
   <script src="../scripts/detail.js"></script>
 </body>
 </html>

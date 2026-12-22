@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-Hans" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,20 +7,22 @@
   <meta name="description" content="深度参与《大模型时代的人工智能基础与实践》与《地狼 AGV 智能生产管理》等产学研重点教材及配套数字课程规划编撰。" />
   <link rel="icon" type="image/jpeg" href="../assets/logo-avatar.jpg" />
   <link rel="apple-touch-icon" href="../assets/logo-avatar.jpg" />
-  <link rel="stylesheet" href="../styles/index.css" />
-  <link rel="stylesheet" href="../styles/detail.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles/index.css?v=20261222a" />
+  <link rel="stylesheet" href="../styles/detail.css?v=20261222a" />
 </head>
 <body>
-  <div class="ambient-backdrop" aria-hidden="true">
-    <div class="ambient-orb ambient-orb--one"></div>
-    <div class="ambient-orb ambient-orb--two"></div>
-    <div class="ambient-orb ambient-orb--three"></div>
-  </div>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
 
   <header class="detail-nav-shell">
     <nav id="detail-glass-nav" class="detail-nav glass-surface" aria-label="详情页导航">
       <div class="detail-breadcrumbs">
-        <a href="../index.html" class="crumb-pill">← 返回首页</a><a href="jd.html" class="crumb-pill">← 京东产研项目集</a><span class="crumb-current">大模型与智能物流课程建设</span>
+        <a href="../index.html" class="crumb-pill">返回首页</a><a href="jd.html" class="crumb-pill">京东产研项目集</a><span class="crumb-current">大模型与智能物流课程建设</span>
       </div>
       <div class="nav-actions">
         <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换浅色银白与深空钛金属主题" title="切换外观主题">◐</button>
@@ -41,15 +43,15 @@
       <p class="detail-subtitle">深度参与《大模型时代的人工智能基础与实践》与《地狼 AGV 智能生产管理》等产学研重点教材及配套数字课程规划编撰。</p>
       <div class="detail-highlights-grid">
         <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 01</span>
+          <span class="detail-highlight-idx">要点 01</span>
           将大模型 Prompt 工程、知识库检索增强（RAG）与智慧仓储 AGV 调度逻辑拆解为阶梯式教学模块。
         </div>
         <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 02</span>
+          <span class="detail-highlight-idx">要点 02</span>
           对齐高校专业人才培养方案，兼顾通识理解、工程代码实践与物流真实仓储业务场景演练。
         </div>
         <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 03</span>
+          <span class="detail-highlight-idx">要点 03</span>
           协同行业专家、高校教授与研发团队完成多轮样章打磨，服务合作院校教学试点落地。
         </div>
       </div>
@@ -103,11 +105,11 @@
     </dialog>
     <nav class="detail-pager" aria-label="前后项目切换">
       <a href="jd-uiux.html" class="pager-card glass-surface glass-interactive">
-        <span class="pager-kicker">← 上一个项目</span>
+        <span class="pager-kicker">上一个项目</span>
         <span class="pager-name">企业级 UI/UX 多端设计规范体系</span>
       </a>
       <a href="jd-3d-vi.html" class="pager-card pager-card--next glass-surface glass-interactive">
-        <span class="pager-kicker">下一个项目 →</span>
+        <span class="pager-kicker">下一个项目</span>
         <span class="pager-name">产业学院 3D 建模与 VI 视觉体系</span>
       </a>
     </nav>
@@ -115,10 +117,10 @@
 
   <footer class="site-footer">
     <span>© 2026 B2light · Product Manager Portfolio</span>
-    <span><a href="../index.html" style="text-decoration: underline;">返回个人主页概览 →</a></span>
+    <span><a href="../index.html" style="text-decoration: underline;">返回首页</a></span>
   </footer>
 
-  <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">↑ 回到顶部</button>
+  <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">回到顶部</button>
   <script src="../scripts/detail.js"></script>
 </body>
 </html>

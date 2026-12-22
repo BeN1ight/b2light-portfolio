@@ -59,20 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const target = Number(el.dataset.vcCount || 0);
     const prefix = el.dataset.prefix || "";
     const suffix = el.dataset.suffix || "";
-    if (reducedMotion || !Number.isFinite(target)) {
-      el.textContent = `${prefix}${target}${suffix}`;
-      return;
-    }
-    const start = performance.now();
-    const duration = 850;
-    const step = (now) => {
-      const p = Math.min(1, (now - start) / duration);
-      const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      el.textContent = `${prefix}${val}${suffix}`;
-      if (p < 1) requestAnimationFrame(step);
-      else el.textContent = `${prefix}${target}${suffix}`;
-    };
-    requestAnimationFrame(step);
+    el.textContent = `${prefix}${target}${suffix}`;
   }
 
   const checkImmediate = () => {
@@ -236,33 +223,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!checkedTerms.length) {
       severity = "danger";
-      alerts.push("⛔ 请至少勾选 1 个授权终端（PC / PAD / Mobile / OTT / IPTV）。");
+      alerts.push("【必填】请至少勾选 1 个授权终端（PC / PAD / Mobile / OTT / IPTV）。");
     }
 
     if (currentSimType === "inhouse") {
-      alerts.push("ℹ️ <strong>自制剧规则</strong>：授权期间默认为「预计上线日期 – 无限期」，无超期法务审批与合同弹窗，若上线前曾被分销或换剧则自动转为非独家。");
+      alerts.push("【自制剧规则】授权期间默认为「预计上线日期 – 无限期」，无超期法务审批与合同弹窗，若上线前曾被分销或换剧则自动转为非独家。");
     } else {
       if (chkLate16?.checked) {
         severity = "warn";
-        alerts.push("⏰ <strong>播放通知 16:00 截点校验</strong>：当前已过 16:00，选择当日上线已自动清空并弹窗提示「16 点后上线应选择下一天」。");
+        alerts.push("【16:00 截点】当前已过 16:00，选择当日上线已自动清空并提示「16 点后上线应选择下一天」。");
       }
       if (chkOverdue?.checked) {
         severity = "warn";
-        alerts.push("📎 <strong>超期上线（前 7 后 15 规则）</strong>：已强制展示「延期附件上传（≤50MB）」与「必填延期理由（≤250字）」，提交后流转至狐小e 法务待办审核。");
+        alerts.push("【超期上线】前 7 后 15 规则触发：已强制展示「延期附件上传（≤50MB）」与「必填延期理由（≤250字）」，提交后流转至狐小e 法务待办审核。");
       }
       if (chkUnsigned?.checked) {
         severity = "warn";
-        alerts.push("⚖️ <strong>未签署合同风险拦截</strong>：弹窗提示「该采购单暂未签署合同，确认是否提交上线」，放行同时通过服务号向法务推送风险评估告警。");
+        alerts.push("【未签合同】风险拦截：弹窗提示「该采购单暂未签署合同，确认是否提交上线」，放行同时向法务推送风险告警。");
       }
       if (chkOverlap?.checked) {
         severity = "danger";
-        alerts.push("🚫 <strong>KIS ID 跨类型权益重叠</strong>：检测到《长安旧事》（KIS-20260812）在 [" + termsText + "] 与历史「保底分成」授权期存在交集，已拦截提交并展示冲突明细表！");
+        alerts.push("【权益冲突】检测到《长安旧事》（KIS-20260812）在 [" + termsText + "] 与历史「保底分成」授权期存在交集，已拦截提交并展示冲突明细表。");
       }
     }
 
     if (!alerts.length || (alerts.length === 1 && currentSimType === "inhouse")) {
       if (currentSimType !== "inhouse") {
-        alerts.push(`✅ <strong>校验通过</strong>：剧集授权终端（${termsText}）权益无重叠、合同状态正常且未超期，可直接同步至 VRS 执行上线。`);
+        alerts.push(`【校验通过】剧集授权终端（${termsText}）权益无重叠、合同状态正常且未超期，可直接同步至 VRS 执行上线。`);
       }
     }
 

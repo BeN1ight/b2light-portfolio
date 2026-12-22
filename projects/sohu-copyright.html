@@ -1,61 +1,33 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-Hans" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>搜狐视频版权系统 · 16年核心老系统三期重构 | B2light 产品经理作品集</title>
+  <title>搜狐视频版权系统三期重构 | B2light 产品经理作品集</title>
   <meta
     name="description"
-    content="搜狐视频版权系统三期重构案例（2024–2026）：将 218 个子菜单瘦身至 89 个、采购/合同/付款全链路回归专业系统（响应 7s→2s 提速 70%）、分端权益管理年避潜在诉讼损失 50 万元+、剧集级调增调减与自制剧重构，同步推进报表 BI 先行与去 O 底座升级。"
+    content="搜狐视频版权系统三期重构案例（2025.04 接手主导二、三期重构）：将 218 个子菜单精简至 89 个，采购/合同/付款回归集团专业系统（响应 7s→2s，提速 70%），分端权益管理年避潜在诉讼损失 50 万元+，完成调增调减、自制剧解耦与去 O 准备。"
   />
   <link rel="icon" type="image/jpeg" href="../assets/logo-avatar.jpg" />
   <link rel="apple-touch-icon" href="../assets/logo-avatar.jpg" />
-  <link rel="stylesheet" href="../styles/index.css" />
-  <link rel="stylesheet" href="../styles/detail.css" />
-  <link rel="stylesheet" href="../styles/sohu-copyright.css?v=20261218a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles/index.css?v=20261222a" />
+  <link rel="stylesheet" href="../styles/detail.css?v=20261222a" />
+  <link rel="stylesheet" href="../styles/sohu-copyright.css?v=20261222b" />
 </head>
 <body class="detail-fullscreen-gallery vc-page">
   <div class="ambient-backdrop" aria-hidden="true"></div>
-
-  <!-- Abstract Video Signal, Optical Arcs & NLE Timeline Lines -->
-  <div class="vc-abstract-bg" aria-hidden="true">
-    <svg viewBox="0 0 1600 960" fill="none" preserveAspectRatio="xMidYMid slice">
-      <!-- Abstract Audio/Video Stream Waves -->
-      <path d="M-80 620 C 260 470, 520 760, 880 560 C 1180 390, 1420 580, 1700 420" stroke="currentColor" stroke-width="1.2" />
-      <path d="M-80 658 C 280 510, 540 795, 900 595 C 1200 425, 1430 615, 1700 458" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.6" />
-      <path d="M-60 290 C 310 190, 610 380, 990 210 C 1280 80, 1460 240, 1680 150" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" />
-
-      <!-- Optical Camera Lens Concentric Broken Arcs -->
-      <circle cx="1360" cy="180" r="210" stroke="currentColor" stroke-width="1" stroke-dasharray="28 14 8 14" />
-      <circle cx="1360" cy="180" r="310" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.5" stroke-dasharray="60 24" />
-      <circle cx="180" cy="820" r="240" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.65" stroke-dasharray="36 18 6 18" />
-
-      <!-- 2.39:1 Anamorphic Framing Hairlines & Crosshairs -->
-      <line x1="0" y1="128" x2="1600" y2="128" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.4" />
-      <line x1="0" y1="848" x2="1600" y2="848" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.4" />
-      <path d="M788 480 H812 M800 468 V492" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.45" />
-
-      <!-- Minimalist NLE Track Lines & Keyframe Diamonds -->
-      <line x1="60" y1="740" x2="1540" y2="740" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.45" stroke-dasharray="4 10" />
-      <polygon points="340,733 347,740 340,747 333,740" stroke="currentColor" stroke-width="1.2" fill="none" />
-      <polygon points="880,553 887,560 880,567 873,560" stroke="currentColor" stroke-width="1.2" fill="none" />
-      <polygon points="1220,203 1227,210 1220,217 1213,210" stroke="currentColor" stroke-width="1.2" fill="none" />
-
-      <!-- Subtle Vertical Timeline Ticks on Margins -->
-      <g stroke="currentColor" stroke-width="0.8" stroke-opacity="0.45">
-        <line x1="36" y1="180" x2="54" y2="180" /><line x1="36" y1="260" x2="46" y2="260" />
-        <line x1="36" y1="340" x2="54" y2="340" /><line x1="36" y1="420" x2="46" y2="420" />
-        <line x1="1546" y1="540" x2="1564" y2="540" /><line x1="1554" y1="620" x2="1564" y2="620" />
-        <line x1="1546" y1="700" x2="1564" y2="700" />
-      </g>
-    </svg>
-  </div>
 
   <!-- Top Navigation -->
   <header class="detail-nav-shell">
     <nav id="detail-glass-nav" class="detail-nav glass-surface" aria-label="详情页导航">
       <div class="detail-breadcrumbs">
-        <a href="../index.html" class="crumb-pill">← 返回首页</a>
+        <a href="../index.html" class="crumb-pill">返回首页</a>
         <a href="../index.html#projects" class="crumb-pill">代表项目</a>
         <span class="crumb-current">搜狐视频版权系统 · 三期重构</span>
       </div>
@@ -72,16 +44,16 @@
     <!-- Sticky Horizontal Chapter Index -->
     <nav class="vc-chapter-strip" aria-label="版权项目章节目录">
       <div class="vc-chapter-strip-inner">
-        <a href="#vc-hero" class="vc-strip-link is-active">TC.00 概览</a>
-        <a href="#vc-roadmap" class="vc-strip-link">01 三期演进</a>
-        <a href="#vc-arch" class="vc-strip-link">02 218→89 瘦身</a>
-        <a href="#vc-reqs" class="vc-strip-link">03 需求治理</a>
-        <a href="#vc-purchase" class="vc-strip-link">04 采购回归</a>
-        <a href="#vc-rights" class="vc-strip-link">05 分端权益</a>
-        <a href="#vc-adjust" class="vc-strip-link">06 调增调减</a>
-        <a href="#vc-inhouse" class="vc-strip-link">07 自制剧重构</a>
-        <a href="#vc-migration" class="vc-strip-link">08 去O与BI</a>
-        <a href="#vc-review" class="vc-strip-link">09 复盘</a>
+        <a href="#vc-hero" class="vc-strip-link is-active">概览</a>
+        <a href="#vc-roadmap" class="vc-strip-link">三期演进</a>
+        <a href="#vc-arch" class="vc-strip-link">218→89 瘦身</a>
+        <a href="#vc-reqs" class="vc-strip-link">需求优先级</a>
+        <a href="#vc-purchase" class="vc-strip-link">采购统一</a>
+        <a href="#vc-rights" class="vc-strip-link">分端权益</a>
+        <a href="#vc-adjust" class="vc-strip-link">调增调减</a>
+        <a href="#vc-inhouse" class="vc-strip-link">自制剧解耦</a>
+        <a href="#vc-migration" class="vc-strip-link">去 O 与 BI</a>
+        <a href="#vc-review" class="vc-strip-link">复盘</a>
       </div>
     </nav>
 
@@ -90,83 +62,53 @@
            00 / Widescreen Cinema Theater Hero
            ================================================================== -->
       <section id="vc-hero" class="vc-theater-hero vc-reveal is-visible">
-        <!-- Spinning 35mm Film Reel Vector -->
-        <svg class="vc-hero-reel-art" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-          <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="2" stroke-dasharray="10 6" />
-          <circle cx="100" cy="100" r="70" stroke="currentColor" stroke-width="1.5" />
-          <circle cx="100" cy="100" r="20" stroke="currentColor" stroke-width="2" />
-          <circle cx="100" cy="52" r="15" stroke="currentColor" stroke-width="1.5" />
-          <circle cx="146" cy="85" r="15" stroke="currentColor" stroke-width="1.5" />
-          <circle cx="128" cy="139" r="15" stroke="currentColor" stroke-width="1.5" />
-          <circle cx="72" cy="139" r="15" stroke="currentColor" stroke-width="1.5" />
-          <circle cx="54" cy="85" r="15" stroke="currentColor" stroke-width="1.5" />
-        </svg>
-
-        <!-- HK Victoria Harbour Cinema Skyline Vector Silhouette -->
-        <svg class="vc-hk-skyline-bg" viewBox="0 0 1180 96" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 94 H58 V66 H84 V40 L98 20 L112 40 V94 H140 V54 H176 V70 H202 V24 L214 6 L226 24 V94 H258 V58 H292 V38 H318 V94 H348 V48 L368 18 L388 48 V94 H430 V68 H466 V94 H880 V62 H912 V32 L926 14 L940 32 V94 H974 V50 H1008 V72 H1042 V28 L1056 10 L1070 28 V94 H1114 V64 H1180" stroke="currentColor" stroke-width="1.4" />
-          <path d="M510 86 C518 62 532 52 540 86 Z M548 86 C554 68 564 60 570 86 Z" fill="currentColor" fill-opacity="0.45" />
-          <path d="M500 90 Q538 97 580 90" stroke="currentColor" stroke-width="1.4" />
-        </svg>
-
         <div class="vc-theater-grid">
           <div>
             <span class="vc-premiere-badge">
               <span class="vc-rec-dot"></span>
-              SOHU VIDEO · RIGHTS &amp; ASSET STREAMING STUDIO
+              搜狐视频版权系统 · 2025.04 接手主导
             </span>
             <h1 class="vc-hero-title">
               搜狐视频版权系统
-              <span class="vc-hero-title-gold">十六年老系统 · 三期重构</span>
+              <span class="vc-hero-title-gold">16 年老系统<span class="nw">三期重构</span></span>
             </h1>
             <p class="vc-hero-lead">
-              面对建立于 2010 年、承载 <strong>6 大版权业务类型</strong> 与 <strong>218 个子菜单</strong> 的视频内容中枢，主导多期采购统一、分端权益合规闭环、剧集级调增调减、自制剧立项合同解耦及去 O 报表先行治理。在保障采买、法务、财务与 VRS 播控零中断的前提下，实现核心链路提速 <strong>70%</strong>、冗余菜单瘦身近六成。
+              这套版权系统建于 2010 年，承载 <strong>6 大版权业务类型</strong>和 <strong>218 个子菜单</strong>。2025 年 4 月接手后，我主导推进二期与三期改造，先后落地全剧库/分成采购统一、分端权益合规校验、剧集级调增调减、自制剧立项合同解耦，以及去 O 前的报表剥离。在采买、法务、财务和 VRS 播控零中断的前提下，核心页面响应快了 <strong>70%</strong>，冗余菜单砍掉近六成。
             </p>
             <div class="vc-hero-tags">
-              <span class="vc-tag vc-tag--yellow">影视剧场流金风</span>
-              <span class="vc-tag">6 大剧集类型 100% 闭环</span>
-              <span class="vc-tag vc-tag--green">录入效率 +30%+</span>
-              <span class="vc-tag vc-tag--red">年避诉讼损失 50 万+</span>
+              <span class="vc-tag">6 大剧集类型闭环</span>
+              <span class="vc-tag vc-tag--green">录入效率 +30%</span>
+              <span class="vc-tag vc-tag--red">年规避潜在诉讼损失 50 万元+</span>
             </div>
           </div>
 
-          <div class="vc-player-stage is-playing" id="vc-hero-player">
-            <div class="vc-player-screen vc-viewfinder">
-              <span class="vc-vf-corner vc-vf-tl" aria-hidden="true"></span>
-              <span class="vc-vf-corner vc-vf-tr" aria-hidden="true"></span>
-              <span class="vc-vf-corner vc-vf-bl" aria-hidden="true"></span>
-              <span class="vc-vf-corner vc-vf-br" aria-hidden="true"></span>
-              <div class="vc-player-topbar">
-                <span>CH-01 · 剧集版权播控中台</span>
-                <span id="vc-player-tc" style="color:#ffd147;">TC 01:14:22 · 7s → 2s</span>
-              </div>
-              <div class="vc-player-center">
-                <button type="button" id="vc-btn-play-toggle" class="vc-play-circle" aria-label="播放或暂停播控演示">❚❚</button>
-                <div style="min-width:0;">
-                  <strong style="font-size:14.5px;display:block;color:#ffffff;">版权采购 → 合同 → 付款 → 资产 → 权益</strong>
-                  <span style="font-size:12px;color:#94a3b8;">单部 · 打包 · 全剧库 · 付费分成 · 保底 · 自制</span>
-                </div>
-                <div class="vc-eq-bars" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span><span></span>
+          <div class="vc-summary-glass">
+            <div class="vc-summary-head">
+              <span class="nw">核心重构量化对比</span>
+              <span class="mono nw">研发投入 793+ 人天</span>
+            </div>
+            <div class="vc-summary-flow">
+              采购 → 合同 → 付款 → <span class="nw">资产 → 权益</span>
+            </div>
+            <div class="vc-summary-bars">
+              <div>
+                <div class="vc-sbar-meta"><span>子菜单域数量（下线 129 项，-59.2%）</span><strong>218 → 89</strong></div>
+                <div class="vc-dual-bar">
+                  <div class="vc-dbar-row"><span class="vc-dbar-lbl">前</span><div class="vc-sbar-track"><div class="vc-sbar-fill vc-sbar-fill--muted" style="width: 100%;"></div></div><span class="vc-dbar-val">218</span></div>
+                  <div class="vc-dbar-row"><span class="vc-dbar-lbl">后</span><div class="vc-sbar-track"><div class="vc-sbar-fill" style="width: 40.8%;"></div></div><span class="vc-dbar-val">89</span></div>
                 </div>
               </div>
-              <div class="vc-player-scrubber">
-                <div class="vc-scrubber-rail"><div id="vc-scrubber-fill" class="vc-scrubber-fill"></div></div>
-                <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:#94a3b8;margin-top:8px;">
-                  <span>分发：PC / PAD / Mobile / OTT / IPTV</span>
-                  <span id="vc-player-state" style="color:#34d399;">● 播控运行中</span>
+              <div>
+                <div class="vc-sbar-meta"><span>核心页面平均响应（提速 70%）</span><strong>7s → 2s</strong></div>
+                <div class="vc-dual-bar">
+                  <div class="vc-dbar-row"><span class="vc-dbar-lbl">前</span><div class="vc-sbar-track"><div class="vc-sbar-fill vc-sbar-fill--muted" style="width: 100%;"></div></div><span class="vc-dbar-val">7s</span></div>
+                  <div class="vc-dbar-row"><span class="vc-dbar-lbl">后</span><div class="vc-sbar-track"><div class="vc-sbar-fill" style="width: 28.6%;"></div></div><span class="vc-dbar-val">2s</span></div>
                 </div>
               </div>
             </div>
-            <div class="vc-player-specs">
-              <div class="vc-spec-cell">
-                <span class="vc-spec-val">218 → 89</span>
-                <span class="vc-spec-lbl">子菜单精简下线 129 项</span>
-              </div>
-              <div class="vc-spec-cell">
-                <span class="vc-spec-val">793+ 人天</span>
-                <span class="vc-spec-lbl">一/二/三期跨年度交付</span>
-              </div>
+            <div style="font-size:12px;color:var(--vc-ink-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+              <span>单部、打包、全剧库、分成、自制</span>
+              <span>PC / PAD / Mobile / OTT / IPTV</span>
             </div>
           </div>
         </div>
@@ -252,13 +194,13 @@
         <!-- NLE Multi-Track Timeline Roadmap -->
         <div class="vc-nle-board vc-reveal">
           <div class="vc-nle-ruler">
-            <span>2024 Q2 · 一期启动</span>
-            <span>2025 Q2 · 二期扩容</span>
+            <span>2024 Q2 · 一期奠基（接手前）</span>
+            <span>2025.04 接手 · 二期扩容</span>
             <span>2026 Q1–Q4 · 三期收官 &amp; 去 O</span>
           </div>
           <div class="vc-nle-tracks">
             <div class="vc-nle-track">
-              <div class="vc-nle-label">TRACK V1<br />一期 · 260 人天</div>
+              <div class="vc-nle-label">一期底座<br />接手前 · 260 人天</div>
               <div class="vc-nle-rail">
                 <div class="vc-nle-clip vc-nle-clip--v1">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -271,12 +213,12 @@
             </div>
 
             <div class="vc-nle-track">
-              <div class="vc-nle-label">TRACK V2<br />二期 · 226 人天</div>
+              <div class="vc-nle-label">二期扩容<br />接手主导 · 226 人天</div>
               <div class="vc-nle-rail">
                 <div class="vc-nle-clip vc-nle-clip--v2">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                     <strong>2025.05 – 09 · 全剧库 / 付费 / 保底分成回归</strong>
-                    <span class="vc-tag vc-tag--green">录入 +30%+ · 省80人天/年</span>
+                    <span class="vc-tag vc-tag--green">2025.04 接手主导 · 录入 +30%</span>
                   </div>
                   <p class="vc-prose" style="margin-top:6px;font-size:13px;">三类复杂业务 100% 闭环，跨系统重复录入归零，供应商免二次注册。</p>
                 </div>
@@ -284,12 +226,12 @@
             </div>
 
             <div class="vc-nle-track">
-              <div class="vc-nle-label">TRACK V3<br />三期 · 307+ 人天</div>
+              <div class="vc-nle-label">三期收官<br />主导交付 · 307+ 人天</div>
               <div class="vc-nle-rail">
                 <div class="vc-nle-clip vc-nle-clip--v3">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                     <strong>2025.11 – 2026.10 · 权益统一 · 调增调减 · 自制解耦 · 去 O</strong>
-                    <span class="vc-tag vc-tag--yellow">下线 129 菜单 · 避损50万+</span>
+                    <span class="vc-tag vc-tag--yellow">主导收官 · 下线 129 菜单</span>
                   </div>
                   <p class="vc-prose" style="margin-top:6px;font-size:13px;">3 处上下线合一、剧集级金额调增调减、自制立项/合同/付款剥离及报表 BI 先行。</p>
                 </div>
@@ -360,7 +302,7 @@
         <!-- Interactive 8-Domain Menu Pruning Explorer -->
         <div class="vc-panel vc-reveal">
           <div class="vc-panel-head">
-            <span class="vc-panel-title">✂️ 菜单瘦身交互大盘（点击下方 8 大能力域查看保留 vs 下线明细 · 总计保留 89 / 下线 129）</span>
+            <span class="vc-panel-title">菜单瘦身交互大盘（点击 8 大能力域查看保留与下线明细，保留 89 / 下线 129）</span>
             <span class="vc-tag vc-tag--yellow">瘦身比例 59.2%</span>
           </div>
           <div class="vc-panel-body">
@@ -402,7 +344,7 @@
             <div style="padding:16px;border:1.5px solid var(--vc-border);border-radius:8px;background:var(--vc-surface-alt);">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                 <strong id="vc-dom-title" style="font-size:15.5px;"></strong>
-                <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--vc-ink-muted);">黄色=保留核心 · 红色=剥离/下线</span>
+                <span style="font-family:var(--font-mono);font-size:12px;color:var(--vc-ink-muted);">黄色：保留核心 · 红色：剥离下线</span>
               </div>
               <div class="vc-pruning-bar"><div id="vc-dom-keep-bar" class="vc-pruning-keep" style="width:13%;"></div></div>
               <div class="vc-grid-2">
@@ -498,7 +440,7 @@
             <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.8;color:var(--vc-ink-sub);">
               <li><strong>全剧库 / 付费分成 / 保底分成统一维护</strong>：通过采购单直接维护剧集与付款，过程全可追溯。</li>
               <li><strong>供应商无需双系统重复注册</strong>：联动 QS 同步供应商与银行账户信息。</li>
-              <li><strong>剧集变更自动服务号通知</strong>：换剧、改单部/打包为保底分成告别人工工单，录入提效 <strong>30%+</strong>（年省 80 人天）。</li>
+              <li><strong>剧集变更自动服务号通知</strong>：换剧、改单部/打包为保底分成告别人工工单，录入提效 <strong>30%</strong>（年省 80 人天）。</li>
             </ul>
           </article>
         </div>
@@ -541,13 +483,13 @@
         <!-- Interactive Terminal Rights Compliance Simulator -->
         <div class="vc-panel vc-reveal">
           <div class="vc-panel-head">
-            <span class="vc-panel-title">🛡️ 分端权益合规校验演练台（依据三期 PRD 真实规则构建 · 点击勾选测试触发条件）</span>
-            <button type="button" id="vc-btn-run-rights" class="vc-btn vc-btn--primary">▶ 执行合规与重叠校验</button>
+            <span class="vc-panel-title">分端权益合规校验演练台（按三期 PRD 真实规则构建）</span>
+            <button type="button" id="vc-btn-run-rights" class="vc-btn vc-btn--primary">执行合规与重叠校验</button>
           </div>
           <div class="vc-panel-body">
             <div class="vc-rights-grid">
               <div>
-                <div style="font-size:12.5px;font-weight:800;margin-bottom:8px;">1. 选择待上线剧集类型（对应待操作 4 个 Tab）：</div>
+                <div style="font-size:13px;font-weight:600;margin-bottom:8px;">1. 选择待上线剧集类型（对应待操作 4 个 Tab）：</div>
                 <div class="vc-btn-group" style="margin-bottom:16px;">
                   <button type="button" class="vc-btn is-active" data-sim-type="purchase">采购剧集</button>
                   <button type="button" class="vc-btn" data-sim-type="inhouse">自制剧</button>
@@ -555,7 +497,7 @@
                   <button type="button" class="vc-btn" data-sim-type="swap">换剧剧集</button>
                 </div>
 
-                <div style="font-size:12.5px;font-weight:800;">2. 勾选接收授权终端（支持同步时间一键刷齐）：</div>
+                <div style="font-size:13px;font-weight:600;">2. 勾选接收授权终端（支持同步时间一键刷齐）：</div>
                 <div class="vc-check-row">
                   <label class="vc-check-chip"><input type="checkbox" name="vc-term" value="PC" checked /> PC</label>
                   <label class="vc-check-chip"><input type="checkbox" name="vc-term" value="PAD" checked /> PAD</label>
@@ -564,7 +506,7 @@
                   <label class="vc-check-chip"><input type="checkbox" name="vc-term" value="IPTV" /> IPTV</label>
                 </div>
 
-                <div style="font-size:12.5px;font-weight:800;">3. 模拟触发合规风控边界条件：</div>
+                <div style="font-size:13px;font-weight:600;">3. 模拟触发合规风控边界条件：</div>
                 <div class="vc-check-row" style="margin-bottom:0;">
                   <label class="vc-check-chip"><input type="checkbox" id="vc-chk-overdue" checked /> 生效时间超期（前7后15）</label>
                   <label class="vc-check-chip"><input type="checkbox" id="vc-chk-unsigned" /> 采购单暂未签署合同</label>
@@ -574,7 +516,7 @@
               </div>
 
               <div>
-                <div style="font-size:12.5px;font-weight:800;margin-bottom:8px;">系统实时合规校验与流转反馈（示例剧集：《长安旧事》 KIS-20260812）：</div>
+                <div style="font-size:13px;font-weight:600;margin-bottom:8px;">系统实时合规校验与流转反馈（示例剧集：《长安旧事》 KIS-20260812）：</div>
                 <div id="vc-rights-output" class="vc-alert-box"></div>
               </div>
             </div>
@@ -608,7 +550,7 @@
         <!-- Interactive Episode Adjustment Sandbox -->
         <div class="vc-panel vc-reveal">
           <div class="vc-panel-head">
-            <span class="vc-panel-title">⚖️ 金额铁律与剧集 Diff 沙盘（切换业务类型观察金额校验与状态颜色标记）</span>
+            <span class="vc-panel-title">金额铁律与剧集 Diff 沙盘（切换业务类型查看校验规则与状态标记）</span>
             <div class="vc-btn-group">
               <button type="button" class="vc-btn is-active" data-adj-mode="swap">不变类（换剧/缩端）</button>
               <button type="button" class="vc-btn" data-adj-mode="reduce">调减类（风险删剧）</button>
@@ -686,7 +628,7 @@
 
         <div class="vc-panel vc-reveal">
           <div class="vc-panel-head">
-            <span class="vc-panel-title">🎬 自制剧 7 节点串联工作台（点击节点查看跨系统归属与流转规则）</span>
+            <span class="vc-panel-title">自制剧 7 节点串联工作台（点击节点查看跨系统归属与流转规则）</span>
             <span class="vc-tag vc-tag--green">年省 20 人天</span>
           </div>
           <div class="vc-panel-body">
@@ -731,7 +673,7 @@
 
         <div class="vc-panel vc-reveal">
           <div class="vc-panel-head">
-            <span class="vc-panel-title">🗄️ Oracle 11g → MySQL 8.4.10 MGR 四阶段共存切换拓扑（点击切换阶段）</span>
+            <span class="vc-panel-title">Oracle 11g → MySQL 8.4.10 MGR 四阶段切换拓扑</span>
             <div class="vc-btn-group">
               <button type="button" class="vc-btn is-active" data-db-stage="s1">Stage 1 影子验证</button>
               <button type="button" class="vc-btn" data-db-stage="s2">Stage 2 灰度切换</button>
@@ -799,14 +741,9 @@
         </div>
 
         <div class="vc-ending vc-reveal">
-          <div class="vc-ticket-badge">
-            <span>🎟️ SOHU VIDEO · ADMIT ONE</span>
-            <span>|</span>
-            <span>2010–2026 REMASTERED EDITION</span>
-          </div>
-          <h2>FIN · STREAMING READY</h2>
+          <h2>感谢阅读</h2>
           <p style="max-width:560px;margin:12px auto 0;font-size:14.5px;color:var(--vc-ink-sub);">
-            搜狐视频版权系统三期重构案例呈现完毕。点击下方切换浏览「搜狐差旅系统（苹果液态玻璃风格）」或其他代表作品。
+            搜狐视频版权系统三期重构案例到这里结束。可以继续查看搜狐差旅系统重构或其他项目。
           </p>
         </div>
       </section>
@@ -814,11 +751,11 @@
 
     <nav class="detail-pager" aria-label="前后项目切换">
       <a href="sohu-travel.html" class="pager-card glass-surface glass-interactive">
-        <span class="pager-kicker">← 上一个项目</span>
-        <span class="pager-name">搜狐差旅系统 · 数智化重构（Liquid Glass）</span>
+        <span class="pager-kicker">上一个项目</span>
+        <span class="pager-name">搜狐差旅系统重构</span>
       </a>
       <a href="jingyi-academy.html" class="pager-card pager-card--next glass-surface glass-interactive">
-        <span class="pager-kicker">下一个项目 →</span>
+        <span class="pager-kicker">下一个项目</span>
         <span class="pager-name">鲸益学堂 · 数字化教学平台</span>
       </a>
     </nav>
@@ -846,11 +783,11 @@
 
   <footer class="site-footer">
     <span>© 2026 B2light · Product Manager Portfolio</span>
-    <span><a href="../index.html" style="text-decoration: underline;">返回个人主页概览 →</a></span>
+    <span><a href="../index.html" style="text-decoration: underline;">返回首页</a></span>
   </footer>
 
-  <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">↑ 回到顶部</button>
+  <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">回到顶部</button>
   <script src="../scripts/detail.js"></script>
-  <script src="../scripts/sohu-copyright.js?v=20261217c"></script>
+  <script src="../scripts/sohu-copyright.js?v=20261222b"></script>
 </body>
 </html>

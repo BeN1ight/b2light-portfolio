@@ -24,7 +24,7 @@
 
   --st-ink: #1d1d1f;
   --st-ink-sub: #3a3f4b;
-  --st-ink-muted: #64748b;
+  --st-ink-muted: #525d6d;
   --st-accent: #0891b2;
   --st-accent-2: #0284c7;
   --st-accent-soft: rgba(8, 145, 178, 0.12);
@@ -60,7 +60,7 @@ html[data-theme="dark"] {
 
   --st-ink: #f5f5f7;
   --st-ink-sub: #cbd5e1;
-  --st-ink-muted: #94a3b8;
+  --st-ink-muted: #a6b2c2;
   --st-accent: #22d3ee;
   --st-accent-2: #38bdf8;
   --st-accent-soft: rgba(34, 211, 238, 0.15);
@@ -122,8 +122,6 @@ html[data-theme="dark"] {
 .st-glass {
   position: relative;
   background-color: var(--st-glass-bg);
-  -webkit-backdrop-filter: blur(28px) saturate(195%);
-  backdrop-filter: blur(28px) saturate(195%);
   border: 1px solid var(--st-glass-border);
   box-shadow:
     inset 0 1px 0 var(--st-glass-specular),
@@ -222,7 +220,7 @@ html[data-theme="dark"] {
   gap: 8px;
   padding: 5px 10px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--st-ink-muted);
   text-decoration: none;
@@ -277,13 +275,13 @@ html.st-js .st-reveal.is-visible {
    00 / Floating Apple Liquid Glass Hero Card
    ========================================================================== */
 .st-hero {
-  padding: 96px 0 24px;
+  padding: 80px 0 20px;
 }
 
 .st-hero-card {
   position: relative;
   border-radius: 32px;
-  padding: clamp(28px, 4.4vw, 52px);
+  padding: clamp(24px, 3vw, 36px);
   background-color: var(--st-glass-bg);
   background-image: var(--st-hero-halo);
   -webkit-backdrop-filter: blur(32px) saturate(200%);
@@ -296,18 +294,11 @@ html.st-js .st-reveal.is-visible {
 }
 
 .st-hero-flight-bg {
-  position: absolute !important;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.72;
-  z-index: 0 !important;
+  display: none;
 }
 
 .st-flight-arc {
   stroke-dasharray: 8 8;
-  animation: stFlightDash 24s linear infinite;
 }
 
 @keyframes stFlightDash {
@@ -327,39 +318,34 @@ html.st-js .st-reveal.is-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: var(--st-accent-soft);
-  border: 1px solid var(--st-glass-border);
-  box-shadow: inset 0 1px 0 var(--st-glass-specular);
+  border: 1px solid var(--st-glass-border-outer);
   color: var(--st-accent);
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  margin-bottom: 18px;
+  font-weight: 500;
+  margin-bottom: 14px;
 }
 
 .st-hero-title {
   margin: 0;
-  font-size: clamp(32px, 4.4vw, 52px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.14;
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
   color: var(--st-ink);
 }
 
 .st-hero-title-accent {
-  background: linear-gradient(95deg, var(--st-accent) 0%, var(--st-accent-2) 56%, var(--st-emerald) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--st-accent);
 }
 
 .st-hero-lead {
-  margin: 18px 0 0;
-  font-size: clamp(15px, 1.35vw, 17px);
-  line-height: 1.74;
+  margin: 14px 0 0;
+  font-size: clamp(14.5px, 1.25vw, 16px);
+  line-height: 1.68;
   color: var(--st-ink-sub);
   max-width: 580px;
 }
@@ -368,13 +354,13 @@ html.st-js .st-reveal.is-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 22px;
+  margin-top: 16px;
 }
 
 .st-hero-pill {
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   background: var(--st-glass-pill);
   border: 1px solid var(--st-glass-border);
@@ -392,9 +378,9 @@ html.st-js .st-reveal.is-visible {
 .st-hero-meta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 22px;
-  padding-top: 16px;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 12px;
   border-top: 1px solid var(--st-line);
   font-size: 12.5px;
   color: var(--st-ink-muted);
@@ -426,11 +412,8 @@ html.st-js .st-reveal.is-visible {
     0 0 0 1px var(--st-glass-border-outer),
     var(--st-glass-shadow);
   overflow: hidden;
-  -webkit-backdrop-filter: blur(26px) saturate(190%);
-  backdrop-filter: blur(26px) saturate(190%);
   transition: transform 0.32s var(--ease-apple);
   will-change: transform;
-  animation: stFloatSlow 6s ease-in-out infinite;
 }
 
 @keyframes stFloatSlow {
@@ -445,7 +428,7 @@ html.st-js .st-reveal.is-visible {
   padding: 10px 14px;
   background: var(--st-glass-subtle);
   border-bottom: 1px solid var(--st-glass-border-outer);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--st-ink-sub);
 }
@@ -493,7 +476,7 @@ html.st-js .st-reveal.is-visible {
 .st-mini-sub {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--st-accent);
   font-weight: 600;
 }
@@ -502,7 +485,7 @@ html.st-js .st-reveal.is-visible {
   flex: 1;
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--st-ink-muted);
   border-bottom: 1px dashed var(--st-accent);
   padding-bottom: 4px;
@@ -520,7 +503,7 @@ html.st-js .st-reveal.is-visible {
   background: var(--st-glass-subtle);
   border: 1px solid var(--st-glass-border);
   box-shadow: inset 0 1px 0 var(--st-glass-specular);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--st-ink-sub);
 }
 
@@ -540,23 +523,19 @@ html.st-js .st-reveal.is-visible {
   border-radius: 18px;
   background: var(--st-glass-elevated);
   border: 1px solid var(--st-glass-border);
-  -webkit-backdrop-filter: blur(24px) saturate(195%);
-  backdrop-filter: blur(24px) saturate(195%);
   box-shadow: inset 0 1px 0 var(--st-glass-specular), 0 16px 36px rgba(15, 23, 42, 0.16);
   font-size: 12px;
   color: var(--st-ink);
   display: flex;
   align-items: center;
   gap: 10px;
-  animation: stFloatSlow 5s ease-in-out -2s infinite;
 }
 
 .st-pulse-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--st-emerald);
-  box-shadow: 0 0 0 4px var(--st-emerald-soft);
   flex-shrink: 0;
 }
 
@@ -564,7 +543,7 @@ html.st-js .st-reveal.is-visible {
 .st-hero-kpis {
   position: relative;
   z-index: 2;
-  margin-top: 28px;
+  margin-top: 20px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
@@ -575,8 +554,6 @@ html.st-js .st-reveal.is-visible {
   border-radius: 20px;
   background: var(--st-glass-subtle);
   border: 1px solid var(--st-glass-border);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
   box-shadow: inset 0 1px 0 var(--st-glass-specular), 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
@@ -584,7 +561,7 @@ html.st-js .st-reveal.is-visible {
   display: block;
   font-family: var(--font-mono);
   font-size: clamp(26px, 3vw, 34px);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--st-accent);
   line-height: 1.1;
 }
@@ -618,10 +595,10 @@ html.st-js .st-reveal.is-visible {
 
 .st-display-en {
   margin: 0;
-  font-size: clamp(30px, 4.2vw, 48px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.24;
   color: var(--st-ink);
 }
 
@@ -682,9 +659,7 @@ html.st-js .st-reveal.is-visible {
 }
 
 .st-subbar-en {
-  font-size: 13px;
-  color: var(--st-ink-muted);
-  white-space: nowrap;
+  display: none;
 }
 
 .st-subbar-line {
@@ -712,8 +687,6 @@ html.st-js .st-reveal.is-visible {
   border-radius: 24px;
   padding: 24px;
   background-color: var(--st-glass-bg);
-  -webkit-backdrop-filter: blur(28px) saturate(195%);
-  backdrop-filter: blur(28px) saturate(195%);
   border: 1px solid var(--st-glass-border);
   box-shadow:
     inset 0 1px 0 var(--st-glass-specular),
@@ -765,8 +738,6 @@ html.st-js .st-reveal.is-visible {
   padding: 22px;
   border-radius: 24px;
   background-color: var(--st-glass-bg);
-  -webkit-backdrop-filter: blur(28px) saturate(195%);
-  backdrop-filter: blur(28px) saturate(195%);
   border: 1px solid var(--st-glass-border);
   box-shadow:
     inset 0 1px 0 var(--st-glass-specular),
@@ -777,7 +748,7 @@ html.st-js .st-reveal.is-visible {
 .st-big-stat-val {
   font-family: var(--font-mono);
   font-size: clamp(28px, 3.2vw, 38px);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--st-ink);
   letter-spacing: -0.02em;
 }
@@ -854,8 +825,6 @@ html.st-js .st-reveal.is-visible {
   border-radius: 24px;
   border: 1px solid var(--st-glass-border);
   background: var(--st-glass-bg);
-  -webkit-backdrop-filter: blur(28px) saturate(195%);
-  backdrop-filter: blur(28px) saturate(195%);
   box-shadow:
     inset 0 1px 0 var(--st-glass-specular),
     0 0 0 1px var(--st-glass-border-outer),
@@ -934,8 +903,6 @@ html.st-js .st-reveal.is-visible {
   padding: 18px;
   border-radius: 22px;
   background: var(--st-glass-bg);
-  -webkit-backdrop-filter: blur(26px) saturate(190%);
-  backdrop-filter: blur(26px) saturate(190%);
   border: 1px solid var(--st-glass-border);
   box-shadow:
     inset 0 1px 0 var(--st-glass-specular),
@@ -963,7 +930,7 @@ html.st-js .st-reveal.is-visible {
   display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   background: var(--st-accent-soft);
   color: var(--st-accent);
@@ -975,8 +942,6 @@ html.st-js .st-reveal.is-visible {
   padding: 24px;
   border-radius: 28px;
   background: var(--st-glass-bg);
-  -webkit-backdrop-filter: blur(28px) saturate(195%);
-  backdrop-filter: blur(28px) saturate(195%);
   border: 1px solid var(--st-glass-border);
   box-shadow:
     inset 0 1px 0 var(--st-glass-specular),
@@ -1007,7 +972,7 @@ html.st-js .st-reveal.is-visible {
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s var(--ease-apple);
+  transition: background-color 0.25s var(--ease-apple), border-color 0.25s var(--ease-apple), color 0.25s var(--ease-apple), transform 0.25s var(--ease-apple);
 }
 
 .st-tab-btn:hover {
@@ -1034,7 +999,7 @@ html.st-js .st-reveal.is-visible {
   border: 1px solid var(--st-glass-border);
   background: var(--st-glass-subtle);
   cursor: pointer;
-  transition: all 0.25s var(--ease-apple);
+  transition: background-color 0.25s var(--ease-apple), border-color 0.25s var(--ease-apple), color 0.25s var(--ease-apple), transform 0.25s var(--ease-apple);
 }
 
 .st-arch-layer.is-selected {
@@ -1059,7 +1024,7 @@ html.st-js .st-reveal.is-visible {
 
 .st-arch-layer-code {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--st-accent);
 }
 
@@ -1100,8 +1065,6 @@ html.st-js .st-reveal.is-visible {
   border-radius: 26px;
   border: 1px solid var(--st-glass-border);
   background: var(--st-glass-bg);
-  -webkit-backdrop-filter: blur(28px) saturate(195%);
-  backdrop-filter: blur(28px) saturate(195%);
   box-shadow:
     inset 0 1px 0 var(--st-glass-specular),
     0 0 0 1px var(--st-glass-border-outer),
@@ -1166,8 +1129,6 @@ html.st-js .st-reveal.is-visible {
   padding: 20px;
   border-radius: 22px;
   background: var(--st-glass-bg);
-  -webkit-backdrop-filter: blur(26px) saturate(190%);
-  backdrop-filter: blur(26px) saturate(190%);
   border: 1px solid var(--st-glass-border);
   box-shadow:
     inset 0 1px 0 var(--st-glass-specular),
@@ -1193,7 +1154,7 @@ html.st-js .st-reveal.is-visible {
   padding: 3px 10px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   width: fit-content;
 }
@@ -1231,8 +1192,6 @@ html.st-js .st-reveal.is-visible {
   font-weight: 700;
   line-height: 1.45;
   text-wrap: balance;
-  -webkit-backdrop-filter: blur(22px) saturate(190%);
-  backdrop-filter: blur(22px) saturate(190%);
 }
 
 .st-circle-node--problem {
@@ -1302,7 +1261,7 @@ html.st-js .st-reveal.is-visible {
   gap: 4px;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -1368,7 +1327,7 @@ html.st-js .st-reveal.is-visible {
   font-size: 12.5px;
   line-height: 1.48;
   cursor: pointer;
-  transition: all 0.22s var(--ease-apple);
+  transition: background-color 0.22s var(--ease-apple), border-color 0.22s var(--ease-apple), color 0.22s var(--ease-apple), transform 0.22s var(--ease-apple);
 }
 
 .st-ai-prompt-btn:hover,
@@ -1418,7 +1377,7 @@ html.st-js .st-reveal.is-visible {
   margin-top: 8px;
   padding-top: 8px;
   border-top: 1px dashed var(--st-line);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--st-ink-muted);
 }
 
@@ -1429,7 +1388,6 @@ html.st-js .st-reveal.is-visible {
   background: var(--st-accent);
   vertical-align: text-bottom;
   margin-left: 3px;
-  animation: stBlink 0.9s steps(2) infinite;
 }
 
 @keyframes stBlink {
@@ -1444,8 +1402,6 @@ html.st-js .st-reveal.is-visible {
   border-radius: 22px;
   border: 1px solid var(--st-glass-border);
   background: var(--st-glass-bg);
-  -webkit-backdrop-filter: blur(26px) saturate(190%);
-  backdrop-filter: blur(26px) saturate(190%);
   box-shadow: inset 0 1px 0 var(--st-glass-specular), var(--st-glass-shadow);
   display: flex;
   align-items: center;
@@ -1467,7 +1423,7 @@ html.st-js .st-reveal.is-visible {
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--st-accent);
 }
@@ -1492,7 +1448,7 @@ html.st-js .st-reveal.is-visible {
   border: 1px solid var(--st-glass-border);
   box-shadow: inset 0 1px 0 var(--st-glass-specular);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--st-ink-sub);
 }
 
@@ -1556,8 +1512,6 @@ html.st-js .st-reveal.is-visible {
   border-radius: 24px;
   overflow: hidden;
   background: var(--st-glass-bg);
-  -webkit-backdrop-filter: blur(28px) saturate(195%);
-  backdrop-filter: blur(28px) saturate(195%);
   border: 1px solid var(--st-glass-border);
   box-shadow:
     inset 0 1px 0 var(--st-glass-specular),
@@ -1621,7 +1575,7 @@ html.st-js .st-reveal.is-visible {
   padding: 34px 14px 10px;
   background: linear-gradient(to top, rgba(6, 19, 34, 0.85), rgba(6, 19, 34, 0));
   color: #f1f5f9;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   text-align: center;
   pointer-events: none;
@@ -1639,12 +1593,10 @@ html.st-js .st-reveal.is-visible {
   padding: 4px 10px;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.68);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.24);
   color: #f8fafc;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   pointer-events: none;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -1701,13 +1653,10 @@ html.st-js .st-reveal.is-visible {
 
 .st-thanks-title {
   margin: 0;
-  font-size: clamp(40px, 6.5vw, 76px);
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  background: linear-gradient(90deg, var(--st-accent) 0%, var(--st-accent-2) 50%, var(--st-emerald) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--st-ink);
 }
 
 /* ==========================================================================
@@ -1768,6 +1717,22 @@ html.st-js .st-reveal.is-visible {
   .st-figma-grid--3 {
     grid-template-columns: 1fr;
   }
+  .st-subbar {
+    gap: 10px;
+  }
+  .st-subbar-title {
+    white-space: normal;
+    min-width: 0;
+    font-size: 16.5px;
+    line-height: 1.38;
+  }
+  .st-subbar-line {
+    display: none;
+  }
+  .st-subbar-num {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
   .st-subbar-en {
     display: none;
   }
@@ -1786,5 +1751,114 @@ html.st-js .st-reveal.is-visible {
   }
   .st-reveal {
     transition: none !important;
+  }
+}
+
+/* Real Figma UI Showcase inside Hero */
+.st-hero-shot-stack {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+.st-hero-shot-card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--st-glass-border-outer);
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+  cursor: zoom-in;
+  transition: transform 0.24s var(--ease-apple);
+}
+.st-hero-shot-card:hover {
+  transform: translateY(-2px);
+}
+.st-hero-shot-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+  object-position: center;
+  background: #ffffff;
+}
+.st-hero-shot-cap {
+  padding: 8px 14px;
+  font-size: 12px;
+  background: var(--st-glass-elevated);
+  color: var(--st-ink-sub);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--st-glass-border-outer);
+}
+/* Ensure readable paragraph floor */
+.st-page p,
+.st-page li {
+  font-size: max(14px, 1em);
+}
+.st-page .st-kpi-note,
+.st-page .st-hero-shot-cap,
+.st-page .st-plate-caption span,
+.st-page .st-hero-meta-row,
+.st-page .st-chip {
+  font-size: 12px;
+}
+.st-page .st-plate-caption strong {
+  font-size: 14px;
+}
+
+/* AI Matrix Pillars & Flow Steps (zero backdrop-filter, readable light/dark) */
+.st-ai-pillar-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.st-ai-pillar-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--st-ink);
+}
+
+.st-ai-pillar-head .st-chip {
+  flex-shrink: 0;
+}
+
+.st-ai-feature-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.st-ai-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--st-border);
+}
+
+.st-ai-step {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--st-card-subtle);
+  border: 1px solid var(--st-border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--st-ink-sub);
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .st-ai-flow-steps {
+    grid-template-columns: 1fr;
+  }
+  .st-ai-step {
+    text-align: left;
   }
 }

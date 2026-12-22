@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-Hans" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,20 +7,22 @@
   <meta name="description" content="早期工业设计竞赛与汽车板绘综合档案馆，收录 16 幅完整展板及板绘全图，并关联两部关于用户转化漏斗与动机模型的 MG 动画研究影片。" />
   <link rel="icon" type="image/jpeg" href="../assets/logo-avatar.jpg" />
   <link rel="apple-touch-icon" href="../assets/logo-avatar.jpg" />
-  <link rel="stylesheet" href="../styles/index.css" />
-  <link rel="stylesheet" href="../styles/detail.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles/index.css?v=20261222a" />
+  <link rel="stylesheet" href="../styles/detail.css?v=20261222a" />
 </head>
 <body>
-  <div class="ambient-backdrop" aria-hidden="true">
-    <div class="ambient-orb ambient-orb--one"></div>
-    <div class="ambient-orb ambient-orb--two"></div>
-    <div class="ambient-orb ambient-orb--three"></div>
-  </div>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
 
   <header class="detail-nav-shell">
     <nav id="detail-glass-nav" class="detail-nav glass-surface" aria-label="详情页导航">
       <div class="detail-breadcrumbs">
-        <a href="../index.html" class="crumb-pill">← 返回首页</a><a href="other-works.html" class="crumb-pill">← 工业设计与动效归档</a><span class="crumb-current">工业设计作品集（展板与汽车板绘）</span>
+        <a href="../index.html" class="crumb-pill">返回首页</a><a href="other-works.html" class="crumb-pill">← 工业设计与动效归档</a><span class="crumb-current">工业设计作品集（展板与汽车板绘）</span>
       </div>
       <div class="nav-actions">
         <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换浅色银白与深空钛金属主题" title="切换外观主题">◐</button>
@@ -41,15 +43,15 @@
       <p class="detail-subtitle">早期工业设计竞赛与汽车板绘综合档案馆，收录 16 幅完整展板及板绘全图，并关联两部关于用户转化漏斗与动机模型的 MG 动画研究影片。</p>
       <div class="detail-highlights-grid">
         <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 01</span>
+          <span class="detail-highlight-idx">要点 01</span>
           补齐所有历史竞赛与课程项目的高分辨率展板原档（已全部升级为高清本地 WebP）。
         </div>
         <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 02</span>
+          <span class="detail-highlight-idx">要点 02</span>
           内含智能农业、智能穿戴外骨骼及特种救援工具等多元化前期设计尝试。
         </div>
         <div class="detail-highlight-card">
-          <span class="detail-highlight-idx">HIGHLIGHT 03</span>
+          <span class="detail-highlight-idx">要点 03</span>
           配合动态图形视频展示早期对“用户动机与转化漏斗”产品思维模型的探索萌芽。
         </div>
       </div>
@@ -145,11 +147,11 @@
     </dialog>
     <nav class="detail-pager" aria-label="前后项目切换">
       <a href="illustrations.html" class="pager-card glass-surface glass-interactive">
-        <span class="pager-kicker">← 上一个项目</span>
+        <span class="pager-kicker">上一个项目</span>
         <span class="pager-name">插画与手绘设计</span>
       </a>
       <a href="jingyi-academy.html" class="pager-card pager-card--next glass-surface glass-interactive">
-        <span class="pager-kicker">下一个项目 →</span>
+        <span class="pager-kicker">下一个项目</span>
         <span class="pager-name">鲸益学堂 · 数字化教学平台</span>
       </a>
     </nav>
@@ -157,10 +159,10 @@
 
   <footer class="site-footer">
     <span>© 2026 B2light · Product Manager Portfolio</span>
-    <span><a href="../index.html" style="text-decoration: underline;">返回个人主页概览 →</a></span>
+    <span><a href="../index.html" style="text-decoration: underline;">返回首页</a></span>
   </footer>
 
-  <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">↑ 回到顶部</button>
+  <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">回到顶部</button>
   <script src="../scripts/detail.js"></script>
 </body>
 </html>
