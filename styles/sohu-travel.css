@@ -1993,30 +1993,7 @@ html.st-js .st-reveal.is-visible {
   color: var(--st-ink-sub);
   white-space: nowrap;
 }
-.st-sec-head-right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.st-vector-emblem {
-  width: 78px;
-  height: 64px;
-  border-radius: 14px;
-  background: var(--st-accent-soft);
-  border: 1px solid var(--st-line);
-  color: var(--st-accent);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.st-vector-emblem svg {
-  width: 60px;
-  height: 48px;
-}
 @media (max-width: 720px) {
-  .st-vector-emblem {
-    display: none;
-  }
   .st-route-tag {
     font-size: 12px;
     white-space: normal;

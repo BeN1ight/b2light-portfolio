@@ -500,30 +500,6 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
   white-space: nowrap;
 }
 
-/* Chapter Vector Artwork Emblem */
-.vc-sec-head-right {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.vc-vector-emblem {
-  width: 82px;
-  height: 66px;
-  border-radius: 14px;
-  background: var(--vc-gold-soft);
-  border: 1px solid var(--vc-border);
-  color: var(--vc-gold);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.vc-vector-emblem svg {
-  width: 66px;
-  height: 54px;
-}
-
 /* Ending Cinema Ticket & Laurel Accent */
 .vc-ticket-badge {
   display: inline-flex;
@@ -1159,9 +1135,6 @@ html:not([data-theme="dark"]) .vc-ending h2 {
   }
   .vc-hero-title-gold {
     font-size: 0.92em;
-  }
-  .vc-vector-emblem {
-    display: none;
   }
   .vc-domain-grid,
   .vc-grid-4,
