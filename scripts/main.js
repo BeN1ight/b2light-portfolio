@@ -798,7 +798,7 @@ function renderProjects(filter = "software") {
       const hudText = proj.tags.slice(0, 2).join(" · ");
 
       return `
-        <article class="project-card glass-surface glass-interactive reveal-item is-visible${((filter === "software" && (idx < 2 || idx >= 5)) || (filter === "hardware" && idx < 2) || filter === "visual" || (filter === "all" && idx < 2)) ? " is-wide" : ""}" data-project-id="${proj.id}" style="--reveal-delay: ${idx * 40}ms;" tabindex="0" role="article">
+        <article class="project-card glass-surface glass-interactive reveal-item is-visible" data-project-id="${proj.id}" style="--reveal-delay: ${idx * 40}ms;" tabindex="0" role="article">
           <div class="project-media-wrap">
             ${renderProjectArtworkSVG(proj)}
             ${thumbImg}

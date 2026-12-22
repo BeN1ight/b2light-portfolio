@@ -18,10 +18,52 @@
   />
   <link rel="stylesheet" href="../styles/index.css?v=20261222a" />
   <link rel="stylesheet" href="../styles/detail.css?v=20261222a" />
-  <link rel="stylesheet" href="../styles/sohu-travel.css?v=20261222e" />
+  <link rel="stylesheet" href="../styles/sohu-travel.css?v=20261222f" />
 </head>
 <body class="detail-fullscreen-gallery st-page">
-  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--one"></div>
+    <div class="ambient-orb ambient-orb--two"></div>
+    <div class="ambient-orb ambient-orb--three"></div>
+  </div>
+
+  <!-- Full-Viewport Aviation Route, Waypoint & Longitude Grid Backdrop -->
+  <div class="st-travel-bg" aria-hidden="true">
+    <svg viewBox="0 0 1600 960" fill="none" preserveAspectRatio="xMidYMid slice">
+      <!-- Great-Circle Flight Arcs -->
+      <path d="M-60 660 C 260 320, 620 200, 1080 260 C 1320 290, 1480 210, 1680 120" stroke="currentColor" stroke-width="1.3" stroke-dasharray="10 8" />
+      <path d="M-40 310 C 340 480, 740 580, 1180 420 C 1380 350, 1520 420, 1680 510" stroke="currentColor" stroke-width="1.0" stroke-opacity="0.65" stroke-dasharray="6 10" />
+      <path d="M180 940 C 440 620, 820 520, 1260 720 C 1420 790, 1540 760, 1660 700" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" stroke-dasharray="16 8 4 8" />
+      <!-- Globe / Radar Concentric Rings -->
+      <circle cx="1320" cy="210" r="190" stroke="currentColor" stroke-width="0.9" stroke-dasharray="28 14" />
+      <circle cx="1320" cy="210" r="290" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.5" />
+      <circle cx="220" cy="760" r="210" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" stroke-dasharray="36 16 6 16" />
+      <!-- Airport Waypoint Nodes -->
+      <g fill="currentColor">
+        <circle cx="380" cy="368" r="4.5" /><circle cx="1080" cy="260" r="5" />
+        <circle cx="780" cy="500" r="4" /><circle cx="1260" cy="720" r="4" />
+      </g>
+      <g stroke="currentColor" stroke-width="1.1" stroke-opacity="0.65">
+        <circle cx="380" cy="368" r="13" /><circle cx="1080" cy="260" r="16" />
+        <circle cx="780" cy="500" r="12" /><circle cx="1260" cy="720" r="12" />
+      </g>
+      <!-- Minimalist Airplane Silhouettes Along Arcs -->
+      <g transform="translate(740,222) rotate(-7) scale(0.95)" fill="currentColor" fill-opacity="0.78">
+        <path d="M-18 0 L-4 -3 L6 -18 L11 -18 L4 -3 L16 -2 L21 -8 L24 -8 L21 0 L24 8 L21 8 L16 2 L4 3 L11 18 L6 18 L-4 3 L-18 0 Z" />
+      </g>
+      <g transform="translate(1158,428) rotate(22) scale(0.68)" fill="currentColor" fill-opacity="0.6">
+        <path d="M-18 0 L-4 -3 L6 -18 L11 -18 L4 -3 L16 -2 L21 -8 L24 -8 L21 0 L24 8 L21 8 L16 2 L4 3 L11 18 L6 18 L-4 3 L-18 0 Z" />
+      </g>
+      <!-- Fine Meridian / Coordinate Hairlines -->
+      <line x1="0" y1="140" x2="1600" y2="140" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.35" />
+      <line x1="0" y1="820" x2="1600" y2="820" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.35" />
+      <g stroke="currentColor" stroke-width="0.8" stroke-opacity="0.4">
+        <line x1="40" y1="220" x2="58" y2="220" /><line x1="40" y1="300" x2="50" y2="300" />
+        <line x1="40" y1="380" x2="58" y2="380" /><line x1="1542" y1="540" x2="1560" y2="540" />
+        <line x1="1550" y1="620" x2="1560" y2="620" /><line x1="1542" y1="700" x2="1560" y2="700" />
+      </g>
+    </svg>
+  </div>
 
   <!-- Floating Apple Liquid Glass Navigation -->
   <header class="detail-nav-shell">
@@ -64,10 +106,15 @@
           <svg class="st-hero-flight-bg" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <circle cx="1020" cy="120" r="240" fill="var(--st-accent)" fill-opacity="0.1" />
             <circle cx="160" cy="520" r="220" fill="var(--st-accent-2)" fill-opacity="0.1" />
-            <path class="st-flight-arc" d="M-40 500 C 240 360, 500 150, 1020 110" stroke="var(--st-accent-2)" stroke-opacity="0.28" stroke-width="2" />
-            <path class="st-flight-arc" d="M120 590 C 440 430, 780 320, 1240 190" stroke="var(--st-accent)" stroke-opacity="0.22" stroke-width="1.5" />
+            <path class="st-flight-arc" d="M-40 500 C 240 360, 500 150, 1020 110" stroke="var(--st-accent-2)" stroke-opacity="0.36" stroke-width="2" />
+            <path class="st-flight-arc" d="M120 590 C 440 430, 780 320, 1240 190" stroke="var(--st-accent)" stroke-opacity="0.28" stroke-width="1.6" />
             <circle cx="745" cy="162" r="5" fill="var(--st-accent)" />
-            <circle cx="745" cy="162" r="14" stroke="var(--st-accent)" stroke-opacity="0.32" stroke-width="1.5" />
+            <circle cx="745" cy="162" r="14" stroke="var(--st-accent)" stroke-opacity="0.36" stroke-width="1.5" />
+            <circle cx="1020" cy="110" r="5" fill="var(--st-accent-2)" />
+            <circle cx="1020" cy="110" r="16" stroke="var(--st-accent-2)" stroke-opacity="0.32" stroke-width="1.3" />
+            <g transform="translate(888,128) rotate(-14) scale(0.95)" fill="var(--st-accent)" fill-opacity="0.5">
+              <path d="M-16 0 L-3 -2.5 L5 -15 L9.5 -15 L3.5 -2.5 L14 -1.5 L18 -6.5 L20.5 -6.5 L18 0 L20.5 6.5 L18 6.5 L14 1.5 L3.5 2.5 L9.5 15 L5 15 L-3 2.5 L-16 0 Z" />
+            </g>
           </svg>
 
           <div class="st-hero-grid">
@@ -93,6 +140,23 @@
 
             <div class="st-hero-stage st-reveal is-visible" id="st-hero-stage">
               <div class="st-hero-shot-stack">
+                <div class="st-hero-route-strip" aria-label="差旅实时航路示意">
+                  <div class="st-route-stop">
+                    <span class="st-route-code">PEK</span>
+                    <span class="st-route-city">北京</span>
+                  </div>
+                  <div class="st-route-mid">
+                    <span class="st-route-line"></span>
+                    <svg class="st-route-plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+                    </svg>
+                    <span class="st-route-tag">国内日常 · 自动路由 / 预算预占</span>
+                  </div>
+                  <div class="st-route-stop" style="text-align:right;">
+                    <span class="st-route-code">SHA</span>
+                    <span class="st-route-city">上海</span>
+                  </div>
+                </div>
                 <div class="st-hero-shot-card" onclick="document.querySelector('#st-daily .st-figma-plate')?.click()">
                   <img src="../assets/projects/sohu-travel/ui-daily-pc.png" alt="搜狐差旅 PC 端统一工作台真实界面" width="1200" height="720" loading="eager" />
                   <div class="st-hero-shot-cap">
@@ -147,9 +211,20 @@
             <span class="st-cn-tag">关于差旅系统</span>
             <h2 class="st-display-en">背景、体量与 SaaS 选型</h2>
           </div>
-          <p class="st-chapter-summary">
-            作为集团级费用与出行中枢，差旅系统连接员工出行体验、ES 服务效率与财务预算合规。随着业务规模扩大与数电票政策落地，系统进入深度重构周期。
-          </p>
+          <div class="st-sec-head-right">
+            <p class="st-chapter-summary">
+              作为集团级费用与出行中枢，差旅系统连接员工出行体验、ES 服务效率与财务预算合规。随着业务规模扩大与数电票政策落地，系统进入深度重构周期。
+            </p>
+            <div class="st-vector-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 52" fill="none">
+                <circle cx="32" cy="26" r="18" stroke="currentColor" stroke-width="1.6" />
+                <ellipse cx="32" cy="26" rx="8" ry="18" stroke="currentColor" stroke-width="1.2" />
+                <path d="M15 26 H49 M17 17 H47 M17 35 H47" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.7" />
+                <path d="M10 38 C 22 14, 42 10, 56 16" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" />
+                <circle cx="55" cy="16" r="2.6" fill="currentColor" />
+              </svg>
+            </div>
+          </div>
         </div>
 
         <div class="st-subbar st-reveal">
@@ -175,7 +250,7 @@
           </article>
 
           <article class="st-card">
-            <h3 style="margin:0 0 12px;font-size:18px;">重构前的四大核心系统瓶颈</h3>
+            <h3 style="margin:0 0 12px;font-size:18px;">重构前的三大核心系统瓶颈</h3>
             <div style="display:grid;gap:10px;font-size:13.5px;color:var(--st-ink-sub);">
               <div style="padding:10px 12px;border-radius:12px;background:var(--st-card-subtle);border:1px solid var(--st-border);">
                 <strong style="color:var(--st-danger);">01. 入口割裂与流程阻塞：</strong>国内外申请入口分离，紧急出差只能线下邮件审批后再人工改单；当第三方未返回参考预算时，提交按钮直接锁死。
@@ -686,9 +761,20 @@
             <span class="st-cn-tag">核心实战一 · 日常差旅重构</span>
             <h2 class="st-display-en">日常差旅流程重构</h2>
           </div>
-          <p class="st-chapter-summary">
-            历时半年完成 497.5 人天全量交付：统一入口、合并变更超标流、放行待确认预算与按人重构审批页，上线后日常运维量锐减 80%。
-          </p>
+          <div class="st-sec-head-right">
+            <p class="st-chapter-summary">
+              历时半年完成 497.5 人天全量交付：统一入口、合并变更超标流、放行待确认预算与按人重构审批页，上线后日常运维量锐减 80%。
+            </p>
+            <div class="st-vector-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 52" fill="none">
+                <path d="M10 34 C 22 18, 42 18, 54 14" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="10" cy="34" r="3.5" stroke="currentColor" stroke-width="1.5" />
+                <circle cx="54" cy="14" r="3.5" fill="currentColor" />
+                <path d="M22 25 L31 22 L34 11 L37 11 L35 21 L43 19 L46 15 L48 15 L46 21 L48 26 L46 26 L43 23 L35 24 L37 33 L34 33 L31 25 L22 25 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.2" />
+                <path d="M8 42 H56" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.5" />
+              </svg>
+            </div>
+          </div>
         </div>
 
         <div class="st-circle-flow st-reveal">
@@ -839,9 +925,19 @@
             <span class="st-cn-tag">核心实战二 · 电子发票与自动验真</span>
             <h2 class="st-display-en">数电票批量验真</h2>
           </div>
-          <p class="st-chapter-summary">
-            前瞻性响应民航与铁路全面推行电子行程单（数电票）政策，重塑月结发票管理与付款单附件链路，让 ES 月结票据录入效率飙升 80% 以上。
-          </p>
+          <div class="st-sec-head-right">
+            <p class="st-chapter-summary">
+              前瞻性响应民航与铁路全面推行电子行程单（数电票）政策，重塑月结发票管理与付款单附件链路，让 ES 月结票据录入效率飙升 80% 以上。
+            </p>
+            <div class="st-vector-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 52" fill="none">
+                <rect x="12" y="10" width="32" height="34" rx="4" stroke="currentColor" stroke-width="1.5" />
+                <path d="M18 19 H38 M18 26 H34 M18 33 H29" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                <circle cx="44" cy="34" r="10" fill="var(--st-glass-bg)" stroke="currentColor" stroke-width="1.5" />
+                <path d="M40 34 L43 37 L48.5 31" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
         </div>
 
         <div class="st-grid-3 st-reveal">
@@ -922,9 +1018,20 @@
             <span class="st-cn-tag">核心实战三 · 订票稳定性与项目租车闭环</span>
             <h2 class="st-display-en">订票排雷与项目租车</h2>
           </div>
-          <p class="st-chapter-summary">
-            直面多端订票卡顿丢单、国际航线受限、项目统筹数据缺失及租车变更难等高发痛点，系统性治本排雷并上线轻维表实时大盘。
-          </p>
+          <div class="st-sec-head-right">
+            <p class="st-chapter-summary">
+              直面多端订票卡顿丢单、国际航线受限、项目统筹数据缺失及租车变更难等高发痛点，系统性治本排雷并上线轻维表实时大盘。
+            </p>
+            <div class="st-vector-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 52" fill="none">
+                <path d="M12 31 L17 19 H45 L51 31 V38 H46 V35 H18 V38 H12 V31 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                <circle cx="21" cy="35" r="3.5" stroke="currentColor" stroke-width="1.4" />
+                <circle cx="43" cy="35" r="3.5" stroke="currentColor" stroke-width="1.4" />
+                <path d="M22 19 L25 13 H39 L42 19" stroke="currentColor" stroke-width="1.3" />
+                <path d="M46 11 H56 M51 6 V16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
         </div>
 
         <div class="st-subbar st-reveal">
@@ -1102,9 +1209,22 @@
             <span class="st-cn-tag">核心实战四 · 差旅 AI 矩阵全量落地（已上线）</span>
             <h2 class="st-display-en">差旅 AI 助手、智能行程规划与数据看板</h2>
           </div>
-          <p class="st-chapter-summary">
-            围绕「行前规划、行中问答、行后管理洞察」全链路落地 3 项已上线 AI 能力：「狐务员」双轨政策与单据问答（已接入集团主 Agent）、员工端 AI 智能行程规划与一键提单，以及面向管理层的 AI 差旅数据看板（NL2BI）。
-          </p>
+          <div class="st-sec-head-right">
+            <p class="st-chapter-summary">
+              围绕「行前规划、行中问答、行后管理洞察」全链路落地 3 项已上线 AI 能力：「狐务员」双轨政策与单据问答（已接入集团主 Agent）、员工端 AI 智能行程规划与一键提单，以及面向管理层的 AI 差旅数据看板（NL2BI）。
+            </p>
+            <div class="st-vector-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 52" fill="none">
+                <circle cx="32" cy="26" r="10" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.5" />
+                <circle cx="12" cy="14" r="3.5" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="52" cy="14" r="3.5" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="14" cy="39" r="3.5" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="50" cy="39" r="3.5" stroke="currentColor" stroke-width="1.3" />
+                <path d="M15 16 L24 21 M49 16 L40 21 M17 37 L24 32 M47 37 L40 32" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.75" />
+                <path d="M32 20 L33.8 24.2 L38 26 L33.8 27.8 L32 32 L30.2 27.8 L26 26 L30.2 24.2 Z" fill="currentColor" />
+              </svg>
+            </div>
+          </div>
         </div>
 
         <div class="st-grid-4 st-reveal" style="margin-bottom:22px;">

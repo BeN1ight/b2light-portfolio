@@ -77,9 +77,72 @@ html[data-theme="dark"] {
 }
 
 /* Customized Aviation Cyan Ambient Orbs behind Liquid Glass */
-.st-page .ambient-orb--one { background: var(--st-orb-1); }
-.st-page .ambient-orb--two { background: var(--st-orb-2); }
-.st-page .ambient-orb--three { background: var(--st-orb-3); }
+.st-page .ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 52% at 15% 4%, var(--st-orb-1), transparent 70%),
+    radial-gradient(ellipse 60% 48% at 88% 12%, var(--st-orb-2), transparent 72%),
+    var(--bg-canvas);
+}
+.st-page .ambient-orb {
+  display: block;
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(88px);
+  opacity: 0.42;
+  pointer-events: none;
+}
+html[data-theme="dark"] .st-page .ambient-orb {
+  opacity: 0.34;
+}
+.st-page .ambient-orb--one {
+  width: 520px;
+  height: 520px;
+  top: -140px;
+  left: -100px;
+  background: var(--st-orb-1);
+}
+.st-page .ambient-orb--two {
+  width: 480px;
+  height: 480px;
+  top: 12%;
+  right: -120px;
+  background: var(--st-orb-2);
+}
+.st-page .ambient-orb--three {
+  width: 560px;
+  height: 560px;
+  bottom: -180px;
+  left: 28%;
+  background: var(--st-orb-3);
+}
+
+/* Full-Viewport Aviation Route, Waypoint & Meridian Line Backdrop */
+.st-travel-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  color: var(--st-accent);
+  opacity: 0.20;
+}
+html[data-theme="dark"] .st-travel-bg {
+  opacity: 0.16;
+}
+.st-travel-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.st-page .detail-page-main.st-main {
+  position: relative;
+  z-index: 1;
+}
 
 .st-page .detail-progress-bar {
   background: linear-gradient(90deg, var(--st-accent), var(--st-accent-2), var(--st-emerald));
@@ -294,11 +357,18 @@ html.st-js .st-reveal.is-visible {
 }
 
 .st-hero-flight-bg {
-  display: none;
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 0 !important;
 }
 
 .st-flight-arc {
   stroke-dasharray: 8 8;
+  animation: stFlightDash 24s linear infinite;
 }
 
 @keyframes stFlightDash {
@@ -1776,7 +1846,7 @@ html.st-js .st-reveal.is-visible {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 220px;
+  max-height: 168px;
   object-fit: contain;
   object-position: center;
   background: #ffffff;
@@ -1860,5 +1930,96 @@ html.st-js .st-reveal.is-visible {
   }
   .st-ai-step {
     text-align: left;
+  }
+}
+
+/* Compact Travel Route Strip inside Hero & Chapter Vector Emblems */
+.st-hero-route-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--st-glass-elevated);
+  border: 1px solid var(--st-glass-border-outer);
+  box-shadow: inset 0 1px 0 var(--st-glass-specular), 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+.st-route-stop {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex-shrink: 0;
+}
+.st-route-code {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--st-accent);
+  line-height: 1.15;
+}
+.st-route-city {
+  font-size: 12px;
+  color: var(--st-ink-muted);
+}
+.st-route-mid {
+  position: relative;
+  flex: 1;
+  min-width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.st-route-line {
+  width: 100%;
+  height: 1px;
+  border-top: 1px dashed var(--st-accent);
+  opacity: 0.65;
+}
+.st-route-plane {
+  position: absolute;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  color: var(--st-accent);
+  transform: rotate(90deg);
+  background: var(--st-glass-elevated);
+  border-radius: 50%;
+  padding: 1px;
+}
+.st-route-tag {
+  font-size: 12px;
+  color: var(--st-ink-sub);
+  white-space: nowrap;
+}
+.st-sec-head-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.st-vector-emblem {
+  width: 78px;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--st-accent-soft);
+  border: 1px solid var(--st-line);
+  color: var(--st-accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.st-vector-emblem svg {
+  width: 60px;
+  height: 48px;
+}
+@media (max-width: 720px) {
+  .st-vector-emblem {
+    display: none;
+  }
+  .st-route-tag {
+    font-size: 12px;
+    white-space: normal;
+    text-align: center;
   }
 }

@@ -975,21 +975,16 @@ html:not([data-theme="dark"]) .hero-visual-tilt {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
 .project-card {
-  grid-column: span 2;
   border-radius: var(--radius-xl);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
-}
-
-.project-card.is-wide {
-  grid-column: span 3;
 }
 
 .project-media-wrap {
@@ -1830,8 +1825,7 @@ dialog.glass-dialog[open]:where(:not([data-closing])) {
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .project-card,
-  .project-card.is-wide {
+  .project-card {
     grid-column: span 1;
   }
   .timeline-nodes {
