@@ -1,7 +1,7 @@
 /* ==========================================================================
    Sohu Video Copyright System — Cinema Streaming & NLE Studio Aesthetic
-   Dark: Velvet Obsidian Theater + Sohu Luminous Gold (#FFD147 / #F5B800)
-   Light: Criterion Warm Ivory Editorial + Burnished Amber Gold
+   Dark: Velvet Obsidian Theater + Sohu Luminous Yellow (#FFD100)
+   Light: Silver Liquid Glass + Sohu Yellow (#FFD100)
    Completely distinct from Travel System's Liquid Glass & previous hard-border UI
    ========================================================================== */
 
@@ -13,21 +13,22 @@
   --vc-ink: #1d1d1f;
   --vc-ink-sub: #44464e;
   --vc-ink-muted: #5b5e68;
-  --vc-border: rgba(180, 120, 0, 0.24);
+  --vc-border: rgba(255, 209, 0, 0.45);
   --vc-border-soft: rgba(15, 23, 42, 0.09);
-  --vc-gold: #a66d00;
-  --vc-gold-bright: #d49000;
-  --vc-gold-ink: #14110b;
-  --vc-gold-soft: rgba(212, 144, 0, 0.12);
-  --vc-gold-glow: rgba(212, 144, 0, 0.18);
-  --vc-yellow: #a66d00;
+  --vc-gold: #ffd100;
+  --vc-gold-bright: #ffe033;
+  --vc-gold-text: #d4a200;
+  --vc-gold-ink: #18181b;
+  --vc-gold-soft: rgba(255, 209, 0, 0.18);
+  --vc-gold-glow: rgba(255, 209, 0, 0.30);
+  --vc-yellow: #ffd100;
   --vc-red: #c81e1e;
   --vc-red-soft: rgba(200, 30, 30, 0.1);
   --vc-green: #146c43;
   --vc-green-soft: rgba(20, 108, 67, 0.1);
   --vc-shadow: 0 14px 36px rgba(15, 23, 42, 0.07), 0 2px 10px rgba(15, 23, 42, 0.03);
   --vc-shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.05);
-  --vc-projector: radial-gradient(ellipse 68% 48% at 72% 0%, rgba(245, 184, 0, 0.16), transparent 70%),
+  --vc-projector: radial-gradient(ellipse 68% 48% at 72% 0%, rgba(255, 209, 0, 0.16), transparent 70%),
                   radial-gradient(ellipse 52% 42% at 12% 90%, rgba(147, 197, 253, 0.22), transparent 65%);
 }
 
@@ -39,21 +40,22 @@ html[data-theme="dark"] {
   --vc-ink: #f5f5f7;
   --vc-ink-sub: #c7c7d1;
   --vc-ink-muted: #a2a2ae;
-  --vc-border: rgba(245, 184, 0, 0.24);
+  --vc-border: rgba(255, 209, 0, 0.30);
   --vc-border-soft: rgba(255, 255, 255, 0.1);
-  --vc-gold: #f5b800;
-  --vc-gold-bright: #e5a910;
-  --vc-gold-ink: #11100a;
-  --vc-gold-soft: rgba(245, 184, 0, 0.14);
-  --vc-gold-glow: rgba(245, 184, 0, 0.2);
-  --vc-yellow: #f5b800;
+  --vc-gold: #ffd100;
+  --vc-gold-bright: #ffe033;
+  --vc-gold-text: #ffd100;
+  --vc-gold-ink: #18181b;
+  --vc-gold-soft: rgba(255, 209, 0, 0.14);
+  --vc-gold-glow: rgba(255, 209, 0, 0.24);
+  --vc-yellow: #ffd100;
   --vc-red: #fb7185;
   --vc-red-soft: rgba(251, 113, 133, 0.14);
   --vc-green: #4ade80;
   --vc-green-soft: rgba(74, 222, 128, 0.14);
   --vc-shadow: 0 20px 48px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.24);
   --vc-shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.28);
-  --vc-projector: radial-gradient(ellipse 68% 48% at 72% 0%, rgba(245, 184, 0, 0.13), transparent 70%),
+  --vc-projector: radial-gradient(ellipse 68% 48% at 72% 0%, rgba(255, 209, 0, 0.13), transparent 70%),
                   radial-gradient(ellipse 50% 40% at 15% 92%, rgba(30, 64, 120, 0.24), transparent 65%);
 }
 
@@ -101,8 +103,8 @@ body.vc-page {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  color: var(--vc-gold);
-  opacity: 0.24;
+  color: var(--vc-gold-text);
+  opacity: 0.26;
 }
 
 html[data-theme="dark"] .vc-abstract-bg {
@@ -244,9 +246,9 @@ html.vc-js .vc-reveal.is-visible {
   gap: 8px;
   padding: 5px 14px;
   border-radius: 999px;
-  background: var(--vc-gold-soft);
-  border: 1px solid var(--vc-border);
-  color: var(--vc-gold);
+  background: rgba(255, 209, 0, 0.22);
+  border: 1px solid rgba(212, 162, 0, 0.45);
+  color: var(--vc-ink);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
@@ -254,7 +256,13 @@ html.vc-js .vc-reveal.is-visible {
   margin-bottom: 18px;
 }
 
-.vc-rec-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--vc-gold); flex-shrink: 0; }
+html[data-theme="dark"] .vc-premiere-badge {
+  background: var(--vc-gold-soft);
+  border-color: var(--vc-border);
+  color: var(--vc-gold-text);
+}
+
+.vc-rec-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--vc-gold); box-shadow: 0 0 0 1px rgba(212, 162, 0, 0.5); flex-shrink: 0; }
 
 @keyframes vcRecPulse {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -270,14 +278,7 @@ html.vc-js .vc-reveal.is-visible {
   color: var(--vc-ink);
 }
 
-.vc-hero-title-gold { display: block; color: var(--vc-gold); margin-top: 6px; font-size: clamp(22px, 2.5vw, 30px); font-weight: 500; }
-
-html:not([data-theme="dark"]) .vc-hero-title-gold {
-  background: linear-gradient(95deg, #b45309 0%, #d97706 55%, #f59e0b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.vc-hero-title-gold { display: block; color: var(--vc-gold-text); margin-top: 6px; font-size: clamp(22px, 2.5vw, 30px); font-weight: 600; }
 
 .vc-hero-lead {
   margin: 18px 0 0;
@@ -369,32 +370,32 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
   height: 52px;
   border-radius: 50%;
   border: none;
-  background: linear-gradient(135deg, #ffe066, #f5b800);
-  color: #0a0b0e;
+  background: linear-gradient(135deg, #ffe033, #ffd100);
+  color: #18181b;
   display: grid;
   place-items: center;
   font-size: 16px;
   font-weight: 600;
   flex-shrink: 0;
   cursor: pointer;
-  box-shadow: 0 0 24px rgba(255, 209, 71, 0.35);
+  box-shadow: 0 0 24px rgba(255, 209, 0, 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .vc-play-circle:hover {
   transform: scale(1.06);
-  box-shadow: 0 0 32px rgba(255, 209, 71, 0.55);
+  box-shadow: 0 0 32px rgba(255, 209, 0, 0.55);
 }
 
-/* Cinema Hero Spinning Film Reel & HK Victoria Harbour Vector Accent */
+/* Cinema Hero Spinning Film Reel Accent */
 .vc-hero-reel-art {
   position: absolute;
   top: -36px;
   right: -36px;
   width: 240px;
   height: 240px;
-  color: var(--vc-gold);
-  opacity: 0.13;
+  color: var(--vc-gold-text);
+  opacity: 0.14;
   pointer-events: none;
   animation: vcReelSpin 46s linear infinite;
   z-index: 0;
@@ -403,18 +404,6 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
 @keyframes vcReelSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
-}
-
-.vc-hk-skyline-bg {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 92px;
-  color: var(--vc-gold);
-  opacity: 0.14;
-  pointer-events: none;
-  z-index: 0;
 }
 
 /* Viewfinder Corners inside Cinema Player */
@@ -426,7 +415,7 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
   position: absolute;
   width: 11px;
   height: 11px;
-  border-color: rgba(255, 209, 71, 0.72);
+  border-color: rgba(255, 209, 0, 0.72);
   border-style: solid;
   pointer-events: none;
 }
@@ -449,7 +438,7 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
 .vc-eq-bars span {
   width: 3px;
   border-radius: 2px;
-  background: #ffd147;
+  background: #ffd100;
   height: 8px;
   transition: height 0.2s ease;
 }
@@ -495,7 +484,7 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
-  color: var(--vc-gold);
+  color: var(--vc-gold-text);
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
@@ -512,7 +501,7 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
-  color: var(--vc-gold);
+  color: var(--vc-gold-text);
   margin-bottom: 14px;
 }
 
@@ -531,7 +520,7 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
   width: 68%;
   height: 100%;
   border-radius: 99px;
-  background: linear-gradient(90deg, #f5b800, #ffe066);
+  background: linear-gradient(90deg, #ffd100, #ffe033);
   position: relative;
 }
 
@@ -543,8 +532,8 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #ffe066;
-  box-shadow: 0 0 10px #ffd147;
+  background: #ffe033;
+  box-shadow: 0 0 10px #ffd100;
 }
 
 .vc-player-specs {
@@ -564,7 +553,7 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
   font-family: var(--font-mono);
   font-size: 20px;
   font-weight: 600;
-  color: #ffd147;
+  color: #ffd100;
 }
 
 .vc-spec-lbl {
@@ -601,7 +590,7 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
   font-family: var(--font-mono);
   font-size: clamp(24px, 2.8vw, 32px);
   font-weight: 600;
-  color: var(--vc-gold);
+  color: var(--vc-gold-text);
   line-height: 1.1;
 }
 
@@ -643,7 +632,7 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
-  color: var(--vc-gold);
+  color: var(--vc-gold-text);
   letter-spacing: 0.06em;
   margin-bottom: 6px;
 }
@@ -874,7 +863,7 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
 }
 
 .vc-domain-btn.is-active .vc-domain-counts {
-  color: var(--vc-gold);
+  color: var(--vc-gold-text);
 }
 
 .vc-pruning-bar {
@@ -887,7 +876,7 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
 }
 
 .vc-pruning-keep {
-  background: linear-gradient(90deg, #f5b800, #ffd147);
+  background: linear-gradient(90deg, #ffd100, #ffe033);
   height: 100%;
   border-radius: 99px;
   transition: width 0.35s ease;
@@ -921,7 +910,7 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
 }
 
 .vc-check-chip input {
-  accent-color: #eab308;
+  accent-color: #ffd100;
 }
 
 .vc-alert-box {
@@ -1049,7 +1038,7 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--vc-gold-soft);
-  color: var(--vc-gold);
+  color: var(--vc-gold-text);
   margin-bottom: 6px;
 }
 
@@ -1078,13 +1067,6 @@ html:not([data-theme="dark"]) .vc-hero-title-gold {
 }
 
 .vc-ending h2 { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 600; color: var(--vc-ink); }
-
-html:not([data-theme="dark"]) .vc-ending h2 {
-  background: linear-gradient(95deg, #b45309 0%, #eab308 55%, #d97706 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 /* ==========================================================================
    Responsive & Reduced Motion
@@ -1282,7 +1264,7 @@ html:not([data-theme="dark"]) .vc-ending h2 {
   background: rgba(148, 163, 184, 0.24);
 }
 .vc-player-stage .vc-sbar-fill {
-  background: #f5b800;
+  background: #ffd100;
 }
 .vc-player-stage .vc-sbar-fill--muted {
   background: #94a3b8;
@@ -1308,7 +1290,7 @@ html:not([data-theme="dark"]) .vc-ending h2 {
 .vc-scrubber-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #ffd147, #f5b800);
+  background: linear-gradient(90deg, #ffd100, #ffe033);
   transition: width 0.8s linear;
 }
 .vc-player-foot {
@@ -1323,7 +1305,7 @@ html:not([data-theme="dark"]) .vc-ending h2 {
   margin-bottom: 14px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--vc-gold);
+  color: var(--vc-gold-text);
 }
 @media (max-width: 720px) {
   .vc-film-act-pill {
