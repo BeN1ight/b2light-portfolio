@@ -24,8 +24,8 @@
     // 云端接口超时时间（毫秒）；超时或报错时自动静默降级为本地智库引擎
     timeoutMs: 20000,
 
-    // 允许站点主人在 AI 窗口右上角设置面板中临时覆盖并测试接口地址（保存在浏览器 localStorage）
-    enableEndpointOverride: true,
+    // 默认关闭前台接口覆盖面板，避免向访客暴露云端代理地址与配置入口
+    enableEndpointOverride: false,
 
     // 品牌展示名称
     assistantName: "B2light AI",

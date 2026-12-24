@@ -89,7 +89,7 @@ function attachGlassPointerEffects() {
 
 function loadB2lightAIForDetailPage() {
   if (document.getElementById("b2-ai-assistant-script")) return;
-  const ver = "20261224a";
+  const ver = "20261224b";
   if (!document.querySelector('link[href*="ai-assistant.css"]')) {
     const link = document.createElement("link");
     link.rel = "stylesheet";

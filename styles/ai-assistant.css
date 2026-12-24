@@ -286,14 +286,9 @@ html[data-theme="dark"] .b2-ai-fab {
   color: var(--text-secondary);
   font-size: 11px;
   font-weight: 600;
-  cursor: pointer;
+  cursor: default;
+  pointer-events: none;
   white-space: nowrap;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.b2-ai-mode-pill:hover {
-  border-color: var(--accent-blue);
-  color: var(--text-primary);
 }
 
 .b2-ai-mode-pill::before {
@@ -1030,7 +1025,12 @@ body.b2-ai-lock {
   }
 
   .b2-ai-overlay {
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 100dvh;
     padding: 0;
+    overflow: hidden;
   }
 
   .b2-ai-panel {
@@ -1038,6 +1038,77 @@ body.b2-ai-lock {
     height: 100%;
     border-radius: 0;
     border: none;
+    background: var(--bg-canvas);
+    overscroll-behavior: contain;
+  }
+
+  .b2-ai-header {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 12px;
+  }
+
+  .b2-ai-title-row {
+    gap: 6px;
+  }
+
+  .b2-ai-title {
+    font-size: 14.5px;
+  }
+
+  .b2-ai-mode-pill {
+    font-size: 10.5px;
+    padding: 2px 7px;
+  }
+
+  #b2-ai-fullscreen-btn {
+    display: none;
+  }
+
+  .b2-ai-persona-bar {
+    padding: 8px 12px;
+  }
+
+  .b2-ai-stream {
+    padding: 14px 12px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .b2-ai-composer {
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .b2-ai-input-box {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 6px 6px 6px 12px;
+  }
+
+  .b2-ai-textarea {
+    font-size: 16px;
+    line-height: 1.45;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .b2-ai-send-btn {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 13.5px;
+    box-sizing: border-box;
+  }
+
+  .b2-ai-composer-foot {
+    display: none;
+  }
+
+  body.b2-ai-lock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+    overflow: hidden;
   }
 
   .b2-ai-nav-btn span.b2-ai-nav-label {

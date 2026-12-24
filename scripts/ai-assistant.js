@@ -455,7 +455,7 @@
             '<div class="b2-ai-brand-text">' +
               '<div class="b2-ai-title-row">' +
                 '<h2 class="b2-ai-title">B2light AI</h2>' +
-                '<button type="button" class="b2-ai-mode-pill" id="b2-ai-mode-pill" title="点击配置云端 API 接口">本地智库 · 零延迟</button>' +
+                '<span class="b2-ai-mode-pill" id="b2-ai-mode-pill">本地智库 · 零延迟</span>' +
               '</div>' +
               '<p class="b2-ai-sub">作品集解读 · 视角切换 · JD 匹配诊断</p>' +
             '</div>' +
@@ -466,16 +466,6 @@
             '<button type="button" class="b2-ai-icon-btn" id="b2-ai-close-btn" title="关闭（Esc）" aria-label="关闭窗口">✕</button>' +
           '</div>' +
         '</header>' +
-
-        '<div class="b2-ai-settings" id="b2-ai-settings">' +
-          '<div class="b2-ai-settings-title"><span>云端大模型接口配置（可选）</span><button type="button" class="b2-ai-meta-btn" id="b2-ai-settings-close">收起</button></div>' +
-          '<div class="b2-ai-settings-row">' +
-            '<input type="url" class="b2-ai-settings-input" id="b2-ai-endpoint-input" placeholder="如 https://ai.example.com/api/chat 或 /api/chat" />' +
-            '<button type="button" class="b2-ai-settings-btn b2-ai-settings-btn--primary" id="b2-ai-endpoint-save">保存</button>' +
-            '<button type="button" class="b2-ai-settings-btn" id="b2-ai-endpoint-reset">重置</button>' +
-          '</div>' +
-          '<p class="b2-ai-settings-hint">留空即使用纯前端本地智库（零 Key、零延迟）。填入 Vercel / Cloudflare Worker / 阿里云代理地址后，自由提问将自动调用云端大模型，失败时平滑降级。</p>' +
-        '</div>' +
 
         '<div class="b2-ai-persona-bar"><div class="b2-ai-persona-inner">' + personaBtns + '</div></div>' +
 
@@ -504,8 +494,6 @@
 
     els.overlay = overlay;
     els.modePill = overlay.querySelector("#b2-ai-mode-pill");
-    els.settings = overlay.querySelector("#b2-ai-settings");
-    els.endpointInput = overlay.querySelector("#b2-ai-endpoint-input");
     els.contextBanner = overlay.querySelector("#b2-ai-context-banner");
     els.contextText = overlay.querySelector("#b2-ai-context-text");
     els.contextBtn = overlay.querySelector("#b2-ai-context-btn");
@@ -527,32 +515,6 @@
       renderWelcome();
     });
 
-    // 设置面板
-    els.modePill.addEventListener("click", function () {
-      var engine = getEngine();
-      els.endpointInput.value = engine ? engine.getActiveEndpoint() : "";
-      els.settings.classList.toggle("is-open");
-    });
-    overlay.querySelector("#b2-ai-settings-close").addEventListener("click", function () {
-      els.settings.classList.remove("is-open");
-    });
-    overlay.querySelector("#b2-ai-endpoint-save").addEventListener("click", function () {
-      var cfg = getConfig();
-      var val = (els.endpointInput.value || "").trim();
-      try {
-        if (val) window.localStorage.setItem(cfg.storageKeyEndpoint || "b2light_ai_endpoint", val);
-        else window.localStorage.removeItem(cfg.storageKeyEndpoint || "b2light_ai_endpoint");
-      } catch (_) {}
-      updateModeIndicator();
-      els.settings.classList.remove("is-open");
-    });
-    overlay.querySelector("#b2-ai-endpoint-reset").addEventListener("click", function () {
-      var cfg = getConfig();
-      try { window.localStorage.removeItem(cfg.storageKeyEndpoint || "b2light_ai_endpoint"); } catch (_) {}
-      els.endpointInput.value = "";
-      updateModeIndicator();
-    });
-
     // 视角切换
     overlay.querySelectorAll("[data-ai-persona]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -562,6 +524,14 @@
 
     // 发送与输入自适应
     els.textarea.addEventListener("input", autoResizeTextarea);
+    els.textarea.addEventListener("focus", function () {
+      if (window.innerWidth <= 768) {
+        setTimeout(function () {
+          syncMobileViewport();
+          scrollToBottom();
+        }, 120);
+      }
+    });
     els.textarea.addEventListener("keydown", function (e) {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
@@ -637,12 +607,46 @@
     ask(val, { isPreset: false });
   }
 
+  var savedScrollY = 0;
+
+  function syncMobileViewport() {
+    if (!els.overlay) return;
+    if (!state.isOpen || window.innerWidth > 768 || !window.visualViewport) {
+      els.overlay.style.top = "";
+      els.overlay.style.height = "";
+      return;
+    }
+    var vv = window.visualViewport;
+    els.overlay.style.top = Math.max(0, Math.round(vv.offsetTop)) + "px";
+    els.overlay.style.height = Math.round(vv.height) + "px";
+  }
+
+  function bindViewportListeners(enable) {
+    if (!window.visualViewport) return;
+    if (enable) {
+      window.visualViewport.addEventListener("resize", syncMobileViewport);
+      window.visualViewport.addEventListener("scroll", syncMobileViewport);
+      syncMobileViewport();
+    } else {
+      window.visualViewport.removeEventListener("resize", syncMobileViewport);
+      window.visualViewport.removeEventListener("scroll", syncMobileViewport);
+      syncMobileViewport();
+    }
+  }
+
   function open(opts) {
     if (!state.initialized) init();
+    if (!state.isOpen) {
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
+    }
     state.isOpen = true;
     els.overlay.classList.add("is-open");
     els.fab.classList.add("is-hidden");
     document.body.classList.add("b2-ai-lock");
+    if (window.innerWidth <= 768) {
+      document.body.style.top = "-" + savedScrollY + "px";
+      bindViewportListeners(true);
+    }
     if (opts && opts.fullscreen) {
       state.isFullscreen = true;
       els.overlay.classList.add("is-fullscreen");
@@ -664,7 +668,13 @@
     state.isOpen = false;
     els.overlay.classList.remove("is-open");
     els.fab.classList.remove("is-hidden");
+    bindViewportListeners(false);
+    var hadFixedBody = Boolean(document.body.style.top);
     document.body.classList.remove("b2-ai-lock");
+    document.body.style.top = "";
+    if (hadFixedBody) {
+      window.scrollTo(0, savedScrollY);
+    }
   }
 
   function toggleFullscreen() {
