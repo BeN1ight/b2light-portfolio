@@ -78,8 +78,9 @@ function personaInstruction(persona) {
 
 const DEFAULT_GEMINI_MODELS = [
   "gemini-flash-latest",
-  "gemini-2.5-flash",
+  "gemini-flash-lite-latest",
   "gemini-2.5-flash-lite",
+  "gemini-2.5-flash",
   "gemini-3-flash-preview"
 ];
 
@@ -168,7 +169,7 @@ async function callGemini(message, history, persona, currentProject) {
       return out;
     } catch (err) {
       lastErr = err;
-      if (err.status !== 404 && err.status !== 400) throw err;
+      if (err.status === 401 || err.status === 403) throw err;
     }
   }
 

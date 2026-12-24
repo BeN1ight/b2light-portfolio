@@ -18,8 +18,9 @@ const SYSTEM_PROMPT = `你是 B2light（贲亮亮）个人作品集网站的专�
 
 const DEFAULT_MODEL_CANDIDATES = [
   "gemini-flash-latest",
-  "gemini-2.5-flash",
+  "gemini-flash-lite-latest",
   "gemini-2.5-flash-lite",
+  "gemini-2.5-flash",
   "gemini-3-flash-preview"
 ];
 
@@ -134,7 +135,7 @@ async function callGeminiWithAutoModel(env, contents, personaTip) {
       return out;
     } catch (err) {
       lastErr = err;
-      if (err.status !== 404 && err.status !== 400) {
+      if (err.status === 401 || err.status === 403) {
         throw err;
       }
     }
