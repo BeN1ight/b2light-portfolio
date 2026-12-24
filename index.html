@@ -26,6 +26,7 @@
     fetchpriority="high"
   />
   <link rel="stylesheet" href="styles/index.css?v=20261222f" />
+  <link rel="stylesheet" href="styles/ai-assistant.css?v=20261224a" />
 </head>
 <body>
   <div class="ambient-backdrop ambient-backdrop--flow" aria-hidden="true">
@@ -459,18 +460,21 @@
 
   <dialog id="cmd-dialog" class="glass-dialog" closedby="any" aria-labelledby="cmd-dialog-title">
     <div class="dialog-head">
-      <h2 id="cmd-dialog-title" class="dialog-title">快速搜索 (<span id="cmd-dialog-kbd">⌘K</span>)</h2>
+      <h2 id="cmd-dialog-title" class="dialog-title">快速索引与 AI 助理 (<span id="cmd-dialog-kbd">⌘K</span>)</h2>
       <button type="button" id="btn-close-cmd" class="dialog-close-btn" aria-label="关闭搜索窗口">✕</button>
     </div>
     <div class="dialog-body">
-      <input type="search" id="cmd-search-input" class="glass-input" style="width: 100%;" placeholder="搜索项目、搜狐、京东、蔚来或论文" aria-label="快速检索作品与经历" />
+      <input type="search" id="cmd-search-input" class="glass-input" style="width: 100%;" placeholder="搜索项目、经历、论文，或直接输入问题问 AI..." aria-label="快速检索作品与经历或向 AI 提问" />
       <div id="cmd-results" class="cmd-list"></div>
     </div>
   </dialog>
 
   <div id="glass-toast" class="glass-toast glass-surface" role="status" aria-live="polite"></div>
 
-  <script src="scripts/main.js?v=20261222f"></script>
+  <script src="scripts/ai-config.js?v=20261224a"></script>
+  <script src="scripts/ai-knowledge.js?v=20261224a"></script>
+  <script src="scripts/ai-assistant.js?v=20261224a"></script>
+  <script src="scripts/main.js?v=20261224a"></script>
   <script src="scripts/ambient-flow.js?v=20261218c" defer></script>
 </body>
 </html>

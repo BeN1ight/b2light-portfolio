@@ -87,7 +87,34 @@ function attachGlassPointerEffects() {
   });
 }
 
+function loadB2lightAIForDetailPage() {
+  if (document.getElementById("b2-ai-assistant-script")) return;
+  const ver = "20261224a";
+  if (!document.querySelector('link[href*="ai-assistant.css"]')) {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = `../styles/ai-assistant.css?v=${ver}`;
+    document.head.appendChild(link);
+  }
+  const scripts = [
+    { id: "b2-ai-config-script", src: `../scripts/ai-config.js?v=${ver}` },
+    { id: "b2-ai-knowledge-script", src: `../scripts/ai-knowledge.js?v=${ver}` },
+    { id: "b2-ai-assistant-script", src: `../scripts/ai-assistant.js?v=${ver}` }
+  ];
+  scripts.forEach((item) => {
+    if (document.getElementById(item.id)) return;
+    const s = document.createElement("script");
+    s.id = item.id;
+    s.src = item.src;
+    s.async = false;
+    document.body.appendChild(s);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  // Automatically mount B2light AI Assistant on all project detail/collection pages
+  loadB2lightAIForDetailPage();
+
   // Sync theme with homepage (default to dark unless explicitly set to light)
   if (safeStorage.get("b2light_theme") === "light") {
     document.documentElement.removeAttribute("data-theme");

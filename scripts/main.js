@@ -820,9 +820,14 @@ function renderProjects(filter = "software") {
               <a href="${proj.url}" class="project-jump-link" data-jump-link>
                 查看详情
               </a>
-              <button type="button" class="project-preview-btn" data-preview-id="${proj.id}">
-                快速预览
-              </button>
+              <div class="project-footer-actions">
+                <button type="button" class="project-ai-btn" data-ai-project="${proj.id}">
+                  ✦ AI 总结
+                </button>
+                <button type="button" class="project-preview-btn" data-preview-id="${proj.id}">
+                  快速预览
+                </button>
+              </div>
             </div>
           </div>
         </article>
@@ -842,6 +847,13 @@ function renderProjects(filter = "software") {
     if (!proj) return;
 
     card.addEventListener("click", (e) => {
+      const aiBtn = e.target.closest("[data-ai-project]");
+      if (aiBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (window.B2lightAI) window.B2lightAI.summarizeProject(aiBtn.dataset.aiProject);
+        return;
+      }
       if (e.target.closest("[data-preview-id]")) {
         e.preventDefault();
         openProjectDetailModal(proj);
@@ -924,8 +936,20 @@ function openExperienceModal(key) {
     </div>
     <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
       ${actionHtml}
+      <button type="button" class="project-ai-btn" id="btn-modal-ai-exp" style="padding: 9px 16px; font-size: 13.5px;">
+        ✦ 让 AI 总结这段经历
+      </button>
     </div>
   `;
+  const aiExpBtn = document.getElementById("btn-modal-ai-exp");
+  if (aiExpBtn) {
+    aiExpBtn.addEventListener("click", () => {
+      closeTopLayerDialog(dialog);
+      setTimeout(() => {
+        if (window.B2lightAI) window.B2lightAI.summarizeExperience(key);
+      }, 120);
+    });
+  }
   dialog.showModal();
 }
 
@@ -962,8 +986,20 @@ function openProjectDetailModal(proj) {
       <a href="${proj.url}" class="btn-primary-apple">
         打开项目详情页
       </a>
+      <button type="button" class="project-ai-btn" id="btn-modal-ai-proj" style="padding: 9px 16px; font-size: 13.5px;">
+        ✦ AI 深度解读
+      </button>
     </div>
   `;
+  const aiProjBtn = document.getElementById("btn-modal-ai-proj");
+  if (aiProjBtn) {
+    aiProjBtn.addEventListener("click", () => {
+      closeTopLayerDialog(dialog);
+      setTimeout(() => {
+        if (window.B2lightAI) window.B2lightAI.summarizeProject(proj.id);
+      }, 120);
+    });
+  }
   dialog.showModal();
 }
 
@@ -1000,25 +1036,34 @@ function renderAwardsList(query = "") {
 
 function renderCmdResults(query = "") {
   const q = query.trim().toLowerCase();
+  const rawQ = query.trim();
   const items = [
     {
       title: "搜狐 · 版权系统与差旅系统经历",
       sub: "2025.04 – 至今 · 采购、权益、差旅与数电票重构",
+      aiType: "exp",
+      aiKey: "sohu",
       action: () => { openExperienceModal("sohu"); }
     },
     {
       title: "京东 · 23 届 JDS 经历",
       sub: "2022.12 – 2025.04 · 教学平台、营销增长、证书与创作平台",
+      aiType: "exp",
+      aiKey: "jd",
       action: () => { window.location.href = B2LIGHT_DATA.experiences.jd.url; }
     },
     {
       title: "蔚来 · 实习经历",
       sub: "2021.09 – 2022.11 · 加电 App、能源云、虚拟人与换电大屏",
+      aiType: "exp",
+      aiKey: "nio",
       action: () => { window.location.href = B2LIGHT_DATA.experiences.nio.url; }
     },
     ...B2LIGHT_DATA.projects.map((p) => ({
       title: p.title,
       sub: `${p.categoryLabel} · 项目详情`,
+      aiType: "proj",
+      aiKey: p.id,
       action: () => { window.location.href = p.url; }
     }))
   ];
@@ -1030,26 +1075,113 @@ function renderCmdResults(query = "") {
     : items;
 
   const box = document.getElementById("cmd-results");
-  box.innerHTML = matched
-    .map(
-      (it, idx) => `
-      <button type="button" class="cmd-item" data-cmd-idx="${idx}" style="width: 100%; text-align: left; border: 1px solid var(--glass-border-outer);">
-        <div>
+  const aiLauncherHtml = rawQ
+    ? `
+      <div class="cmd-ai-card">
+        <button type="button" class="cmd-ai-main-btn" data-cmd-ask-ai>
+          <div>
+            <div style="font-weight: 700; font-size: 14.5px; color: var(--accent-blue);">✦ 问 B2light AI：“${rawQ.replace(/[<>&"]/g, "")}”</div>
+            <div style="font-size: 12px; color: var(--text-tertiary);">智能分析并给出可溯源项目证据卡片 · 按 Enter 直达</div>
+          </div>
+          <span style="font-size: 12.5px; color: var(--accent-blue); font-weight: 600;">提问 →</span>
+        </button>
+      </div>
+    `
+    : `
+      <div class="cmd-ai-card">
+        <button type="button" class="cmd-ai-main-btn" data-cmd-open-ai>
+          <div>
+            <div style="font-weight: 700; font-size: 14.5px; color: var(--accent-blue);">✦ 打开 B2light AI 问答助理</div>
+            <div style="font-size: 12px; color: var(--text-tertiary);">切换 HR / 业务负责人视角 · 项目总结 · 粘贴 JD 匹配诊断</div>
+          </div>
+          <span style="font-size: 12.5px; color: var(--accent-blue); font-weight: 600;">打开 →</span>
+        </button>
+        <div class="cmd-ai-quick-row">
+          <button type="button" class="cmd-ai-chip" data-cmd-ai-preset="30 秒总结他的核心优势">30 秒总结核心优势</button>
+          <button type="button" class="cmd-ai-chip" data-cmd-ai-jd>粘贴 JD 评估匹配度</button>
+        </div>
+      </div>
+    `;
+
+  box.innerHTML =
+    aiLauncherHtml +
+    matched
+      .map(
+        (it, idx) => `
+      <div class="cmd-item" style="width: 100%; text-align: left; border: 1px solid var(--glass-border-outer);">
+        <button type="button" class="cmd-item-main" data-cmd-idx="${idx}">
           <div style="font-weight: 600; font-size: 14.5px;">${it.title}</div>
           <div style="font-size: 12.5px; color: var(--text-tertiary);">${it.sub}</div>
+        </button>
+        <div class="cmd-item-actions">
+          <button type="button" class="project-ai-btn" data-cmd-ai-idx="${idx}" title="让 AI 总结">✦ AI 总结</button>
+          <button type="button" class="cmd-open-link" data-cmd-idx="${idx}">打开</button>
         </div>
-        <span style="font-size: 13px; color: var(--accent-blue); font-weight: 500;">打开</span>
-      </button>
+      </div>
     `
-    )
-    .join("");
+      )
+      .join("");
+
+  const cmdDialog = document.getElementById("cmd-dialog");
+  const askBtn = box.querySelector("[data-cmd-ask-ai]");
+  if (askBtn) {
+    askBtn.addEventListener("click", () => {
+      closeTopLayerDialog(cmdDialog);
+      setTimeout(() => {
+        if (window.B2lightAI) window.B2lightAI.ask(rawQ);
+      }, 120);
+    });
+  }
+  const openAiBtn = box.querySelector("[data-cmd-open-ai]");
+  if (openAiBtn) {
+    openAiBtn.addEventListener("click", () => {
+      closeTopLayerDialog(cmdDialog);
+      setTimeout(() => {
+        if (window.B2lightAI) window.B2lightAI.open();
+      }, 120);
+    });
+  }
+  const presetBtn = box.querySelector("[data-cmd-ai-preset]");
+  if (presetBtn) {
+    presetBtn.addEventListener("click", () => {
+      const promptText = presetBtn.dataset.cmdAiPreset;
+      closeTopLayerDialog(cmdDialog);
+      setTimeout(() => {
+        if (window.B2lightAI) window.B2lightAI.ask(promptText, { isPreset: true });
+      }, 120);
+    });
+  }
+  const jdBtn = box.querySelector("[data-cmd-ai-jd]");
+  if (jdBtn) {
+    jdBtn.addEventListener("click", () => {
+      closeTopLayerDialog(cmdDialog);
+      setTimeout(() => {
+        if (window.B2lightAI) window.B2lightAI.open({ persona: "jd" });
+      }, 120);
+    });
+  }
 
   box.querySelectorAll("[data-cmd-idx]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      closeTopLayerDialog(document.getElementById("cmd-dialog"));
+      closeTopLayerDialog(cmdDialog);
       matched[Number(btn.dataset.cmdIdx)].action();
     });
   });
+
+  box.querySelectorAll("[data-cmd-ai-idx]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const item = matched[Number(btn.dataset.cmdAiIdx)];
+      closeTopLayerDialog(cmdDialog);
+      setTimeout(() => {
+        if (!window.B2lightAI) return;
+        if (item.aiType === "exp") window.B2lightAI.summarizeExperience(item.aiKey);
+        else window.B2lightAI.summarizeProject(item.aiKey);
+      }, 120);
+    });
+  });
+
+  return matched;
 }
 
 const safeStorage = {
@@ -1316,6 +1448,20 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-cmd-k").addEventListener("click", openCmd);
   document.getElementById("cmd-search-input").addEventListener("input", (e) => {
     renderCmdResults(e.target.value);
+  });
+  document.getElementById("cmd-search-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const val = e.target.value.trim();
+      if (!val) return;
+      const matched = renderCmdResults(val);
+      if (e.shiftKey || matched.length === 0 || val.length >= 10) {
+        e.preventDefault();
+        closeTopLayerDialog(cmdDialog);
+        setTimeout(() => {
+          if (window.B2lightAI) window.B2lightAI.ask(val);
+        }, 120);
+      }
+    }
   });
   document.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
