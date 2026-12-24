@@ -77,12 +77,13 @@ function personaInstruction(persona) {
 }
 
 const DEFAULT_GEMINI_MODELS = [
-  "gemini-flash-latest",
-  "gemini-flash-lite-latest",
   "gemini-2.5-flash-lite",
+  "gemini-flash-lite-latest",
   "gemini-2.5-flash",
-  "gemini-3-flash-preview"
+  "gemini-flash-latest"
 ];
+
+const PER_MODEL_TIMEOUT_MS = 8000;
 
 let cachedGeminiModel = "";
 
@@ -118,11 +119,27 @@ async function discoverFlashModels(key) {
 async function callGeminiOnce(model, key, payload) {
   const cleanModel = String(model).replace(/^models\//, "");
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(key)}`;
-  const resp = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: payload
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), PER_MODEL_TIMEOUT_MS);
+  let resp;
+  try {
+    resp = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
+      body: payload
+    });
+  } catch (fetchErr) {
+    const err = new Error(
+      fetchErr?.name === "AbortError"
+        ? `Gemini timeout after ${PER_MODEL_TIMEOUT_MS}ms (${cleanModel})`
+        : `Gemini fetch error (${cleanModel}): ${fetchErr?.message || "unknown"}`
+    );
+    err.status = 504;
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
   if (!resp.ok) {
     const detail = await extractGeminiError(resp);
     const err = new Error(`Gemini HTTP ${resp.status} (${cleanModel})${detail ? ": " + detail : ""}`);

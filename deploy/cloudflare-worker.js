@@ -17,12 +17,13 @@ const SYSTEM_PROMPT = `你是 B2light（贲亮亮）个人作品集网站的专�
 - 蔚来 NIO Power（2021.09–2022.11，实习）：加电 App 准确率 95%+、筛选 +32%、找站 +25%，能源云五大平台 UX、2D/3D 虚拟人、换电站大屏与万人级飞书社区。`;
 
 const DEFAULT_MODEL_CANDIDATES = [
-  "gemini-flash-latest",
-  "gemini-flash-lite-latest",
   "gemini-2.5-flash-lite",
+  "gemini-flash-lite-latest",
   "gemini-2.5-flash",
-  "gemini-3-flash-preview"
+  "gemini-flash-latest"
 ];
+
+const PER_MODEL_TIMEOUT_MS = 8000;
 
 let cachedDiscoveredModel = "";
 
@@ -68,14 +69,30 @@ async function extractErrorDetail(resp) {
 
 async function tryGenerateWithModel(model, apiKey, payload) {
   const cleanModel = String(model).replace(/^models\//, "");
-  const upstream = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: payload
-    }
-  );
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), PER_MODEL_TIMEOUT_MS);
+  let upstream;
+  try {
+    upstream = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: payload
+      }
+    );
+  } catch (fetchErr) {
+    const err = new Error(
+      fetchErr?.name === "AbortError"
+        ? `Gemini timeout after ${PER_MODEL_TIMEOUT_MS}ms (${cleanModel})`
+        : `Gemini fetch error (${cleanModel}): ${fetchErr?.message || "unknown"}`
+    );
+    err.status = 504;
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
   if (!upstream.ok) {
     const detail = await extractErrorDetail(upstream);
     const err = new Error(`Gemini HTTP ${upstream.status} (${cleanModel})${detail ? ": " + detail : ""}`);
@@ -166,6 +183,25 @@ export default {
     }
 
     if (request.method === "GET") {
+      const url = new URL(request.url);
+      if (url.searchParams.get("models") === "1") {
+        if (!env.GEMINI_API_KEY) {
+          return new Response(JSON.stringify({ ok: false, error: "GEMINI_API_KEY not configured" }), {
+            status: 503,
+            headers: { ...headers, "Content-Type": "application/json" }
+          });
+        }
+        const availableFlashModels = await discoverFlashModels(env.GEMINI_API_KEY).catch(() => []);
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            service: "b2light-ai-worker",
+            cachedModel: cachedDiscoveredModel || null,
+            availableFlashModels
+          }),
+          { status: 200, headers: { ...headers, "Content-Type": "application/json" } }
+        );
+      }
       return new Response(
         JSON.stringify({
           ok: true,
