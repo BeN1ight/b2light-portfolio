@@ -76,11 +76,67 @@ function personaInstruction(persona) {
   return "当前访客视角：通用作品集导览。请清晰全面且有重点地回答。";
 }
 
+const DEFAULT_GEMINI_MODELS = [
+  "gemini-flash-latest",
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
+  "gemini-3-flash-preview"
+];
+
+let cachedGeminiModel = "";
+
+async function extractGeminiError(resp) {
+  try {
+    const data = await resp.json();
+    return String(data?.error?.message || JSON.stringify(data)).slice(0, 180);
+  } catch {
+    try { return (await resp.text()).slice(0, 180); } catch { return ""; }
+  }
+}
+
+async function discoverFlashModels(key) {
+  const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+  if (!resp.ok) return [];
+  const data = await resp.json();
+  const excluded = /(tts|image|embedding|vision|audio|live|robotics|computer-use|learnlm)/i;
+  const list = (Array.isArray(data?.models) ? data.models : [])
+    .filter((m) => {
+      const name = String(m?.name || "");
+      const methods = Array.isArray(m?.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+      return methods.includes("generateContent") && /flash/i.test(name) && !excluded.test(name);
+    })
+    .map((m) => String(m.name).replace(/^models\//, ""));
+  list.sort((a, b) => {
+    const aPre = /(preview|exp)/i.test(a) ? 1 : 0;
+    const bPre = /(preview|exp)/i.test(b) ? 1 : 0;
+    return aPre !== bPre ? aPre - bPre : b.localeCompare(a);
+  });
+  return list.slice(0, 4);
+}
+
+async function callGeminiOnce(model, key, payload) {
+  const cleanModel = String(model).replace(/^models\//, "");
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(key)}`;
+  const resp = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: payload
+  });
+  if (!resp.ok) {
+    const detail = await extractGeminiError(resp);
+    const err = new Error(`Gemini HTTP ${resp.status} (${cleanModel})${detail ? ": " + detail : ""}`);
+    err.status = resp.status;
+    throw err;
+  }
+  const data = await resp.json();
+  const reply = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim();
+  if (!reply) throw new Error(`Empty Gemini reply (${cleanModel})`);
+  return { reply, provider: cleanModel };
+}
+
 async function callGemini(message, history, persona, currentProject) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("GEMINI_API_KEY missing");
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
 
   const contents = [];
   for (const h of history.slice(-6)) {
@@ -92,20 +148,43 @@ async function callGemini(message, history, persona, currentProject) {
   const suffix = currentProject ? `\n（访客当前浏览项目页：${currentProject}）` : "";
   contents.push({ role: "user", parts: [{ text: message + suffix }] });
 
-  const resp = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM_PROMPT + "\n\n" + personaInstruction(persona) }] },
-      contents,
-      generationConfig: { temperature: 0.45, maxOutputTokens: 900 }
-    })
+  const payload = JSON.stringify({
+    systemInstruction: { parts: [{ text: SYSTEM_PROMPT + "\n\n" + personaInstruction(persona) }] },
+    contents,
+    generationConfig: { temperature: 0.45, maxOutputTokens: 900 }
   });
-  if (!resp.ok) throw new Error(`Gemini HTTP ${resp.status}`);
-  const data = await resp.json();
-  const reply = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim();
-  if (!reply) throw new Error("Empty Gemini reply");
-  return { reply, provider: model };
+
+  const candidates = [];
+  for (const m of [process.env.GEMINI_MODEL, cachedGeminiModel, ...DEFAULT_GEMINI_MODELS]) {
+    const clean = String(m || "").trim().replace(/^models\//, "");
+    if (clean && !candidates.includes(clean)) candidates.push(clean);
+  }
+
+  let lastErr = null;
+  for (const model of candidates) {
+    try {
+      const out = await callGeminiOnce(model, key, payload);
+      cachedGeminiModel = out.provider;
+      return out;
+    } catch (err) {
+      lastErr = err;
+      if (err.status !== 404 && err.status !== 400) throw err;
+    }
+  }
+
+  const discovered = await discoverFlashModels(key);
+  for (const model of discovered) {
+    if (candidates.includes(model)) continue;
+    try {
+      const out = await callGeminiOnce(model, key, payload);
+      cachedGeminiModel = out.provider;
+      return out;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+
+  throw lastErr || new Error("No available Gemini Flash model found");
 }
 
 async function callOpenAICompat(message, history, persona, currentProject) {

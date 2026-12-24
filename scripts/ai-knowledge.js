@@ -1763,7 +1763,7 @@
       var data = await resp.json();
       if (!data || !data.reply) throw new Error("Invalid cloud response");
 
-      var localFallbackRef = answerLocal(query, opts);
+      var localFallbackRef = opts.fallbackResult || answerLocal(query, opts);
       var cloudSources = Array.isArray(data.sources) && data.sources.length
         ? data.sources.map(function (s) {
             var slug = resolveProjectSlug(s.slug || s.href || "");
@@ -1777,10 +1777,11 @@
         provider: data.provider || "cloud",
         sources: uniqueSources(cloudSources, 4),
         followups: Array.isArray(data.followups) && data.followups.length ? data.followups.slice(0, 3) : localFallbackRef.followups,
-        jdReport: localFallbackRef.jdReport || null
+        jdReport: localFallbackRef.jdReport || null,
+        skillCard: localFallbackRef.skillCard || null
       };
     } catch (err) {
-      var degraded = answerLocal(query, opts);
+      var degraded = opts.fallbackResult ? Object.assign({}, opts.fallbackResult) : answerLocal(query, opts);
       degraded.fallback = true;
       degraded.fallbackReason = (err && err.name === "AbortError") ? "云端响应超时" : "云端暂不可用";
       return degraded;

@@ -15,11 +15,11 @@
   "use strict";
 
   var DEFAULT_CONFIG = {
-    // 云端对话接口地址；留空则默认使用纯前端本地智库引擎
-    apiEndpoint: "",
+    // 云端对话接口地址：已接入 Cloudflare Worker 免费 Gemini 代理；留空则回退纯前端本地智库
+    apiEndpoint: "https://b2light-ai.bll953811759.workers.dev",
 
-    // 为 true 时，点击预设快捷芯片/项目一键总结优先使用本地精炼版本（0 延迟、0 Token 消耗）
-    preferLocalForPresets: true,
+    // 为 false 时，预设问题/项目一键总结也会走云端 Gemini（云端不可用时自动平滑降级到本地智库）
+    preferLocalForPresets: false,
 
     // 云端接口超时时间（毫秒）；超时或报错时自动静默降级为本地智库引擎
     timeoutMs: 20000,

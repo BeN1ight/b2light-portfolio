@@ -720,7 +720,7 @@
     finalizeAssistantMessage(shell, res, false);
   }
 
-  function summarizeProject(idOrSlug) {
+  async function summarizeProject(idOrSlug) {
     if (!state.initialized) init();
     if (!state.isOpen) open();
 
@@ -732,14 +732,24 @@
 
     stopStreaming();
     appendUserBubble(promptLabel);
-    var shell = createAssistantShell();
-    var res = engine ? engine.summarizeProject(slug, state.persona) : { text: "暂未找到该项目档案。", mode: "local" };
     state.history.push({ role: "user", content: promptLabel });
+    var shell = createAssistantShell();
+    var localRes = engine ? engine.summarizeProject(slug, state.persona) : { text: "暂未找到该项目档案。", mode: "local" };
+    var res = localRes;
+    if (engine && engine.getActiveEndpoint()) {
+      res = await engine.ask(promptLabel, {
+        persona: state.persona,
+        currentProject: slug || state.currentSlug,
+        history: state.history,
+        isPreset: false,
+        fallbackResult: localRes
+      });
+    }
     state.history.push({ role: "assistant", content: res.text });
     finalizeAssistantMessage(shell, res, false);
   }
 
-  function summarizeExperience(companyKey) {
+  async function summarizeExperience(companyKey) {
     if (!state.initialized) init();
     if (!state.isOpen) open();
 
@@ -750,9 +760,19 @@
 
     stopStreaming();
     appendUserBubble(promptLabel);
-    var shell = createAssistantShell();
-    var res = engine ? engine.summarizeExperience(companyKey, state.persona) : { text: "暂未找到该经历档案。", mode: "local" };
     state.history.push({ role: "user", content: promptLabel });
+    var shell = createAssistantShell();
+    var localRes = engine ? engine.summarizeExperience(companyKey, state.persona) : { text: "暂未找到该经历档案。", mode: "local" };
+    var res = localRes;
+    if (engine && engine.getActiveEndpoint()) {
+      res = await engine.ask(promptLabel, {
+        persona: state.persona,
+        currentProject: state.currentSlug,
+        history: state.history,
+        isPreset: false,
+        fallbackResult: localRes
+      });
+    }
     state.history.push({ role: "assistant", content: res.text });
     finalizeAssistantMessage(shell, res, false);
   }
