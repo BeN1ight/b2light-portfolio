@@ -274,23 +274,26 @@ module.exports = async function handler(req, res) {
   if (message.length > MAX_MESSAGE_LEN) return res.status(400).json({ error: "Message too long" });
 
   const persona = String(body?.persona || "general");
+  const lang = body?.lang === "en" ? "en" : "zh";
+  const taskType = String(body?.taskType || "chat");
   const currentProject = String(body?.currentProject || "");
   const history = Array.isArray(body?.history) ? body.history : [];
+  const enrichedPersona = `${persona}${lang === "en" ? " | reply strictly in natural, crisp English for global PM interviews" : ""}${taskType === "hr_brief" ? " | output referral paragraph only" : ""}`;
 
   try {
     let result;
     if (process.env.GEMINI_API_KEY) {
       try {
-        result = await callGemini(message, history, persona, currentProject);
+        result = await callGemini(message, history, enrichedPersona, currentProject);
       } catch (err) {
         if (process.env.OPENAI_COMPAT_API_KEY) {
-          result = await callOpenAICompat(message, history, persona, currentProject);
+          result = await callOpenAICompat(message, history, enrichedPersona, currentProject);
         } else {
           throw err;
         }
       }
     } else if (process.env.OPENAI_COMPAT_API_KEY) {
-      result = await callOpenAICompat(message, history, persona, currentProject);
+      result = await callOpenAICompat(message, history, enrichedPersona, currentProject);
     } else {
       return res.status(503).json({ error: "No model API key configured." });
     }
@@ -299,7 +302,9 @@ module.exports = async function handler(req, res) {
       reply: result.reply,
       provider: result.provider,
       sources: inferSources(message + " " + result.reply),
-      followups: ["30 秒总结他的核心优势", "盘点他的 AI 大模型与 Agent 实战", "对比搜狐 / 京东 / 蔚来三段经历"]
+      followups: lang === "en"
+        ? ["30-second executive pitch", "Audit his AI Agent & RAG production work", "Compare Sohu / JD.com / NIO experiences"]
+        : ["30 秒总结他的核心优势", "盘点他的 AI 大模型与 Agent 实战", "对比搜狐 / 京东 / 蔚来三段经历"]
     });
   } catch (err) {
     return res.status(502).json({ error: err?.message || "Upstream AI error" });

@@ -1125,6 +1125,130 @@ html:not([data-theme="dark"]) .hero-visual-tilt {
   transform: translateY(-1px);
 }
 
+/* Adaptive Portfolio Banner & Match Highlight (AI 2.0) */
+.b2-adaptive-banner {
+  margin-bottom: 18px;
+  padding: 16px 20px;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(77, 163, 255, 0.36);
+  background: linear-gradient(135deg, var(--accent-blue-soft), rgba(6, 182, 212, 0.08)), var(--glass-bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.b2-adaptive-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.b2-adaptive-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.b2-adaptive-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent-blue);
+}
+
+.b2-adaptive-title {
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.b2-adaptive-reset {
+  border: 1px solid var(--glass-border-outer);
+  background: var(--glass-bg-pill);
+  color: var(--text-secondary);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.b2-adaptive-reset:hover {
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+}
+
+.b2-adaptive-route {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.b2-adaptive-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(77, 163, 255, 0.28);
+  background: var(--glass-bg-elevated);
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-apple), border-color 0.2s ease;
+}
+
+.b2-adaptive-step:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-blue);
+}
+
+.b2-adaptive-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+
+.b2-adaptive-arrow {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.project-card.is-adaptive-match {
+  border-color: rgba(77, 163, 255, 0.58);
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular),
+    0 0 0 1px rgba(77, 163, 255, 0.28),
+    0 18px 44px rgba(0, 102, 204, 0.16);
+}
+
+.project-adaptive-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.36);
+}
+
 /* ==========================================================================
    04 / Education, Academic Papers & 250+ Honors Vault
    ========================================================================== */

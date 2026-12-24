@@ -238,11 +238,21 @@ export default {
       }
 
       const persona = String(body?.persona || "general");
+      const lang = body?.lang === "en" ? "en" : "zh";
+      const taskType = String(body?.taskType || "chat");
       const personaTip =
         persona === "hr" ? "当前视角：HR 招聘官，聚焦履历亮点、量化结果与初筛建议。" :
         persona === "lead" ? "当前视角：业务负责人，聚焦架构取舍、防幻觉评测与推进阻力。" :
         persona === "jd" ? "当前视角：JD 匹配诊断，输出总分、维度匹配与面试追问。" :
         "当前视角：通用导览。";
+      const langTip = lang === "en"
+        ? "\nLanguage requirement: Reply in fluent, concise, executive-ready English tailored for international tech/product interviews."
+        : "";
+      const taskTip = taskType === "hr_brief"
+        ? "\nTask requirement: Output a polished referral brief paragraph only, with verified numbers."
+        : taskType === "travel_sandbox"
+          ? "\nTask requirement: Concise simulated demo response (no private/confidential real figures)."
+          : "";
 
       const contents = [];
       const history = Array.isArray(body?.history) ? body.history.slice(-6) : [];
@@ -257,13 +267,15 @@ export default {
         parts: [{ text: message + (body?.currentProject ? `\n（当前浏览项目：${body.currentProject}）` : "") }]
       });
 
-      const result = await callGeminiWithAutoModel(env, contents, personaTip);
+      const result = await callGeminiWithAutoModel(env, contents, personaTip + langTip + taskTip);
 
       return new Response(
         JSON.stringify({
           reply: result.reply,
           provider: result.provider,
-          followups: ["30 秒总结他的核心优势", "盘点他的 AI 大模型与 Agent 实战", "对比搜狐 / 京东 / 蔚来三段经历"]
+          followups: lang === "en"
+            ? ["30-second executive pitch", "Audit his AI Agent & RAG production work", "Compare Sohu / JD.com / NIO experiences"]
+            : ["30 秒总结他的核心优势", "盘点他的 AI 大模型与 Agent 实战", "对比搜狐 / 京东 / 蔚来三段经历"]
         }),
         { status: 200, headers: { ...headers, "Content-Type": "application/json" } }
       );

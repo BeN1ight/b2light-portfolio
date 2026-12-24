@@ -123,6 +123,7 @@
     isOpen: false,
     isFullscreen: false,
     persona: "general",
+    lang: "zh",
     history: [],
     isStreaming: false,
     streamTimer: 0,
@@ -130,23 +131,54 @@
     initialized: false
   };
 
+  try {
+    if (window.sessionStorage.getItem("b2light_ai_lang") === "en") state.lang = "en";
+  } catch (_) {}
+
   var els = {};
 
   function getKB() { return window.B2LIGHT_AI_KB || {}; }
   function getEngine() { return window.B2LIGHT_AI_ENGINE || null; }
   function getConfig() { return window.B2LIGHT_AI_CONFIG || {}; }
+  function isEn() { return state.lang === "en"; }
 
   function updateModeIndicator() {
     var engine = getEngine();
     var endpoint = engine ? engine.getActiveEndpoint() : "";
     if (!els.modePill) return;
     if (endpoint) {
-      els.modePill.textContent = "云端 AI 已连接";
+      els.modePill.textContent = isEn() ? "Gemini Live" : "云端 AI 已连接";
       els.modePill.classList.add("is-cloud");
     } else {
-      els.modePill.textContent = "本地智库 · 零延迟";
+      els.modePill.textContent = isEn() ? "Local KB" : "本地智库 · 零延迟";
       els.modePill.classList.remove("is-cloud");
     }
+  }
+
+  function updateLanguageChrome() {
+    if (!els.overlay) return;
+    var en = isEn();
+    if (els.langBtn) {
+      els.langBtn.textContent = en ? "中" : "EN";
+      els.langBtn.title = en ? "切换为中文" : "Switch to English Interview Mode";
+    }
+    var sub = els.overlay.querySelector(".b2-ai-sub");
+    if (sub) sub.textContent = en ? "Portfolio AI · Lenses · JD Match · Tools" : "作品集解读 · 视角切换 · JD 匹配诊断";
+    var footSpans = els.overlay.querySelectorAll(".b2-ai-composer-foot span");
+    if (footSpans[0]) footSpans[0].textContent = en ? "Enter send · Shift+Enter newline · Esc close" : "Enter 发送 · Shift+Enter 换行 · Esc 关闭";
+    if (footSpans[1]) footSpans[1].textContent = en ? "Grounded with clickable citations" : "回答可溯源至站内页面";
+    var fabLabel = els.fab ? els.fab.querySelector("span:nth-child(2)") : null;
+    if (fabLabel) fabLabel.textContent = en ? "Ask AI" : "问问 AI";
+    if (els.contextBtn) els.contextBtn.textContent = en ? "✦ Summarize" : "✦ 一键总结";
+
+    var engine = getEngine();
+    var personas = engine && engine.getPersonas ? engine.getPersonas(state.lang) : (getKB().personas || {});
+    els.overlay.querySelectorAll("[data-ai-persona]").forEach(function (btn) {
+      var k = btn.getAttribute("data-ai-persona");
+      if (personas[k]) btn.textContent = personas[k].label;
+    });
+    updateModeIndicator();
+    updateContextBanner();
   }
 
   function renderSkillCardHtml(capabilities) {
@@ -160,11 +192,42 @@
         '</div>'
       );
     }).join("");
-    return '<div class="b2-ai-skill-card"><div class="b2-ai-card-head"><span>核心能力维度评估</span><span>基于公开战绩</span></div>' + rows + '</div>';
+    return '<div class="b2-ai-skill-card"><div class="b2-ai-card-head"><span>' + (isEn() ? "Core Capability Matrix" : "核心能力维度评估") + '</span><span>' + (isEn() ? "Verified Impact" : "基于公开战绩") + '</span></div>' + rows + '</div>';
+  }
+
+  function renderToolTraceHtml(toolCalls) {
+    if (!Array.isArray(toolCalls) || !toolCalls.length) return "";
+    var badges = toolCalls.map(function (tc) {
+      return '<span class="b2-ai-tool-badge">⚡ ' + escapeHtml(tc.label || tc.name) + ' ✓</span>';
+    }).join("");
+    return '<div class="b2-ai-tool-trace"><span class="b2-ai-tool-kicker">Function Calling</span>' + badges + '</div>';
+  }
+
+  function renderBriefCardHtml(card) {
+    if (!card) return "";
+    var en = card.lang === "en";
+    var qHtml = (card.questions || []).map(function (q, i) {
+      return '<li>' + (i + 1) + '. ' + escapeHtml(q) + '</li>';
+    }).join("");
+    return (
+      '<div class="b2-ai-brief-card">' +
+        '<div class="b2-ai-brief-head">' +
+          '<div>' +
+            '<div class="b2-ai-brief-kicker">📋 ' + (en ? "HR REFERRAL BRIEF" : "HR 推荐简报 · 可直发飞书/钉钉") + '</div>' +
+            '<div class="b2-ai-brief-role">' + escapeHtml(card.roleTitle) + '</div>' +
+          '</div>' +
+          '<button type="button" class="b2-ai-brief-copy" data-copy-brief>' + (en ? "Copy Brief" : "一键复制") + '</button>' +
+        '</div>' +
+        '<div class="b2-ai-brief-fit">' + escapeHtml(card.fitTag) + '</div>' +
+        '<p class="b2-ai-brief-pitch">' + escapeHtml(card.pitch) + '</p>' +
+        '<div class="b2-ai-brief-qbox"><strong>' + (en ? "Recommended Screening Questions" : "建议初筛 3 问") + '</strong><ul>' + qHtml + '</ul></div>' +
+      '</div>'
+    );
   }
 
   function renderJdCardHtml(report) {
     if (!report) return "";
+    var en = isEn();
     var pct = Math.min(100, Math.max(0, Number(report.overallScore) || 0));
     var tags = (report.matchedKeywords || []).map(function (kw) {
       return '<span class="b2-ai-jd-tag">' + escapeHtml(kw) + '</span>';
@@ -177,34 +240,39 @@
         '</div>'
       );
     }).join("");
+    var applyBtn = Array.isArray(report.recommendedHomeIds) && report.recommendedHomeIds.length
+      ? '<button type="button" class="b2-ai-jd-apply-btn" data-apply-adaptive>' + (en ? "✨ Apply to Homepage: Highlight Matching Projects" : "✨ 应用到首页：动态高亮匹配作品与路线") + '</button>'
+      : "";
 
     return (
       '<div class="b2-ai-jd-card">' +
         '<div class="b2-ai-jd-top">' +
           '<div class="b2-ai-jd-ring" style="--jd-pct:' + pct + '"><span>' + pct + '</span></div>' +
-          '<div class="b2-ai-jd-summary"><h4>JD 综合匹配得分</h4><p>' + escapeHtml(report.level || "") + '</p></div>' +
+          '<div class="b2-ai-jd-summary"><h4>' + (en ? "JD Fit Score" : "JD 综合匹配得分") + '</h4><p>' + escapeHtml(report.level || "") + '</p></div>' +
         '</div>' +
         (tags ? '<div class="b2-ai-jd-tags">' + tags + '</div>' : '') +
         '<div style="display:flex;flex-direction:column;gap:8px;">' + dims + '</div>' +
+        applyBtn +
       '</div>'
     );
   }
 
   function renderSourcesHtml(sources) {
     if (!Array.isArray(sources) || !sources.length) return "";
+    var en = isEn();
     var cards = sources.map(function (s) {
       var href = resolveHref(s.href);
       var target = s.external ? ' target="_blank" rel="noopener noreferrer"' : "";
       return (
         '<a class="b2-ai-source-card" href="' + escapeHtml(href) + '"' + target + '>' +
           '<span class="b2-ai-source-title">' + escapeHtml(s.title) + '</span>' +
-          '<span class="b2-ai-source-meta"><span>' + escapeHtml(s.meta || s.badge || "站内页面") + '</span><span class="b2-ai-source-go">查看 →</span></span>' +
+          '<span class="b2-ai-source-meta"><span>' + escapeHtml(s.meta || s.badge || (en ? "Portfolio" : "站内页面")) + '</span><span class="b2-ai-source-go">' + (en ? "Open →" : "查看 →") + '</span></span>' +
         '</a>'
       );
     }).join("");
     return (
       '<div class="b2-ai-sources">' +
-        '<div class="b2-ai-sources-label">可溯源引用卡片（点击直达）</div>' +
+        '<div class="b2-ai-sources-label">' + (en ? "Clickable Citations" : "可溯源引用卡片（点击直达）") + '</div>' +
         '<div class="b2-ai-sources-grid">' + cards + '</div>' +
       '</div>'
     );
@@ -263,17 +331,27 @@
     container.querySelectorAll("[data-ai-prompt]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var promptText = btn.getAttribute("data-ai-prompt") || "";
-        if (promptText === "切换 JD 诊断：评估具体岗位") {
+        if (promptText === "切换 JD 诊断：评估具体岗位" || promptText === "JD Match") {
           setPersona("jd");
+          return;
+        }
+        if (promptText === "Generate English recruiter brief") {
+          generateHrBrief("ai");
           return;
         }
         ask(promptText, { isPreset: true });
       });
     });
+    container.querySelectorAll("[data-ai-hr-brief]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        generateHrBrief(btn.getAttribute("data-ai-hr-brief") || "ai");
+      });
+    });
     container.querySelectorAll("[data-ai-sample-jd]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var idx = Number(btn.getAttribute("data-ai-sample-jd"));
-        var samples = getKB().sampleJDs || [];
+        var engine = getEngine();
+        var samples = engine && engine.getSampleJDs ? engine.getSampleJDs(state.lang) : (getKB().sampleJDs || []);
         if (samples[idx] && els.textarea) {
           els.textarea.value = samples[idx].text;
           autoResizeTextarea();
@@ -294,6 +372,8 @@
 
     function renderExtrasAndMeta() {
       var extraHtml = "";
+      if (result.toolCalls && result.toolCalls.length) extraHtml += renderToolTraceHtml(result.toolCalls);
+      if (result.briefCard) extraHtml += renderBriefCardHtml(result.briefCard);
       if (result.jdReport) extraHtml += renderJdCardHtml(result.jdReport);
       if (result.skillCard) extraHtml += renderSkillCardHtml(result.skillCard);
       extraHtml += renderSourcesHtml(result.sources);
@@ -308,23 +388,59 @@
       extras.innerHTML = extraHtml;
       attachFollowupHandlers(extras);
 
+      var copyBriefBtn = extras.querySelector("[data-copy-brief]");
+      if (copyBriefBtn && result.briefCard) {
+        copyBriefBtn.addEventListener("click", function () {
+          var c = result.briefCard;
+          var plain = [c.pitch, "", (c.lang === "en" ? "Screening Questions:" : "建议初筛问题：")].concat(
+            (c.questions || []).map(function (q, i) { return (i + 1) + ". " + q; })
+          ).join("\n");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(plain).then(function () {
+              copyBriefBtn.textContent = c.lang === "en" ? "Copied ✓" : "已复制 ✓";
+              setTimeout(function () { copyBriefBtn.textContent = c.lang === "en" ? "Copy Brief" : "一键复制"; }, 1800);
+            }).catch(function () {});
+          }
+        });
+      }
+
+      var applyBtn = extras.querySelector("[data-apply-adaptive]");
+      if (applyBtn && result.jdReport) {
+        applyBtn.addEventListener("click", function () {
+          var plan = {
+            roleLabel: result.jdReport.roleLabel || (isEn() ? "Target Role" : "目标匹配岗位"),
+            overallScore: result.jdReport.overallScore,
+            recommendedHomeIds: result.jdReport.recommendedHomeIds,
+            lang: state.lang
+          };
+          if (window.B2lightSiteActions && window.B2lightSiteActions.applyAdaptiveRoute) {
+            window.B2lightSiteActions.applyAdaptiveRoute(plan);
+            applyBtn.textContent = isEn() ? "✓ Applied to Homepage" : "✓ 已高亮并排序首页作品";
+            if (window.innerWidth <= 768) close();
+          } else {
+            try { window.sessionStorage.setItem("b2light_adaptive_route", JSON.stringify(plan)); } catch (_) {}
+            window.location.href = resolveHref("index.html#projects");
+          }
+        });
+      }
+
       if (result.mode === "cloud") {
-        sourceTag.textContent = "✦ 云端大模型回答" + (result.provider ? " · " + result.provider : "");
+        sourceTag.textContent = (isEn() ? "✦ Cloud LLM" : "✦ 云端大模型回答") + (result.provider ? " · " + result.provider : "");
       } else if (result.fallback) {
-        sourceTag.textContent = "本地智库兜底（" + (result.fallbackReason || "云端暂不可用") + "）";
+        sourceTag.textContent = isEn() ? "Local KB fallback" : ("本地智库兜底（" + (result.fallbackReason || "云端暂不可用") + "）");
       } else {
-        sourceTag.textContent = "本地智库 · 基于站内公开资料";
+        sourceTag.textContent = isEn() ? "Local KB · Grounded" : "本地智库 · 基于站内公开资料";
       }
 
       var copyBtn = document.createElement("button");
       copyBtn.type = "button";
       copyBtn.className = "b2-ai-meta-btn";
-      copyBtn.textContent = "复制";
+      copyBtn.textContent = isEn() ? "Copy" : "复制";
       copyBtn.addEventListener("click", function () {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(fullText).then(function () {
-            copyBtn.textContent = "已复制";
-            setTimeout(function () { copyBtn.textContent = "复制"; }, 1600);
+            copyBtn.textContent = isEn() ? "Copied" : "已复制";
+            setTimeout(function () { copyBtn.textContent = isEn() ? "Copy" : "复制"; }, 1600);
           }).catch(function () {});
         }
       });
@@ -366,36 +482,60 @@
     stopStreaming();
     els.streamInner.innerHTML = "";
     var kb = getKB();
-    var pDef = (kb.personas && kb.personas[state.persona]) || {
-      welcome: "你好，我是 **B2light AI**，可以帮你快速了解作品集与核心能力。",
-      placeholder: "输入你的问题...",
-      quickPrompts: ["30 秒总结他的核心优势"]
+    var engine = getEngine();
+    var personas = engine && engine.getPersonas ? engine.getPersonas(state.lang) : (kb.personas || {});
+    var pDef = personas[state.persona] || {
+      welcome: isEn() ? "Hi, I'm **B2light AI**." : "你好，我是 **B2light AI**，可以帮你快速了解作品集与核心能力。",
+      placeholder: isEn() ? "Ask anything..." : "输入你的问题...",
+      quickPrompts: isEn() ? ["30-second executive pitch"] : ["30 秒总结他的核心优势"]
     };
 
     if (els.textarea) els.textarea.placeholder = pDef.placeholder;
+    if (els.sendBtn) els.sendBtn.textContent = isEn() ? "Send" : "发送";
 
     var welcomeEl = document.createElement("div");
     welcomeEl.className = "b2-ai-msg b2-ai-msg--assistant";
+
+    var briefRowHtml = "";
+    if (state.persona === "hr" && kb.hrBriefTracks) {
+      briefRowHtml =
+        '<div class="b2-ai-brief-triggers">' +
+          '<span class="b2-ai-brief-trigger-label">📋 ' + (isEn() ? "One-click Referral Brief:" : "一键生成 HR 推荐简报：") + '</span>' +
+          '<div class="b2-ai-chips">' +
+            Object.keys(kb.hrBriefTracks).map(function (k) {
+              var tr = kb.hrBriefTracks[k];
+              return '<button type="button" class="b2-ai-chip b2-ai-chip--jd" data-ai-hr-brief="' + k + '">✦ ' + escapeHtml(isEn() ? tr.labelEn : tr.labelZh) + '</button>';
+            }).join("") +
+          '</div>' +
+        '</div>';
+    }
 
     var chipsHtml = (pDef.quickPrompts || []).map(function (prompt) {
       return '<button type="button" class="b2-ai-chip" data-ai-prompt="' + escapeHtml(prompt) + '">' + escapeHtml(prompt) + '</button>';
     }).join("");
 
     var sampleJdHtml = "";
-    if (state.persona === "jd" && Array.isArray(kb.sampleJDs)) {
+    var samples = engine && engine.getSampleJDs ? engine.getSampleJDs(state.lang) : (kb.sampleJDs || []);
+    if (state.persona === "jd" && Array.isArray(samples)) {
       sampleJdHtml =
         '<div class="b2-ai-sample-jds">' +
-          kb.sampleJDs.map(function (s, i) {
+          samples.map(function (s, i) {
             return '<button type="button" class="b2-ai-chip b2-ai-chip--jd" data-ai-sample-jd="' + i + '">✦ ' + escapeHtml(s.label) + '</button>';
           }).join("") +
         '</div>';
     }
 
+    var toolHintHtml = state.persona === "general"
+      ? '<div class="b2-ai-tool-hint">' + (isEn() ? 'Try controlling the page: <code>Switch to light mode & show hardware only</code>' : '试试一句话操控网页：<code>切到浅色模式，只看硬件作品</code>') + '</div>'
+      : '';
+
     welcomeEl.innerHTML =
       '<div class="b2-ai-bubble">' +
         renderMarkdownSafe(pDef.welcome) +
+        briefRowHtml +
         (chipsHtml ? '<div class="b2-ai-chips">' + chipsHtml + '</div>' : '') +
         sampleJdHtml +
+        toolHintHtml +
       '</div>';
 
     els.streamInner.appendChild(welcomeEl);
@@ -461,6 +601,7 @@
             '</div>' +
           '</div>' +
           '<div class="b2-ai-header-actions">' +
+            '<button type="button" class="b2-ai-lang-btn" id="b2-ai-lang-btn" title="Switch to English Interview Mode">EN</button>' +
             '<button type="button" class="b2-ai-icon-btn" id="b2-ai-clear-btn" title="清空对话" aria-label="清空对话">' + TRASH_SVG + '</button>' +
             '<button type="button" class="b2-ai-icon-btn" id="b2-ai-fullscreen-btn" title="全屏 / 抽屉切换" aria-label="全屏 / 抽屉切换">' + EXPAND_SVG + '</button>' +
             '<button type="button" class="b2-ai-icon-btn" id="b2-ai-close-btn" title="关闭（Esc）" aria-label="关闭窗口">✕</button>' +
@@ -502,6 +643,7 @@
     els.textarea = overlay.querySelector("#b2-ai-textarea");
     els.sendBtn = overlay.querySelector("#b2-ai-send-btn");
     els.fullscreenBtn = overlay.querySelector("#b2-ai-fullscreen-btn");
+    els.langBtn = overlay.querySelector("#b2-ai-lang-btn");
 
     // 绑定交互事件
     fab.addEventListener("click", function () { open(); });
@@ -510,6 +652,11 @@
     });
     overlay.querySelector("#b2-ai-close-btn").addEventListener("click", close);
     els.fullscreenBtn.addEventListener("click", toggleFullscreen);
+    if (els.langBtn) {
+      els.langBtn.addEventListener("click", function () {
+        setLanguage(state.lang === "en" ? "zh" : "en");
+      });
+    }
     overlay.querySelector("#b2-ai-clear-btn").addEventListener("click", function () {
       state.history = [];
       renderWelcome();
@@ -554,9 +701,71 @@
     // 详情页自动注入顶栏「✦ AI 总结」按钮与 ⌘K 快捷键
     injectDetailPageEnhancements();
 
-    updateModeIndicator();
-    updateContextBanner();
+    updateLanguageChrome();
     renderWelcome();
+  }
+
+  function executeToolCalls(toolCalls) {
+    if (!Array.isArray(toolCalls) || !toolCalls.length) return [];
+    var actions = window.B2lightSiteActions;
+    var executed = [];
+    toolCalls.forEach(function (tc) {
+      var ok = false;
+      var args = tc.args || {};
+      if (tc.name === "setLanguage") {
+        setLanguage(args.lang, true);
+        ok = true;
+      } else if (tc.name === "setTheme") {
+        if (actions && actions.setTheme) {
+          ok = actions.setTheme(args.theme);
+        } else {
+          if (args.theme === "light") document.documentElement.removeAttribute("data-theme");
+          else document.documentElement.setAttribute("data-theme", "dark");
+          try { window.localStorage.setItem("b2light_theme", args.theme); } catch (_) {}
+          ok = true;
+        }
+      } else if (actions && typeof actions[tc.name] === "function") {
+        if (tc.name === "filterProjects") ok = actions.filterProjects(args.category);
+        else if (tc.name === "scrollToSection") ok = actions.scrollToSection(args.section);
+        else if (tc.name === "openExperience") ok = actions.openExperience(args.company);
+        else if (tc.name === "openPaper") ok = actions.openPaper(args.index);
+        else if (tc.name === "openAwards") ok = actions.openAwards(args.query || "");
+        else if (tc.name === "clearAdaptiveRoute") ok = actions.clearAdaptiveRoute();
+      }
+      if (ok) executed.push(tc);
+    });
+    return executed;
+  }
+
+  function setLanguage(lang, silent) {
+    state.lang = lang === "en" ? "en" : "zh";
+    try { window.sessionStorage.setItem("b2light_ai_lang", state.lang); } catch (_) {}
+    updateLanguageChrome();
+    if (!silent) {
+      state.history = [];
+      renderWelcome();
+      scrollToBottom();
+    }
+  }
+
+  async function generateHrBrief(trackId) {
+    if (!state.initialized) init();
+    if (!state.isOpen) open();
+
+    var kb = getKB();
+    var engine = getEngine();
+    var tr = kb.hrBriefTracks && kb.hrBriefTracks[trackId] ? kb.hrBriefTracks[trackId] : null;
+    var label = tr ? (isEn() ? "Generate HR referral brief: " + tr.roleEn : "一键生成 HR 推荐简报：" + tr.roleZh) : (isEn() ? "Generate HR brief" : "生成 HR 推荐简报");
+
+    stopStreaming();
+    appendUserBubble(label);
+    state.history.push({ role: "user", content: label });
+    var shell = createAssistantShell();
+    var res = engine && engine.generateHrBrief
+      ? await engine.generateHrBrief(trackId, { lang: state.lang })
+      : { text: "Brief generator unavailable.", mode: "local" };
+    state.history.push({ role: "assistant", content: res.text });
+    finalizeAssistantMessage(shell, res, false);
   }
 
   function injectDetailPageEnhancements() {
@@ -714,17 +923,23 @@
 
     var shell = createAssistantShell();
     var engine = getEngine();
+    var detectedTools = engine && engine.detectToolCalls ? engine.detectToolCalls(text, state.lang) : [];
+    var executedTools = executeToolCalls(detectedTools);
+
     var res;
     if (engine) {
       res = await engine.ask(text, {
         persona: state.persona,
+        lang: state.lang,
         currentProject: state.currentSlug,
         history: state.history,
-        isPreset: Boolean(options && options.isPreset)
+        isPreset: Boolean(options && options.isPreset),
+        toolCalls: executedTools
       });
     } else {
-      res = { text: "本地知识引擎尚未加载完成，请稍后重试。", mode: "local" };
+      res = { text: isEn() ? "Knowledge engine loading..." : "本地知识引擎尚未加载完成，请稍后重试。", mode: "local" };
     }
+    if (executedTools.length) res.toolCalls = executedTools;
 
     state.history.push({ role: "assistant", content: res.text });
     finalizeAssistantMessage(shell, res, false);
@@ -749,6 +964,7 @@
     if (engine && engine.getActiveEndpoint()) {
       res = await engine.ask(promptLabel, {
         persona: state.persona,
+        lang: state.lang,
         currentProject: slug || state.currentSlug,
         history: state.history,
         isPreset: false,
@@ -777,6 +993,7 @@
     if (engine && engine.getActiveEndpoint()) {
       res = await engine.ask(promptLabel, {
         persona: state.persona,
+        lang: state.lang,
         currentProject: state.currentSlug,
         history: state.history,
         isPreset: false,
@@ -801,7 +1018,9 @@
     ask: ask,
     summarizeProject: summarizeProject,
     summarizeExperience: summarizeExperience,
-    setPersona: setPersona
+    setPersona: setPersona,
+    setLanguage: setLanguage,
+    generateHrBrief: generateHrBrief
   };
 
   if (document.readyState !== "loading") {

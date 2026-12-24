@@ -1329,8 +1329,10 @@
     var jdReport = {
       overallScore: overallScore,
       level: levelLabel,
+      roleLabel: inferRoleLabel(raw, matchedDims, "zh"),
       matchedKeywords: allHits.slice(0, 12),
-      dimensions: matchedDims.slice(0, 6)
+      dimensions: matchedDims.slice(0, 6),
+      recommendedHomeIds: mapSlugsToHomeIds(candidateSlugs)
     };
 
     var sourceSlugs = candidateSlugs.length ? candidateSlugs : ["sohu-travel", "sohu-copyright", "jingyi-academy"];
@@ -1348,10 +1350,606 @@
     };
   }
 
+  // ========================================================================
+  // AI 2.0 扩展：双语库 / HR 推荐简报 / Function Calling / 首页映射 / 差旅沙盒
+  // ========================================================================
+
+  var CAPABILITIES_EN = [
+    {
+      name: "Complex B2B Redesign & Governance",
+      score: 95,
+      evidence: "Copyright menus 218→89 (7s→2s) · Travel ops -80% · RBAC multi-tenant"
+    },
+    {
+      name: "AI Agent & LLM Production Delivery",
+      score: 93,
+      evidence: "Huwuyuan dual-track RAG + Sub-Agent · AI Itinerary · NL2BI · AI Exam"
+    },
+    {
+      name: "Industrial Design & Multi-Platform UI/UX",
+      score: 94,
+      evidence: "115 design specs · 250+ design awards · Rhino / C4D / Figma / ProtoPie"
+    },
+    {
+      name: "Cross-functional Ownership",
+      score: 94,
+      evidence: "Sohu Employee of the Year · 9 key projects · 200+ shipped improvements"
+    },
+    {
+      name: "Monetization & Data-Driven Growth",
+      score: 91,
+      evidence: "JD self-op sales +56% · Purchase CVR +32% · A/B tests & Kano / QFD"
+    }
+  ];
+
+  var PERSONAS_EN = {
+    general: {
+      id: "general",
+      label: "Overview",
+      welcome:
+        "Hi, I'm **B2light AI** 👋\nAsk me anything about **Liangliang Ben (B2light)** — 4 years across Sohu, JD.com, and NIO, covering AI Agents, complex B2B redesigns, and monetization — or paste a JD for instant fit analysis.",
+      placeholder: "Ask about his AI projects, B2B redesigns, or paste a JD...",
+      quickPrompts: [
+        "30-second executive pitch",
+        "Audit his AI Agent & RAG production work",
+        "Compare Sohu / JD.com / NIO experiences",
+        "What makes his industrial design background unique?"
+      ]
+    },
+    hr: {
+      id: "hr",
+      label: "Recruiter",
+      welcome:
+        "**Recruiter Lens** enabled 🎯\nI'll highlight career trajectory, verified business metrics, education/honors, and give you one-click **200-word referral briefs** ready to paste into Slack, Teams, or Feishu.",
+      placeholder: "Ask for a screening summary, education, or interview checklist...",
+      quickPrompts: [
+        "1-minute recruiter screening note",
+        "Summarize education, papers & 250+ awards",
+        "Best 3 screening questions to ask?"
+      ]
+    },
+    lead: {
+      id: "lead",
+      label: "Hiring Mgr",
+      welcome:
+        "**Hiring Manager Lens** enabled 🧠\nLet's dive into **architecture trade-offs, RAG hallucination guardrails, evaluation gates, legacy migration risks**, and real ROI attribution.",
+      placeholder: "e.g., How did Huwuyuan prevent policy hallucinations?",
+      quickPrompts: [
+        "Deep-dive: Huwuyuan dual-track RAG guardrails",
+        "How were 218 menus cut to 89 without breaking ops?",
+        "Break down JD.com's +32% conversion lift"
+      ]
+    },
+    jd: {
+      id: "jd",
+      label: "JD Match",
+      welcome:
+        "**JD Match Mode** enabled 📊\nPaste any Job Description (or try a sample below) to get an **8-dimension fit score, evidence chain, and one-click adaptive portfolio highlighting** on the homepage.",
+      placeholder: "Paste a Job Description here and press Enter...",
+      quickPrompts: [
+        "30-second executive pitch",
+        "Is he stronger in AI PM or B2B Platform PM?"
+      ]
+    }
+  };
+
+  var SAMPLE_JDS_EN = [
+    {
+      label: "Sample JD: Senior AI Product Manager (Agent / LLM)",
+      text:
+        "Role: Senior AI Product Manager (Enterprise Agent & RAG)\n" +
+        "Responsibilities: Lead 0-to-1 enterprise AI Agent and RAG knowledge systems, design Function Calling tools and Multi-Agent orchestration, build evaluation sets and hallucination guardrails, optimize latency and accuracy, and ship with engineering.\n" +
+        "Requirements: 3+ years PM experience, proven LLM / NL2BI / AIGC launches, strong B2B workflow & RBAC understanding, data-driven iteration, rapid AI prototyping is a big plus."
+    },
+    {
+      label: "Sample JD: Staff B2B Platform PM (ERP / Redesign)",
+      text:
+        "Role: Senior B2B Platform Product Manager (Core Systems & ERP)\n" +
+        "Responsibilities: Own architecture streamlining and end-to-end redesign of legacy ERP, procurement, contract, payment, RBAC multi-tenant, and e-invoice compliance workflows; drive measurable operational cost reduction.\n" +
+        "Requirements: 3-5 years big-tech B2B experience, successful legacy migration track record, sharp domain modeling, A/B experimentation and strong UI/UX craft preferred."
+    }
+  ];
+
+  var HR_BRIEF_TRACKS = {
+    ai: {
+      id: "ai",
+      labelZh: "推 AI 产品岗",
+      labelEn: "For AI PM Role",
+      roleZh: "高级 AI 产品经理（Agent / 大模型方向）",
+      roleEn: "Senior AI Product Manager (Agent / LLM)",
+      fitTagZh: "推荐等级：强烈推荐（S 级匹配）",
+      fitTagEn: "Recommendation: Strong Yes (Tier-1 Fit)",
+      pitchZh:
+        "【候选人推荐】贲亮亮（B2light）｜4年大厂产研（搜狐年度优秀员工 / 京东23届JDS / 蔚来实习）｜华东理工（211）工学硕士前5%。核心优势在于「真实 AI Agent 工程化落地 + 复杂 B 端业务抽象」双轮驱动：在搜狐从0到1上线差旅 AI 助手「狐务员」（双轨 RAG + 动态职级规则 + 权限隔离查单）并作为子 Agent 接入集团主 Agent，达成首字≤3s、强规则准确率≥90%、一次解决率≥70%，同步落地智能行程规划与 NL2BI 看板；在京东推进大模型 AIGC、AI 考试与评论区答疑（助手使用率75%），兼具250+设计奖与 AI 编程原型能力。建议优先安排业务一面。",
+      pitchEn:
+        "[Candidate Brief] Liangliang Ben (B2light) — 4 yrs PM across Sohu (Employee of the Year), JD.com (JDS), and NIO; M.Eng. ECUST (Top 5%). Rare blend of production AI Agent engineering and complex B2B systems: shipped 'Huwuyuan' at Sohu (dual-track RAG + RBAC order tools + corporate sub-Agent) hitting ≤3s TTFT, ≥90% policy accuracy, and ≥70% FCR, plus AI Itinerary & NL2BI. At JD.com, drove LLM AIGC, AI exams, and course Q&A (75% adoption). Also holds 250+ design awards and AI prototyping skills. Strong yes for hiring-manager screen.",
+      questionsZh: [
+        "「狐务员」如何区分静态制度 RAG 与动态职级规则，每周百条人工评测集怎么防止盲区？",
+        "将差旅助手做成子 Agent 接入公司主 Agent 时，意图路由与权限透传最难的坑是什么？",
+        "从 0 到 1 上线 AI 考试与评论区自动问答后，未覆盖长尾问题是如何做拒答与兜底的？"
+      ],
+      questionsEn: [
+        "How did Huwuyuan arbitrate between static policy RAG and dynamic employee-level rules, and how did you design the 100-sample weekly eval set?",
+        "What were the hardest routing and auth-isolation challenges when integrating the travel bot as a sub-Agent into the corporate main Agent?",
+        "In JD.com's AI Q&A and grading workflows, how did you measure hallucination risk and handle fallback gracefully?"
+      ],
+      slugs: ["sohu-travel", "jingyi-academy", "jd-course-building"]
+    },
+    b2b: {
+      id: "b2b",
+      labelZh: "推 B 端重构岗",
+      labelEn: "For B2B Platform Role",
+      roleZh: "高级 B 端产品经理（中台 / 核心系统重构）",
+      roleEn: "Senior B2B Product Manager (Core Systems / ERP)",
+      fitTagZh: "推荐等级：强烈推荐（S 级匹配）",
+      fitTagEn: "Recommendation: Strong Yes (Tier-1 Fit)",
+      pitchZh:
+        "【候选人推荐】贲亮亮（B2light）｜4年大厂产研（搜狐年度优秀员工 / 京东23届JDS / 蔚来实习）｜华东理工（211）工学硕士前5%。擅长高复杂度老系统重构与合规风控治理：在搜狐接手16年视频版权老系统，将218个子菜单瘦身至89个、核心页面7s→2s（提速70%）、分端权益校验年规避潜在诉讼损失50万+；主导集团差旅重构与数电票自动验真，日常运维减少80%、ES月结录票提效80%+。在京东从0到1搭建 RBAC 多租户中台等5个系统，统筹9个重点项目交付突出获评年度优秀。建议优先推给业务负责人。",
+      pitchEn:
+        "[Candidate Brief] Liangliang Ben (B2light) — 4 yrs PM across Sohu (Employee of the Year), JD.com (JDS), and NIO; M.Eng. ECUST (Top 5%). Proven complex B2B & legacy migration owner: streamlined Sohu's 16-year copyright system from 218 to 89 menus, cut core latency 7s→2s (-70%), and mitigated ¥500k+/yr litigation risk via rights validation. Redesigned corporate travel & e-invoice verification (-80% ops load, +80% monthly reconciliation speed). Built RBAC multi-tenant platforms and 5 zero-to-one systems at JD.com. Highly recommended for B2B platform interviews.",
+      questionsZh: [
+        "在保证线上业务零中断的前提下，你是如何推动 16 年版权老系统砍掉 129 个菜单的？",
+        "剧集级调增调减是如何确保「采购—合同—付款—资产—版权」五链路数据一致的？",
+        "差旅重构中允许「PR 后补与无预算非阻塞提交」，风险敞口靠什么机制闭环？"
+      ],
+      questionsEn: [
+        "How did you decommission 129 menus in a 16-year-old copyright system without disrupting live broadcasting or legal compliance?",
+        "How did episode-level budget adjustments keep procurement, contracts, payments, assets, and rights consistent?",
+        "When allowing deferred PR creation and non-blocking budget submission in travel, how did you contain financial risk?"
+      ],
+      slugs: ["sohu-copyright", "sohu-travel", "requirements-archive"]
+    },
+    growth: {
+      id: "growth",
+      labelZh: "推增长/体验岗",
+      labelEn: "For Growth / UX PM Role",
+      roleZh: "商业化增长 / 复合型体验产品经理",
+      roleEn: "Growth / Full-Stack UX Product Manager",
+      fitTagZh: "推荐等级：高度契合（A+ 匹配）",
+      fitTagEn: "Recommendation: High Fit (A+ Match)",
+      pitchZh:
+        "【候选人推荐】贲亮亮（B2light）｜4年大厂产研（搜狐年度优秀员工 / 京东23届JDS / 蔚来实习）｜双211工科硕（前5%）。兼备「商业化增长实绩 + 稀缺设计工程壁垒」：在京东鲸益学堂打通双支付、会员、拼团秒杀与二级分销，通过漏斗归因与 AB 测试推进200+项优化，带动自营月增注册+22%、月销售额+56%、购买转化率+32%；在蔚来主导加电 App 补能地图与近场3D路书（找站成功率+25%、筛选效率+32%）。拥有4篇EI/核心论文、13项专利软著、250+设计奖项及115项多端规范落地经验。",
+      pitchEn:
+        "[Candidate Brief] Liangliang Ben (B2light) — 4 yrs PM across Sohu, JD.com, and NIO; M.Eng. ECUST (Top 5%). Combines measurable monetization results with elite UX craft: at JD.com, launched dual payment, memberships, flash deals, and 2-tier referrals, driving +22% registrations, +56% monthly GMV, and +32% checkout conversion via 200+ A/B-tested iterations. At NIO, improved charger-finding success by +25% with 3D last-100m navigation. Backed by 4 EI/core papers, 13 patents/copyrights, 250+ design awards, and 115 multi-platform design specs.",
+      questionsZh: [
+        "鲸益学堂购买转化率 +32% 中，哪个核心漏斗假设与 AB 实验贡献最大？",
+        "如何把工业设计背景中的 Kano/QFD 与评论挖掘转化为互联网产品的迭代优先级？",
+        "在蔚来近场 3D 导航资源路书项目中，如何衡量「最后 100 米找桩」体验是否真正变好？"
+      ],
+      questionsEn: [
+        "Which funnel hypothesis and A/B test contributed most to JD.com's +32% checkout conversion lift?",
+        "How do you translate Kano/QFD and review mining from your research into weekly roadmap priorities?",
+        "How did you validate that NIO's 3D last-100m navigation truly reduced driver anxiety and search time?"
+      ],
+      slugs: ["jingyi-academy", "nio-c-end", "jd-uiux"]
+    }
+  };
+
+  // 反向映射：knowledge slug -> 首页 B2LIGHT_DATA.projects[].id
+  var SLUG_TO_HOME_ID = {
+    "sohu-copyright": "sohu-copyright",
+    "sohu-travel": "sohu-travel",
+    "jingyi-academy": "jingyi-school",
+    "swap-station": "power-swap",
+    "vertical-farm": "vertical-farm",
+    "lvji-app": "lvji-app",
+    "xinjing-app": "xinjing-app",
+    "concept-tractor": "concept-tractor",
+    "blade-harvester": "blade-harvester",
+    "duck-egg-earbuds": "egg-earbuds",
+    "osprey-bottle": "osprey-bottle",
+    "exhibition-boards": "exhibition-boards",
+    "illustrations": "illustration-design",
+    "other-works": "other-works-motion",
+    "jd": "jingyi-school",
+    "jd-certificate": "jingyi-school",
+    "jd-course-creator": "jingyi-school",
+    "jd-uiux": "jingyi-school",
+    "jd-3d-vi": "jingyi-school",
+    "jd-course-building": "jingyi-school",
+    "jd-online-edu": "jingyi-school",
+    "nio": "power-swap",
+    "nio-c-end": "power-swap",
+    "nio-b-end": "power-swap",
+    "nio-swap-screen": "power-swap",
+    "nio-virtual-human": "power-swap",
+    "nio-road-community": "power-swap",
+    "nio-esp": "power-swap",
+    "nio-digital-twin": "power-swap",
+    "nio-apaas": "power-swap",
+    "requirements-archive": "sohu-copyright",
+    "industrial-gallery": "exhibition-boards",
+    "smart-mower": "other-works-motion",
+    "sphinx-tractor": "other-works-motion",
+    "whale-car": "other-works-motion"
+  };
+
+  function mapSlugsToHomeIds(slugs) {
+    var out = [];
+    (slugs || []).forEach(function (slug) {
+      var homeId = SLUG_TO_HOME_ID[slug];
+      if (homeId && out.indexOf(homeId) === -1) out.push(homeId);
+    });
+    if (!out.length) return ["sohu-travel", "sohu-copyright", "jingyi-school"];
+    return out.slice(0, 5);
+  }
+
+  function inferRoleLabel(raw, matchedDims, lang) {
+    var lower = String(raw || "").toLowerCase();
+    var m = String(raw || "").match(/(?:岗位|职位|role)\s*[:：]\s*([^\n，,。]{2,26})/i);
+    if (m && m[1]) return m[1].trim();
+    if (/ai|llm|agent|rag|大模型|智能体/.test(lower)) return lang === "en" ? "AI Product Manager" : "AI 产品经理";
+    if (/b端|tob|erp|中台|重构|平台/.test(lower)) return lang === "en" ? "B2B Platform PM" : "高级 B 端产品经理";
+    if (/增长|商业化|growth|monetiz|conversion/.test(lower)) return lang === "en" ? "Growth Product Manager" : "商业化增长产品经理";
+    if (matchedDims && matchedDims[0]) return matchedDims[0].name;
+    return lang === "en" ? "Target Role" : "目标匹配岗位";
+  }
+
+  function getPersonas(lang) {
+    return lang === "en" ? PERSONAS_EN : PERSONAS;
+  }
+
+  function getSampleJDs(lang) {
+    return lang === "en" ? SAMPLE_JDS_EN : SAMPLE_JDS;
+  }
+
+  function getCapabilities(lang) {
+    return lang === "en" ? CAPABILITIES_EN : CAPABILITIES;
+  }
+
+  function buildLocalHrBrief(trackId, lang) {
+    var key = HR_BRIEF_TRACKS[trackId] ? trackId : "ai";
+    var t = HR_BRIEF_TRACKS[key];
+    var isEn = lang === "en";
+    var roleTitle = isEn ? t.roleEn : t.roleZh;
+    var fitTag = isEn ? t.fitTagEn : t.fitTagZh;
+    var pitch = isEn ? t.pitchEn : t.pitchZh;
+    var questions = isEn ? t.questionsEn : t.questionsZh;
+
+    var text = isEn
+      ? "### HR Referral Brief Ready · " + roleTitle + "\nI've prepared a concise copy-paste recommendation brief and 3 high-signal screening questions below."
+      : "### 已为你生成「HR 推荐简报」· " + roleTitle + "\n下方已整理好可直接发进飞书 / 钉钉群的 **200 字推荐语** 与 **3 道高区分度初筛题**，点按钮即可一键复制。";
+
+    return {
+      text: text,
+      mode: "local",
+      briefCard: {
+        track: key,
+        roleTitle: roleTitle,
+        fitTag: fitTag,
+        pitch: pitch,
+        questions: questions,
+        lang: isEn ? "en" : "zh"
+      },
+      sources: uniqueSources(t.slugs.map(makeProjectSource), 3),
+      followups: isEn
+        ? ["30-second executive pitch", "Audit his AI Agent & RAG production work", "JD Match"]
+        : ["30 秒总结他的核心优势", "盘点他的 AI 大模型与 Agent 实战", "切换 JD 诊断：评估具体岗位"]
+    };
+  }
+
+  async function generateHrBrief(trackId, options) {
+    var opts = options || {};
+    var lang = opts.lang === "en" ? "en" : "zh";
+    var key = HR_BRIEF_TRACKS[trackId] ? trackId : "ai";
+    var localRes = buildLocalHrBrief(key, lang);
+    var endpoint = getActiveEndpoint();
+    if (!endpoint) return localRes;
+
+    var prompt = lang === "en"
+      ? "Please write a crisp ~110-word recruiter referral brief for Liangliang Ben (B2light) targeting: " + localRes.briefCard.roleTitle + ". Output ONLY the referral paragraph (no markdown headers, no bullet points, no invented numbers)."
+      : "请为候选人贲亮亮（B2light）撰写一段约 180-220 字、适合 HR 直接发到飞书/钉钉群的岗位推荐语，目标岗位：" + localRes.briefCard.roleTitle + "。只输出推荐语正文一段话，不要标题、不要列表、不要编造未出现的数字。";
+
+    var cloudRes = await ask(prompt, {
+      persona: "hr",
+      lang: lang,
+      taskType: "hr_brief",
+      history: [],
+      isPreset: false,
+      fallbackResult: localRes
+    });
+
+    if (cloudRes.mode === "cloud" && cloudRes.text) {
+      var cleanPitch = cloudRes.text.replace(/^#+\s.*$/gm, "").replace(/\*\*/g, "").trim();
+      if (cleanPitch.length >= 60) {
+        localRes.briefCard = Object.assign({}, localRes.briefCard, { pitch: cleanPitch });
+      }
+      return {
+        text: lang === "en"
+          ? "### AI Referral Brief Ready · " + localRes.briefCard.roleTitle + "\nGenerated live via Gemini with verified portfolio evidence. Click **Copy Brief** to share directly."
+          : "### AI 推荐简报已实时生成 · " + localRes.briefCard.roleTitle + "\n已基于公开战绩由云端 Gemini 润色，点击卡片右上角 **一键复制** 即可直接发飞书 / 钉钉。",
+        mode: "cloud",
+        provider: cloudRes.provider,
+        briefCard: localRes.briefCard,
+        sources: localRes.sources,
+        followups: localRes.followups
+      };
+    }
+    return cloudRes;
+  }
+
+  // 前端 Function Calling 意图识别器（支持单指令与多指令串联）
+  function detectToolCalls(query, lang) {
+    var raw = String(query || "").trim();
+    var lower = raw.toLowerCase();
+    var calls = [];
+    var isEn = lang === "en";
+
+    if (/浅色|亮色|白天模式|银白主题|light\s*(mode|theme)|switch to light/.test(lower)) {
+      calls.push({ name: "setTheme", args: { theme: "light" }, label: isEn ? "setTheme(light)" : "切换浅色银白主题" });
+    } else if (/深色|暗色|黑夜模式|深空|钛金属|dark\s*(mode|theme)|switch to dark/.test(lower)) {
+      calls.push({ name: "setTheme", args: { theme: "dark" }, label: isEn ? "setTheme(dark)" : "切换深空钛金属主题" });
+    }
+
+    if (/英文模式|切换英文|用英文|english\s*mode|switch to english/.test(lower) && lang !== "en") {
+      calls.push({ name: "setLanguage", args: { lang: "en" }, label: "setLanguage(en)" });
+    } else if (/中文模式|切换中文|用中文|chinese\s*mode|switch to chinese/.test(lower) && lang !== "zh") {
+      calls.push({ name: "setLanguage", args: { lang: "zh" }, label: "切换简体中文模式" });
+    }
+
+    if (/恢复默认视图|清除高亮|重置筛选|clear\s*filter|reset\s*view/.test(lower)) {
+      calls.push({ name: "clearAdaptiveRoute", args: {}, label: isEn ? "clearAdaptiveRoute()" : "恢复默认作品视图" });
+    }
+
+    var filterArg = "";
+    if (/只看.*(硬件|工业|农机|耳机)|筛选.*(硬件|工业)|hardware\s*(only|projects)|industrial\s*design\s*only/.test(lower)) {
+      filterArg = "hardware";
+    } else if (/只看.*(视觉|展板|插画|手绘)|筛选.*(视觉|展板)|visual\s*(only|works)/.test(lower)) {
+      filterArg = "visual";
+    } else if (/只看.*(软件|产品|b\s*端|ai)|筛选.*(软件|产品|b\s*端)|software\s*(only|projects)/.test(lower)) {
+      filterArg = "software";
+    } else if (/全部作品|所有作品|显示全部|all\s*projects/.test(lower)) {
+      filterArg = "all";
+    }
+    if (filterArg) {
+      calls.push({ name: "filterProjects", args: { category: filterArg }, label: isEn ? "filterProjects(" + filterArg + ")" : "筛选项目(" + filterArg + ")" });
+      calls.push({ name: "scrollToSection", args: { section: "projects" }, label: isEn ? "scrollTo(projects)" : "定位至代表项目" });
+    }
+
+    if (/(打开|查看|浏览).*(全部奖项|专利清单|250|获奖)|(open|show).*(awards|patents)/.test(lower)) {
+      calls.push({ name: "openAwards", args: {}, label: isEn ? "openAwards()" : "打开奖项与专利库" });
+    } else if (/(打开|查看|弹出).*(换电站论文|第一篇论文|硕士论文)|open.*(swap.*paper|thesis)/.test(lower)) {
+      calls.push({ name: "openPaper", args: { index: 0 }, label: isEn ? "openPaper(0)" : "打开硕士论文摘要" });
+    } else if (/(打开|查看|弹出).*(需求预测论文|大数据论文|第二篇论文)/.test(lower)) {
+      calls.push({ name: "openPaper", args: { index: 1 }, label: isEn ? "openPaper(1)" : "打开需求预测论文" });
+    } else if (/(打开|查看|弹出).*(搜狐经历弹窗|搜狐详情)/.test(lower)) {
+      calls.push({ name: "openExperience", args: { company: "sohu" }, label: isEn ? "openExperience(sohu)" : "打开搜狐经历详情" });
+    } else if (/(打开|查看|弹出).*(京东经历弹窗|京东详情)/.test(lower)) {
+      calls.push({ name: "openExperience", args: { company: "jd" }, label: isEn ? "openExperience(jd)" : "打开京东经历详情" });
+    } else if (/(打开|查看|弹出).*(蔚来经历弹窗|蔚来详情)/.test(lower)) {
+      calls.push({ name: "openExperience", args: { company: "nio" }, label: isEn ? "openExperience(nio)" : "打开蔚来经历详情" });
+    } else if (!filterArg) {
+      if (/(跳到|滚到|定位到|带我看).*(联系|邮箱|微信)|scroll to contact/.test(lower)) {
+        calls.push({ name: "scrollToSection", args: { section: "contact" }, label: isEn ? "scrollTo(contact)" : "定位至联系方式" });
+      } else if (/(跳到|滚到|定位到|带我看).*(工作经历|履历|时间线)|scroll to experience/.test(lower)) {
+        calls.push({ name: "scrollToSection", args: { section: "experience" }, label: isEn ? "scrollTo(experience)" : "定位至工作经历" });
+      } else if (/(跳到|滚到|定位到|带我看).*(教育|论文|学术)|scroll to (academics|education)/.test(lower)) {
+        calls.push({ name: "scrollToSection", args: { section: "academics" }, label: isEn ? "scrollTo(academics)" : "定位至教育与论文" });
+      } else if (/(跳到|滚到|定位到|带我看).*(技能|擅长)|scroll to skills/.test(lower)) {
+        calls.push({ name: "scrollToSection", args: { section: "skills" }, label: isEn ? "scrollTo(skills)" : "定位至擅长方向" });
+      }
+    }
+
+    return calls;
+  }
+
+  function buildEnglishLocalAnswer(query, persona, opts) {
+    var q = String(query || "").toLowerCase();
+    var p = opts || {};
+
+    if (looksLikeJD(query)) {
+      var jdRes = evaluateJD(query);
+      var enRole = inferRoleLabel(query, jdRes.jdReport.dimensions, "en");
+      jdRes.jdReport.roleLabel = enRole;
+      jdRes.jdReport.level = jdRes.jdReport.overallScore >= 90 ? "Strong Match · Recommended to Interview" : "Core Fit · Worth Deep-Dive";
+      jdRes.text = [
+        "### JD Fit Diagnosis Complete · " + enRole,
+        "Overall Score: **" + jdRes.jdReport.overallScore + " / 100 (" + jdRes.jdReport.level + ")** across **" + jdRes.jdReport.dimensions.length + " matched dimensions**.",
+        "",
+        "Click **Apply to Homepage** below to dynamically highlight the top matching projects and curate a tailored reading path."
+      ].join("\n");
+      jdRes.followups = ["Generate English recruiter brief", "Deep-dive: Huwuyuan dual-track RAG guardrails"];
+      return jdRes;
+    }
+
+    if (/\b(salary|compensation|age|phone|private|address)\b/.test(q)) {
+      return {
+        text: "### Privacy & Grounding Boundary\nSpecific salary expectations and private identity details are intentionally excluded from this public knowledge base.\n\nPlease reach out directly:\n- **Email**: `" + PROFILE.email + "`\n- **WeChat**: `" + PROFILE.wechat + "`",
+        mode: "local",
+        sources: uniqueSources([makeProjectSource("sohu-travel")], 1),
+        followups: ["30-second executive pitch", "1-minute recruiter screening note"]
+      };
+    }
+
+    if (/brief|referral|recruiter|screening|1-minute/.test(q)) {
+      return buildLocalHrBrief("ai", "en");
+    }
+
+    if (/ai\s*agent|rag|huwuyuan|hallucination|nl2bi|llm/.test(q)) {
+      return {
+        text: [
+          "### Production AI Agent & LLM Track Record",
+          "Unlike demo-only AI portfolios, B2light shipped real enterprise AI systems inside **Sohu** and **JD.com**:",
+          "- **Sohu · Huwuyuan Travel AI Agent**: Dual-track architecture combining `static policy RAG` + `dynamic employee-level rules`, wired to RBAC-isolated order APIs and integrated as a **sub-Agent under the corporate main Agent**. Metrics: **≤3s TTFT**, **≥90% policy accuracy**, **≥70% first-contact resolution**, targeting **≥30% reduction** in repeat support tickets.",
+          "- **Sohu · AI Itinerary & NL2BI**: Generates compliant trip options with 1-click ticket fill-in; natural-language analytics dashboard for executives.",
+          "- **JD.com · AI Education Matrix (75% adoption)**: Integrated JD LLM for course copy/cover AIGC, AI exam auto-generation & rubric grading, and knowledge-grounded comment Q&A."
+        ].join("\n"),
+        mode: "local",
+        sources: uniqueSources([makeProjectSource("sohu-travel"), makeProjectSource("jingyi-academy"), makeProjectSource("jd-course-building")], 3),
+        followups: ["How were 218 menus cut to 89 without breaking ops?", "Generate English recruiter brief"]
+      };
+    }
+
+    if (/218|89|copyright|menu|legacy/.test(q)) {
+      return {
+        text: [
+          "### Sohu Video Copyright Redesign (16-Year Legacy System)",
+          "- **Problem**: 6 business lines, 218 fragmented menus, ~7s average page load, duplicate vendor entry, and scattered rights controls creating lawsuit exposure.",
+          "- **Solution**: Unified procurement hub, decommissioned 129 redundant menus (**218→89**), separated front/back-end for MySQL readiness, consolidated 3 release portals with automated rights-overlap validation, and decoupled original-series workflows.",
+          "- **Impact**: Core load **7s→2s (-70%)**, data entry **+30% faster (~80 person-days/yr saved)**, ops load **-15% to -50%**, and **¥500k+/yr** potential litigation avoided."
+        ].join("\n"),
+        mode: "local",
+        sources: uniqueSources([makeProjectSource("sohu-copyright"), makeProjectSource("requirements-archive")], 2),
+        followups: ["Deep-dive: Huwuyuan dual-track RAG guardrails", "Compare Sohu / JD.com / NIO experiences"]
+      };
+    }
+
+    if (/compare|trajectory|sohu.*jd|nio|experiences/.test(q)) {
+      return {
+        text: [
+          "### Career Arc: NIO → JD.com → Sohu",
+          "- **NIO Power (2021.09–2022.11 · Intern)**: Charging App & 3D last-100m navigation (**95%+ accuracy, +32% filtering, +25% station find rate**), B2B energy cloud UX, virtual human & swap-station HMI.",
+          "- **JD.com Logistics Tech (2022.12–2025.04 · JDS PM)**: 5 zero-to-one systems, 80+ features, AI teaching suite (**75% adoption**), dual-payment & referral growth (**+56% GMV, +32% CVR**), 115 multi-platform design specs.",
+          "- **Sohu (2025.04–Present · PM, Employee of the Year)**: Owns 9 key projects across corporate travel & video copyright, shipping the full travel AI Agent matrix (**-80% ops, +80% invoice audit**) and legacy copyright overhaul (**218→89 menus, 7s→2s**)."
+        ].join("\n"),
+        mode: "local",
+        sources: uniqueSources([makeProjectSource("sohu-travel"), makeProjectSource("sohu-copyright"), makeProjectSource("jd"), makeProjectSource("nio")], 4),
+        followups: ["30-second executive pitch", "JD Match"]
+      };
+    }
+
+    if (/education|paper|patent|award|degree|250/.test(q)) {
+      return {
+        text: [
+          "### Education, Research & Honors",
+          "- **East China University of Science and Technology (211)**: M.Eng. Industrial Design Engineering (**Top 5%, 3/68**), Shanghai Outstanding Graduate, First-Class Scholarship.",
+          "- **Hebei University of Technology (211)**: B.Eng. Industrial Design (**Top 12%, 6/51**), CET-6.",
+          "- **Publications & IP**: **2 EI + 2 Peking Core papers**, co-authored 2 textbooks (incl. *Foundations of AI in the LLM Era*), **13 patents/software copyrights**.",
+          "- **Design Awards**: **250+ awards**, including **2× Spark Design Gold**, Shanghai Magnolia Cup 1st Prize, and exhibitions at Beijing/Guangzhou Auto Shows."
+        ].join("\n"),
+        mode: "local",
+        sources: uniqueSources([makePaperSource(PAPERS[0]), makePaperSource(PAPERS[1])], 2),
+        followups: ["What makes his industrial design background unique?", "30-second executive pitch"]
+      };
+    }
+
+    if (/32%|conversion|gm|monetiz|jd/.test(q)) {
+      return {
+        text: [
+          "### JD.com Monetization & +32% Conversion Breakdown",
+          "- Built dual payment rails (**WeChat Direct + ChinaBank Online**) to balance smooth C2C checkout with corporate accounting compliance.",
+          "- Shipped memberships, group-buy/flash sales, 2-tier referral commissions, and a mobile operator console.",
+          "- Executed **200+ funnel & A/B experiments**, lifting self-op registrations **+22%**, monthly sales **+56%**, checkout CVR **+32%**, and referral CVR **+10%**."
+        ].join("\n"),
+        mode: "local",
+        sources: uniqueSources([makeProjectSource("jingyi-academy"), makeProjectSource("jd")], 2),
+        followups: ["Deep-dive: Huwuyuan dual-track RAG guardrails", "1-minute recruiter screening note"]
+      };
+    }
+
+    return {
+      text: [
+        "### 30-Second Executive Pitch — B2light (Liangliang Ben)",
+        "**4 years of big-tech PM impact** across **Sohu (Employee of the Year)**, **JD.com (JDS)**, and **NIO**; M.Eng. ECUST (**Top 5%**).",
+        "- **Complex B2B Redesign**: Sohu copyright **218→89 menus (7s→2s, ¥500k+/yr risk mitigated)** & travel **-80% ops / +80% e-invoice speed**.",
+        "- **Production AI Agents**: Huwuyuan dual-track RAG sub-Agent (**≤3s TTFT, ≥90% accuracy**), AI Itinerary, NL2BI, plus JD.com AI teaching suite (**75% adoption**).",
+        "- **Growth & Rare Craft**: **+56% monthly sales / +32% CVR** at JD.com, **250+ design awards**, **13 patents**, and AI prototyping fluency."
+      ].join("\n"),
+      mode: "local",
+      skillCard: CAPABILITIES_EN,
+      sources: uniqueSources([makeProjectSource("sohu-travel"), makeProjectSource("sohu-copyright"), makeProjectSource("jingyi-academy"), makeProjectSource("nio-c-end")], 4),
+      followups: ["Audit his AI Agent & RAG production work", "Compare Sohu / JD.com / NIO experiences", "1-minute recruiter screening note"]
+    };
+  }
+
+  // 搜狐差旅脱敏交互沙盒（优先走云端免费 Gemini，离线/超时平滑降级高仿真脱敏计算）
+  async function runTravelSandbox(payload) {
+    var data = payload || {};
+    var type = data.type === "nl2bi" ? "nl2bi" : "itinerary";
+
+    function buildLocalItinerary() {
+      var from = data.from || "北京";
+      var to = data.to || "上海";
+      var days = Math.max(1, Math.min(7, Number(data.days) || 3));
+      var level = data.level || "L5";
+      var pref = data.pref || "";
+      var hotelCap = level === "L6" ? 850 : level === "L4" ? 500 : 650;
+      var nights = Math.max(1, days - 1);
+      var isHighSpeed = /高铁|火车|动车/.test(pref) || /上海|天津|杭州|苏州|南京/.test(to);
+      var transportFee = isHighSpeed ? 1106 : 1680;
+      var recHotelNight = Math.round(hotelCap * 0.88);
+      var saveHotelNight = Math.round(hotelCap * 0.72);
+      var recTotal = transportFee + recHotelNight * nights;
+      var saveTotal = Math.round(transportFee * 0.86) + saveHotelNight * nights;
+      return {
+        mode: "local",
+        provider: "sandbox-engine",
+        summary: "已按模拟职级 " + level + "（" + to + "住宿上限 ¥" + hotelCap + "/晚）校验偏好，生成 2 套脱敏合规方案。",
+        plans: [
+          {
+            badge: "推荐 · 体验合规",
+            title: from + " ↔ " + to + "（" + (isHighSpeed ? "早班高铁直达" : "早班直飞经济舱") + "）",
+            detail: "优选地铁沿线协议酒店，含税 ¥" + recHotelNight + "/晚 × " + nights + " 晚，未超差标；" + (pref ? "已优先响应偏好：" + pref.slice(0, 28) : "往返衔接时间充裕"),
+            total: recTotal,
+            compliant: true,
+            saving: "差标内 ¥" + ((hotelCap - recHotelNight) * nights) + " 余量"
+          },
+          {
+            badge: "极致省钱 · 预算优先",
+            title: from + " ↔ " + to + "（错峰低价班次）",
+            detail: "次高峰出发 + 商圈外围高评分协议店，含税 ¥" + saveHotelNight + "/晚 × " + nights + " 晚，符合节能降本指引。",
+            total: saveTotal,
+            compliant: true,
+            saving: "较推荐方案再省 ¥" + Math.max(120, recTotal - saveTotal)
+          }
+        ]
+      };
+    }
+
+    function buildLocalNl2bi() {
+      var q = String(data.query || "");
+      var focus = /超标|原因|溢价/.test(q) ? "over" : /航线|城市|高频/.test(q) ? "route" : /降本|省钱|建议/.test(q) ? "save" : "overview";
+      var insight =
+        focus === "over"
+          ? "**超标归因（脱敏模拟）**：近 3 个月超标单中约 **61%** 来自「临近出发 ≤ 2 天」导致折扣舱位售罄，约 **27%** 来自大型展会期核心商圈酒店临时溢价，其余 **12%** 为紧急跨城变更。"
+          : focus === "route"
+            ? "**高频航线 TOP3（脱敏模拟）**：北京—上海（占 28%）、北京—深圳（占 19%）、北京—广州（占 14%），多集中于季度业务复盘与跨区客户支持场景。"
+            : focus === "save"
+              ? "**AI 降本建议（脱敏模拟）**：若将临近订票提醒提前至 T-5 并启用 AI 智能行程规划默认推荐错峰协议组合，预计单季可压缩异常溢价成本约 **8%–12%**。"
+              : "**季度大盘摘要（脱敏模拟）**：结构上机票占比 **48%**、酒店 **34%**、高铁与用车 **18%**；整体合规率达 **91.4%**，临近 2 天内订票是最大波动来源。";
+      return {
+        mode: "local",
+        provider: "sandbox-engine",
+        focus: focus,
+        insight: insight
+      };
+    }
+
+    var localOut = type === "nl2bi" ? buildLocalNl2bi() : buildLocalItinerary();
+    var endpoint = getActiveEndpoint();
+    if (!endpoint) return localOut;
+
+    var prompt = type === "nl2bi"
+      ? "你是搜狐差旅管理端脱敏 NL2BI 洞察沙盒。基于模拟大盘（机票48%、酒店34%、高铁用车18%、合规率91.4%、超标61%因临近≤2天订票、高频航线北京-上海28%/北京-深圳19%/北京-广州14%），回答管理者提问：「" + (data.query || "查看季度大盘与超标原因") + "」。用2-3句中文专业作答，注明属脱敏演示数据。"
+      : "你是搜狐差旅员工端脱敏 AI 行程规划沙盒。出发地：" + (data.from || "北京") + "，目的地：" + (data.to || "上海") + "，天数：" + (data.days || 3) + "天，模拟职级：" + (data.level || "L5") + "，偏好：" + (data.pref || "高性价比") + "。请用简洁2句话给出选型与合规控本建议，不要编造真实搜狐内网财务数据。";
+
+    var cloudRes = await ask(prompt, {
+      persona: "lead",
+      taskType: "travel_sandbox",
+      history: [],
+      isPreset: false,
+      fallbackResult: { text: "", mode: "local" }
+    });
+
+    if (cloudRes.mode === "cloud" && cloudRes.text) {
+      if (type === "nl2bi") {
+        localOut.insight = cloudRes.text;
+      } else {
+        localOut.summary = cloudRes.text.replace(/^#+\s.*$/gm, "").trim();
+      }
+      localOut.mode = "cloud";
+      localOut.provider = cloudRes.provider;
+    }
+    return localOut;
+  }
+
   function looksLikeJD(text) {
     var s = String(text || "");
     if (s.length < 48) return false;
-    var jdSignals = ["岗位", "职责", "任职要求", "工作职责", "加分项", "职位描述", "jd", "要求：", "职责：", "年以上"];
+    var jdSignals = [
+      "岗位", "职责", "任职要求", "工作职责", "加分项", "职位描述", "jd", "要求：", "职责：", "年以上",
+      "role:", "responsibilities", "requirements", "qualifications", "job description", "years", "preferred", "plus"
+    ];
     var hits = 0;
     var lower = s.toLowerCase();
     jdSignals.forEach(function (sig) {
@@ -1363,8 +1961,13 @@
   function answerLocal(query, options) {
     var opts = options || {};
     var persona = opts.persona || "general";
+    var lang = opts.lang === "en" ? "en" : "zh";
     var raw = String(query || "").trim();
     var q = raw.toLowerCase();
+
+    if (lang === "en") {
+      return buildEnglishLocalAnswer(raw, persona, opts);
+    }
 
     if (!raw) {
       return answerLocal("30 秒总结他的核心优势", opts);
@@ -1738,14 +2341,29 @@
     var cfg = window.B2LIGHT_AI_CONFIG || {};
     var endpoint = getActiveEndpoint();
     var isPreset = Boolean(opts.isPreset);
+    var lang = opts.lang === "en" ? "en" : "zh";
+    var toolCalls = Array.isArray(opts.toolCalls) ? opts.toolCalls : detectToolCalls(query, lang);
 
     if (!endpoint || (isPreset && cfg.preferLocalForPresets !== false)) {
-      return answerLocal(query, opts);
+      var localOnly = answerLocal(query, opts);
+      if (toolCalls.length) localOnly.toolCalls = toolCalls;
+      return localOnly;
     }
 
     var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timeoutMs = Number(cfg.timeoutMs) > 0 ? Number(cfg.timeoutMs) : 20000;
     var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs) : null;
+
+    var outboundMsg = String(query || "");
+    if (lang === "en" && opts.taskType !== "hr_brief") {
+      outboundMsg = "[Please reply in natural, crisp, executive-ready English for an international/global PM interview.]\n" + outboundMsg;
+    }
+    if (toolCalls.length) {
+      var toolDesc = toolCalls.map(function (c) { return c.name; }).join(", ");
+      outboundMsg += lang === "en"
+        ? "\n(Note: Frontend UI tools were already executed for the user: " + toolDesc + ". Briefly acknowledge the action.)"
+        : "\n（注：前端已替访客执行网页操控工具：" + toolDesc + "，请在回复中简短自然地确认已完成操作。）";
+    }
 
     try {
       var resp = await fetch(endpoint, {
@@ -1753,8 +2371,10 @@
         headers: { "Content-Type": "application/json" },
         signal: controller ? controller.signal : undefined,
         body: JSON.stringify({
-          message: String(query || ""),
+          message: outboundMsg,
           persona: opts.persona || "general",
+          lang: lang,
+          taskType: opts.taskType || "chat",
           currentProject: opts.currentProject || "",
           history: Array.isArray(opts.history) ? opts.history.slice(-8) : []
         })
@@ -1778,12 +2398,15 @@
         sources: uniqueSources(cloudSources, 4),
         followups: Array.isArray(data.followups) && data.followups.length ? data.followups.slice(0, 3) : localFallbackRef.followups,
         jdReport: localFallbackRef.jdReport || null,
-        skillCard: localFallbackRef.skillCard || null
+        skillCard: localFallbackRef.skillCard || null,
+        briefCard: localFallbackRef.briefCard || null,
+        toolCalls: toolCalls.length ? toolCalls : null
       };
     } catch (err) {
       var degraded = opts.fallbackResult ? Object.assign({}, opts.fallbackResult) : answerLocal(query, opts);
       degraded.fallback = true;
-      degraded.fallbackReason = (err && err.name === "AbortError") ? "云端响应超时" : "云端暂不可用";
+      degraded.fallbackReason = (err && err.name === "AbortError") ? (lang === "en" ? "Cloud timeout" : "云端响应超时") : (lang === "en" ? "Cloud unavailable" : "云端暂不可用");
+      if (toolCalls.length) degraded.toolCalls = toolCalls;
       return degraded;
     } finally {
       if (timer) clearTimeout(timer);
@@ -1793,12 +2416,17 @@
   window.B2LIGHT_AI_KB = {
     profile: PROFILE,
     capabilities: CAPABILITIES,
+    capabilitiesEn: CAPABILITIES_EN,
     experiences: EXPERIENCES,
     projects: PROJECTS,
     idAliasMap: ID_ALIAS_MAP,
+    slugToHomeId: SLUG_TO_HOME_ID,
     papers: PAPERS,
     personas: PERSONAS,
+    personasEn: PERSONAS_EN,
     sampleJDs: SAMPLE_JDS,
+    sampleJDsEn: SAMPLE_JDS_EN,
+    hrBriefTracks: HR_BRIEF_TRACKS,
     jdDimensions: JD_DIMENSIONS
   };
 
@@ -1809,6 +2437,12 @@
     evaluateJD: evaluateJD,
     answerLocal: answerLocal,
     ask: ask,
-    getActiveEndpoint: getActiveEndpoint
+    getActiveEndpoint: getActiveEndpoint,
+    getPersonas: getPersonas,
+    getSampleJDs: getSampleJDs,
+    getCapabilities: getCapabilities,
+    generateHrBrief: generateHrBrief,
+    detectToolCalls: detectToolCalls,
+    runTravelSandbox: runTravelSandbox
   };
 })();

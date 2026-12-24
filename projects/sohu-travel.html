@@ -18,7 +18,7 @@
   />
   <link rel="stylesheet" href="../styles/index.css?v=20261222a" />
   <link rel="stylesheet" href="../styles/detail.css?v=20261222a" />
-  <link rel="stylesheet" href="../styles/sohu-travel.css?v=20261222g" />
+  <link rel="stylesheet" href="../styles/sohu-travel.css?v=20261224c" />
 </head>
 <body class="detail-fullscreen-gallery st-page">
   <div class="ambient-backdrop" aria-hidden="true">
@@ -1319,6 +1319,115 @@
           </div>
         </div>
 
+        <!-- Live Desensitized Interactive Sandbox: AI Itinerary Planner + NL2BI -->
+        <div class="st-subbar st-reveal">
+          <span class="st-subbar-dot"></span>
+          <span class="st-subbar-title">脱敏实时交互沙盒 · AI 智能行程规划 &amp; NL2BI 数据看板</span>
+          <span class="st-subbar-en">/ Live Gemini Sandbox</span>
+          <span class="st-subbar-line"></span>
+          <span class="st-subbar-num">03-B</span>
+        </div>
+
+        <div class="st-lab-window st-reveal st-sandbox-window">
+          <div class="st-lab-header">
+            <div class="st-lab-title">
+              <span>可自由输入的脱敏 AI 沙盒（体验真实大模型规划与管理端归因洞察）</span>
+            </div>
+            <span class="st-chip st-chip--ok">脱敏模拟数据 · 非真实内网账单</span>
+          </div>
+          <div class="st-lab-body">
+            <div class="st-sandbox-tabs" role="tablist" aria-label="脱敏沙盒模式切换">
+              <button type="button" class="st-sandbox-tab is-active" role="tab" aria-selected="true" data-sandbox-tab="itinerary">
+                ✈ 员工端 · AI 智能行程规划
+              </button>
+              <button type="button" class="st-sandbox-tab" role="tab" aria-selected="false" data-sandbox-tab="nl2bi">
+                📊 管理端 · NL2BI 差旅数据看板
+              </button>
+            </div>
+
+            <!-- Tab 1: AI Itinerary Planner -->
+            <div class="st-sandbox-pane is-active" id="st-sandbox-itinerary">
+              <div class="st-sandbox-form">
+                <label class="st-sb-field">
+                  <span>出发地</span>
+                  <input type="text" id="st-sb-from" class="st-sb-input" value="北京" placeholder="例如：北京" />
+                </label>
+                <label class="st-sb-field">
+                  <span>目的地</span>
+                  <input type="text" id="st-sb-to" class="st-sb-input" value="上海" placeholder="例如：上海" />
+                </label>
+                <label class="st-sb-field">
+                  <span>出行天数</span>
+                  <select id="st-sb-days" class="st-sb-input">
+                    <option value="2">2 天 1 晚</option>
+                    <option value="3" selected>3 天 2 晚</option>
+                    <option value="4">4 天 3 晚</option>
+                    <option value="5">5 天 4 晚</option>
+                  </select>
+                </label>
+                <label class="st-sb-field">
+                  <span>模拟职级</span>
+                  <select id="st-sb-level" class="st-sb-input">
+                    <option value="L4">L4（住宿上限 ¥500）</option>
+                    <option value="L5" selected>L5（住宿上限 ¥650）</option>
+                    <option value="L6">L6（住宿上限 ¥850）</option>
+                  </select>
+                </label>
+              </div>
+              <div class="st-sandbox-pref-row">
+                <input type="text" id="st-sb-pref" class="st-sb-input" value="偏好早班高铁，静安区地铁沿线酒店" placeholder="输入你的出行偏好（如早班高铁、靠近客户园区、尽量控本）" />
+                <button type="button" id="st-sb-plan-btn" class="st-sb-submit-btn">✦ 生成合规方案</button>
+              </div>
+              <div class="st-sb-presets">
+                <button type="button" class="st-sb-chip" data-sb-preset="shanghai">北京 → 上海（3 天早班高铁）</button>
+                <button type="button" class="st-sb-chip" data-sb-preset="shenzhen">北京 → 深圳（2 天高性价比直飞）</button>
+              </div>
+              <div id="st-sb-plan-output" class="st-sb-output" aria-live="polite"></div>
+              <div id="st-sb-ticket-toast" class="st-sb-ticket-toast" style="display:none;"></div>
+            </div>
+
+            <!-- Tab 2: NL2BI Dashboard -->
+            <div class="st-sandbox-pane" id="st-sandbox-nl2bi">
+              <div class="st-nl-kpis">
+                <div class="st-nl-kpi"><span>模拟季度总商旅</span><strong>¥508 万</strong><em>环比 -6.2%</em></div>
+                <div class="st-nl-kpi"><span>综合差标合规率</span><strong>91.4%</strong><em>目标 ≥ 90%</em></div>
+                <div class="st-nl-kpi"><span>临近订票占比(≤2天)</span><strong>24.8%</strong><em>主要超标诱因</em></div>
+                <div class="st-nl-kpi"><span>AI 预控预计年省</span><strong>~¥42 万</strong><em>脱敏估算模型</em></div>
+              </div>
+              <div class="st-nl-chart" id="st-nl-chart" aria-label="脱敏差旅费用构成与高频航线图表">
+                <div class="st-nl-bar-group" data-bar-group="overview">
+                  <div class="st-nl-chart-title">费用结构占比（模拟）</div>
+                  <div class="st-nl-bar-row"><span>机票</span><div class="st-nl-track"><div style="width:48%"></div></div><em>48%</em></div>
+                  <div class="st-nl-bar-row"><span>酒店</span><div class="st-nl-track"><div style="width:34%"></div></div><em>34%</em></div>
+                  <div class="st-nl-bar-row"><span>高铁 / 用车</span><div class="st-nl-track"><div style="width:18%"></div></div><em>18%</em></div>
+                </div>
+                <div class="st-nl-bar-group" data-bar-group="route">
+                  <div class="st-nl-chart-title">高频航线 TOP3（模拟）</div>
+                  <div class="st-nl-bar-row"><span>北京–上海</span><div class="st-nl-track"><div style="width:68%"></div></div><em>28%</em></div>
+                  <div class="st-nl-bar-row"><span>北京–深圳</span><div class="st-nl-track"><div style="width:46%"></div></div><em>19%</em></div>
+                  <div class="st-nl-bar-row"><span>北京–广州</span><div class="st-nl-track"><div style="width:34%"></div></div><em>14%</em></div>
+                </div>
+                <div class="st-nl-bar-group" data-bar-group="over">
+                  <div class="st-nl-chart-title">超标原因分布（模拟）</div>
+                  <div class="st-nl-bar-row"><span>临近≤2天订票</span><div class="st-nl-track st-nl-track--warn"><div style="width:61%"></div></div><em>61%</em></div>
+                  <div class="st-nl-bar-row"><span>展会酒店溢价</span><div class="st-nl-track st-nl-track--warn"><div style="width:27%"></div></div><em>27%</em></div>
+                  <div class="st-nl-bar-row"><span>临时跨城变更</span><div class="st-nl-track st-nl-track--warn"><div style="width:12%"></div></div><em>12%</em></div>
+                </div>
+              </div>
+              <div class="st-sandbox-pref-row" style="margin-top:14px;">
+                <input type="text" id="st-nl-input" class="st-sb-input" placeholder="用自然语言提问，如：超标主要原因是什么？如何进一步降本？" />
+                <button type="button" id="st-nl-ask-btn" class="st-sb-submit-btn">✦ NL2BI 分析</button>
+              </div>
+              <div class="st-sb-presets">
+                <button type="button" class="st-sb-chip" data-nl-q="本季度差旅超标的主要原因是什么？">超标主要原因？</button>
+                <button type="button" class="st-sb-chip" data-nl-q="高频航线有哪些，集中在哪类业务？">高频航线 TOP3？</button>
+                <button type="button" class="st-sb-chip" data-nl-q="请给出下一季度预计可降本 8%-12% 的措施建议">AI 降本建议？</button>
+              </div>
+              <div id="st-nl-output" class="st-nl-insight" aria-live="polite">点击上方芯片或输入问题，实时生成管理端 NL2BI 洞察（由免费 Gemini 驱动，脱敏模拟数据）。</div>
+            </div>
+          </div>
+        </div>
+
         <div class="st-subbar st-reveal">
           <span class="st-subbar-dot"></span>
           <span class="st-subbar-title">Figma 真实界面稿 · 狐务员 PC 抽屉与全屏工作台</span>
@@ -1494,7 +1603,7 @@
   </footer>
 
   <button type="button" id="btn-back-to-top" class="back-to-top-fab" aria-label="回到顶部">回到顶部</button>
-  <script src="../scripts/detail.js?v=20261222a"></script>
-  <script src="../scripts/sohu-travel.js?v=20261222d"></script>
+  <script src="../scripts/detail.js?v=20261224c"></script>
+  <script src="../scripts/sohu-travel.js?v=20261224c"></script>
 </body>
 </html>

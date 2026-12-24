@@ -780,12 +780,97 @@ function updateSegmentedIndicator() {
   indicator.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
 }
 
+let activeAdaptiveRoute = null;
+
+function readSavedAdaptiveRoute() {
+  try {
+    const raw = window.sessionStorage.getItem("b2light_adaptive_route");
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveAdaptiveRoute(plan) {
+  try {
+    if (plan) window.sessionStorage.setItem("b2light_adaptive_route", JSON.stringify(plan));
+    else window.sessionStorage.removeItem("b2light_adaptive_route");
+  } catch {}
+}
+
+function renderAdaptiveBanner() {
+  const projectsSec = document.getElementById("projects");
+  const toolbar = projectsSec ? projectsSec.querySelector(".projects-toolbar") : null;
+  if (!projectsSec || !toolbar) return;
+
+  let banner = document.getElementById("b2-adaptive-banner");
+  if (!activeAdaptiveRoute || !Array.isArray(activeAdaptiveRoute.recommendedHomeIds) || !activeAdaptiveRoute.recommendedHomeIds.length) {
+    if (banner) banner.remove();
+    return;
+  }
+
+  if (!banner) {
+    banner = document.createElement("div");
+    banner.id = "b2-adaptive-banner";
+    banner.className = "b2-adaptive-banner glass-surface";
+    projectsSec.insertBefore(banner, toolbar);
+  }
+
+  const isEn = activeAdaptiveRoute.lang === "en";
+  const roleLabel = activeAdaptiveRoute.roleLabel || (isEn ? "Target Role" : "目标岗位");
+  const score = Number(activeAdaptiveRoute.overallScore || 92);
+  const routeItems = activeAdaptiveRoute.recommendedHomeIds
+    .map((id) => B2LIGHT_DATA.projects.find((p) => p.id === id))
+    .filter(Boolean);
+
+  const pillsHtml = routeItems
+    .map((p, i) => `<a href="${p.url}" class="b2-adaptive-step"><span class="b2-adaptive-num">${i + 1}</span><span>${p.title}</span></a>`)
+    .join('<span class="b2-adaptive-arrow" aria-hidden="true">→</span>');
+
+  banner.innerHTML = `
+    <div class="b2-adaptive-head">
+      <div class="b2-adaptive-title-wrap">
+        <span class="b2-adaptive-kicker">✦ ${isEn ? "ADAPTIVE PORTFOLIO" : "千人千面 · 定制导览"}</span>
+        <strong class="b2-adaptive-title">${isEn ? `Tailored for “${roleLabel}” (${score}/100)` : `已按「${roleLabel}」定制浏览顺序（匹配 ${score} 分）`}</strong>
+      </div>
+      <button type="button" id="btn-clear-adaptive-route" class="b2-adaptive-reset">${isEn ? "Reset View" : "恢复默认视图"}</button>
+    </div>
+    <div class="b2-adaptive-route">${pillsHtml}</div>
+  `;
+
+  const resetBtn = document.getElementById("btn-clear-adaptive-route");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      if (window.B2lightSiteActions) window.B2lightSiteActions.clearAdaptiveRoute();
+    });
+  }
+}
+
 function renderProjects(filter = "software") {
   const grid = document.getElementById("projects-grid");
-  const list =
+  let list =
     filter === "all"
-      ? B2LIGHT_DATA.projects
+      ? B2LIGHT_DATA.projects.slice()
       : B2LIGHT_DATA.projects.filter((p) => p.category === filter);
+
+  const matchIds =
+    activeAdaptiveRoute && Array.isArray(activeAdaptiveRoute.recommendedHomeIds)
+      ? activeAdaptiveRoute.recommendedHomeIds
+      : [];
+
+  if (matchIds.length) {
+    list.sort((a, b) => {
+      const ia = matchIds.indexOf(a.id);
+      const ib = matchIds.indexOf(b.id);
+      const ra = ia === -1 ? 999 : ia;
+      const rb = ib === -1 ? 999 : ib;
+      return ra - rb;
+    });
+  }
+
+  renderAdaptiveBanner();
+
+  const isEnRoute = Boolean(activeAdaptiveRoute && activeAdaptiveRoute.lang === "en");
 
   grid.innerHTML = list
     .map((proj, idx) => {
@@ -796,12 +881,18 @@ function renderProjects(filter = "software") {
         ? `<img class="project-real-thumb" src="${proj.thumb}" alt="${proj.title}" loading="lazy" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'" />`
         : "";
       const hudText = proj.tags.slice(0, 2).join(" · ");
+      const matchRank = matchIds.indexOf(proj.id);
+      const isMatch = matchRank !== -1;
+      const matchBadge = isMatch
+        ? `<span class="project-adaptive-badge">★ ${isEnRoute ? `Top Match #${matchRank + 1}` : `本岗强相关 · 推荐 #${matchRank + 1}`}</span>`
+        : "";
 
       return `
-        <article class="project-card glass-surface glass-interactive reveal-item is-visible" data-project-id="${proj.id}" style="--reveal-delay: ${idx * 40}ms;" tabindex="0" role="article">
+        <article class="project-card glass-surface glass-interactive reveal-item is-visible${isMatch ? " is-adaptive-match" : ""}" data-project-id="${proj.id}" style="--reveal-delay: ${idx * 40}ms;" tabindex="0" role="article">
           <div class="project-media-wrap">
             ${renderProjectArtworkSVG(proj)}
             ${thumbImg}
+            ${matchBadge}
             <div class="project-hover-hud">
               <span>${hudText}</span>
             </div>
@@ -1474,4 +1565,93 @@ document.addEventListener("DOMContentLoaded", () => {
   // One-click Contact Copy
   document.getElementById("btn-copy-email").addEventListener("click", () => copyText("15227288708@163.com", "邮箱"));
   document.getElementById("btn-copy-wechat").addEventListener("click", () => copyText("b2light", "微信号"));
+
+  // Safe Tool-Calling Bridge for B2light AI (Function Calling + Adaptive Portfolio)
+  const applyFilter = (cat) => {
+    const valid = ["software", "hardware", "visual", "all"].includes(cat) ? cat : "all";
+    currentFilter = valid;
+    segBtns.forEach((b) => b.setAttribute("aria-selected", b.dataset.filter === valid ? "true" : "false"));
+    updateSegmentedIndicator();
+    renderProjects(valid);
+  };
+
+  window.B2lightSiteActions = {
+    setTheme(mode) {
+      if (mode === "light") {
+        document.documentElement.removeAttribute("data-theme");
+        safeStorage.set("b2light_theme", "light");
+        showToast("✦ AI 已为您切换至浅色银白主题");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        safeStorage.set("b2light_theme", "dark");
+        showToast("✦ AI 已为您切换至深空钛金属主题");
+      }
+      return true;
+    },
+    filterProjects(cat) {
+      applyFilter(cat);
+      showToast(`✦ AI 已为您筛选「${cat === "all" ? "全部作品" : cat === "hardware" ? "智能硬件与工业设计" : cat === "visual" ? "视觉与展板" : "核心产品"}」`);
+      return true;
+    },
+    scrollToSection(secId) {
+      const target = document.getElementById(secId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        return true;
+      }
+      return false;
+    },
+    openExperience(key) {
+      if (B2LIGHT_DATA.experiences[key]) {
+        openExperienceModal(key);
+        return true;
+      }
+      return false;
+    },
+    openPaper(idx) {
+      const paper = B2LIGHT_DATA.papers[Number(idx) || 0];
+      if (paper) {
+        openPaperModal(paper);
+        return true;
+      }
+      return false;
+    },
+    openAwards(query = "") {
+      const input = document.getElementById("awards-search-input");
+      if (input) input.value = query || "";
+      renderAwardsList(query || "");
+      awardsDialog.showModal();
+      return true;
+    },
+    applyAdaptiveRoute(plan) {
+      if (!plan || !Array.isArray(plan.recommendedHomeIds) || !plan.recommendedHomeIds.length) return false;
+      activeAdaptiveRoute = plan;
+      saveAdaptiveRoute(plan);
+      applyFilter("all");
+      const sec = document.getElementById("projects");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast(`✦ 已按「${plan.roleLabel || "目标岗位"}」为您高亮并排序作品集`);
+      return true;
+    },
+    clearAdaptiveRoute() {
+      activeAdaptiveRoute = null;
+      saveAdaptiveRoute(null);
+      applyFilter("software");
+      showToast("已恢复默认作品集视图");
+      return true;
+    }
+  };
+
+  // Restore adaptive route if navigated from a sub-page (e.g. "Apply to Homepage")
+  const savedRoute = readSavedAdaptiveRoute();
+  if (savedRoute && Array.isArray(savedRoute.recommendedHomeIds) && savedRoute.recommendedHomeIds.length) {
+    activeAdaptiveRoute = savedRoute;
+    applyFilter("all");
+    if (window.location.hash === "#projects") {
+      setTimeout(() => {
+        const sec = document.getElementById("projects");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 260);
+    }
+  }
 });

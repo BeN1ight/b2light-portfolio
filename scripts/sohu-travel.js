@@ -353,4 +353,182 @@ document.addEventListener("DOMContentLoaded", () => {
 
   aiBtns.forEach((btn) => btn.addEventListener("click", () => playAiScenario(btn.dataset.aiKey)));
   playAiScenario("hotel");
+
+  /* ----------------------------------------------------------------------
+     8. Desensitized Live Gemini Sandbox (AI Itinerary Planner + NL2BI)
+     ---------------------------------------------------------------------- */
+  const escapeTxt = (s) =>
+    String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const mdSimple = (s) =>
+    escapeTxt(s)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\n/g, "<br>");
+
+  const sbTabs = document.querySelectorAll("[data-sandbox-tab]");
+  sbTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.sandboxTab;
+      sbTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      document.getElementById("st-sandbox-itinerary")?.classList.toggle("is-active", target === "itinerary");
+      document.getElementById("st-sandbox-nl2bi")?.classList.toggle("is-active", target === "nl2bi");
+    });
+  });
+
+  const planBtn = document.getElementById("st-sb-plan-btn");
+  const planOut = document.getElementById("st-sb-plan-output");
+  const ticketToast = document.getElementById("st-sb-ticket-toast");
+
+  async function runItinerarySandbox() {
+    if (!planOut) return;
+    const from = document.getElementById("st-sb-from")?.value.trim() || "北京";
+    const to = document.getElementById("st-sb-to")?.value.trim() || "上海";
+    const days = Number(document.getElementById("st-sb-days")?.value || 3);
+    const level = document.getElementById("st-sb-level")?.value || "L5";
+    const pref = document.getElementById("st-sb-pref")?.value.trim() || "";
+
+    if (ticketToast) ticketToast.style.display = "none";
+    if (planBtn) {
+      planBtn.disabled = true;
+      planBtn.textContent = "生成方案中…";
+    }
+    planOut.innerHTML = `<div class="st-sb-loading">正在结合职级差标（${escapeTxt(level)}）与偏好校验合规方案…</div>`;
+
+    let res;
+    if (window.B2LIGHT_AI_ENGINE && window.B2LIGHT_AI_ENGINE.runTravelSandbox) {
+      res = await window.B2LIGHT_AI_ENGINE.runTravelSandbox({ type: "itinerary", from, to, days, level, pref });
+    } else {
+      const cap = level === "L6" ? 850 : level === "L4" ? 500 : 650;
+      res = {
+        mode: "local",
+        summary: `已按 ${level}（${to}住宿上限 ¥${cap}/晚）生成 2 套脱敏合规方案。`,
+        plans: [
+          { badge: "推荐 · 体验合规", title: `${from} ↔ ${to}（早班优选）`, detail: `协议酒店约 ¥${Math.round(cap * 0.88)}/晚 × ${Math.max(1, days - 1)} 晚，符合职级差标。`, total: 1106 + Math.round(cap * 0.88) * Math.max(1, days - 1), saving: "差标内合规" },
+          { badge: "极致省钱 · 预算优先", title: `${from} ↔ ${to}（错峰低价）`, detail: `外围高分协议店约 ¥${Math.round(cap * 0.72)}/晚，预计更省成本。`, total: 960 + Math.round(cap * 0.72) * Math.max(1, days - 1), saving: "更优预算控制" }
+        ]
+      };
+    }
+
+    if (planBtn) {
+      planBtn.disabled = false;
+      planBtn.textContent = "✦ 生成合规方案";
+    }
+
+    const modeTag = res.mode === "cloud" ? `✦ 云端 Gemini 实时建议（${escapeTxt(res.provider || "flash")}）` : "本地脱敏计算引擎（离线秒级兜底）";
+    const cardsHtml = (res.plans || [])
+      .map(
+        (p, i) => `
+      <div class="st-sb-plan-card${i === 0 ? " is-primary" : ""}">
+        <div class="st-sb-plan-head">
+          <span class="st-chip ${i === 0 ? "st-chip--ok" : "st-chip--info"}">${escapeTxt(p.badge)}</span>
+          <strong class="st-sb-plan-price">¥${Number(p.total).toLocaleString()}</strong>
+        </div>
+        <h4>${escapeTxt(p.title)}</h4>
+        <p>${escapeTxt(p.detail)}</p>
+        <div class="st-sb-plan-foot">
+          <span class="st-sb-saving">${escapeTxt(p.saving)}</span>
+          <button type="button" class="st-sb-fill-btn" data-fill-plan="${i}">一键带入模拟差旅单 →</button>
+        </div>
+      </div>`
+      )
+      .join("");
+
+    planOut.innerHTML = `
+      <div class="st-sb-summary">${mdSimple(res.summary)}<span class="st-sb-mode">${modeTag}</span></div>
+      <div class="st-sb-plans-grid">${cardsHtml}</div>
+    `;
+
+    planOut.querySelectorAll("[data-fill-plan]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = res.plans[Number(btn.dataset.fillPlan)];
+        if (!ticketToast || !picked) return;
+        const mockNo = `DEMO-${new Date().getFullYear()}12-${String(Math.floor(100 + Math.random() * 899))}`;
+        ticketToast.style.display = "block";
+        ticketToast.innerHTML = `✓ 已模拟回填差旅申请单 <strong>${mockNo}</strong>：${escapeTxt(from)} → ${escapeTxt(to)}（${days} 天 · ${escapeTxt(level)} · ${escapeTxt(picked.badge)}），参考预算 <strong>¥${Number(picked.total).toLocaleString()}</strong>，无需手工重复录入字段。`;
+      });
+    });
+  }
+
+  if (planBtn) planBtn.addEventListener("click", runItinerarySandbox);
+  document.querySelectorAll("[data-sb-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const fromEl = document.getElementById("st-sb-from");
+      const toEl = document.getElementById("st-sb-to");
+      const daysEl = document.getElementById("st-sb-days");
+      const prefEl = document.getElementById("st-sb-pref");
+      if (btn.dataset.sbPreset === "shenzhen") {
+        if (fromEl) fromEl.value = "北京";
+        if (toEl) toEl.value = "深圳";
+        if (daysEl) daysEl.value = "2";
+        if (prefEl) prefEl.value = "高性价比直飞，南山科技园附近协议酒店";
+      } else {
+        if (fromEl) fromEl.value = "北京";
+        if (toEl) toEl.value = "上海";
+        if (daysEl) daysEl.value = "3";
+        if (prefEl) prefEl.value = "偏好早班高铁，静安区地铁沿线酒店";
+      }
+      runItinerarySandbox();
+    });
+  });
+
+  // Tab 2: NL2BI Sandbox
+  const nlAskBtn = document.getElementById("st-nl-ask-btn");
+  const nlInput = document.getElementById("st-nl-input");
+  const nlOut = document.getElementById("st-nl-output");
+
+  async function runNl2biSandbox(presetQuery) {
+    if (!nlOut) return;
+    const query = (presetQuery || (nlInput ? nlInput.value : "")).trim() || "本季度差旅超标的主要原因是什么？";
+    if (nlInput && presetQuery) nlInput.value = presetQuery;
+
+    if (nlAskBtn) {
+      nlAskBtn.disabled = true;
+      nlAskBtn.textContent = "分析中…";
+    }
+    nlOut.innerHTML = `<span class="st-sb-loading">正在解析自然语言指标口径并生成脱敏归因结论…</span>`;
+
+    let res;
+    if (window.B2LIGHT_AI_ENGINE && window.B2LIGHT_AI_ENGINE.runTravelSandbox) {
+      res = await window.B2LIGHT_AI_ENGINE.runTravelSandbox({ type: "nl2bi", query });
+    } else {
+      res = {
+        mode: "local",
+        focus: "over",
+        insight: "**超标归因（脱敏模拟）**：近 3 个月超标单约 **61%** 来自临近出发 ≤ 2 天订票，**27%** 来自展会期间酒店溢价。"
+      };
+    }
+
+    if (nlAskBtn) {
+      nlAskBtn.disabled = false;
+      nlAskBtn.textContent = "✦ NL2BI 分析";
+    }
+
+    document.querySelectorAll("[data-bar-group]").forEach((grp) => {
+      grp.classList.toggle("is-highlighted", res.focus && grp.dataset.barGroup === res.focus);
+    });
+
+    const tag = res.mode === "cloud" ? `✦ 云端 Gemini 实时归因（${escapeTxt(res.provider || "flash")}）` : "本地脱敏分析引擎（离线秒级兜底）";
+    nlOut.innerHTML = `${mdSimple(res.insight)}<div class="st-sb-mode" style="margin-top:8px;">${tag} · 仅演示交互与归因结构，非真实财务明细</div>`;
+  }
+
+  if (nlAskBtn) nlAskBtn.addEventListener("click", () => runNl2biSandbox());
+  if (nlInput) {
+    nlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runNl2biSandbox();
+      }
+    });
+  }
+  document.querySelectorAll("[data-nl-q]").forEach((btn) => {
+    btn.addEventListener("click", () => runNl2biSandbox(btn.dataset.nlQ));
+  });
 });
