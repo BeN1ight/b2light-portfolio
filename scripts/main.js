@@ -30,7 +30,7 @@ const B2LIGHT_DATA = {
     },
     {
       range: "2025.04 – 至今",
-      copy: "<strong>搜狐 · 产品经理（年度优秀员工）</strong>：统筹版权与差旅 9 个重点项目，全量落地差旅 AI 矩阵（狐务员问答、智能行程规划、NL2BI 看板）；2025.04 接手推进版权二、三期重构，持续完成 200+ 项优化。",
+      copy: "<strong>搜狐 · 产品经理（年度优秀员工）</strong>：统筹版权与差旅 9 个重点项目，全量落地差旅 AI 矩阵（狐务员问答、智能行程规划、NL2BI 看板）；牵头建设搜狐 ERP-Design 设计规范官网与 ERP Design Skill；持续完成 200+ 项优化。",
       kpi: "年度优秀员工",
       progress: 1
     }
@@ -60,6 +60,10 @@ const B2LIGHT_DATA = {
         {
           name: "视频版权系统 · 调增调减与自制剧解耦",
           desc: "建立剧集级金额与资产动态调整机制，保障采购、合同、付款、资产和版权全链路一致（相关运维减少约 20%）；剥离非核心模块，串联自制剧立项单、合同单与付款单。"
+        },
+        {
+          name: "ERP Design · 企业级设计规范官网与 AI Skill 工程化（牵头）",
+          desc: "从差旅、版权等复杂 B 端实战中提炼共性体验语言，建成并上线可公开浏览的 ERP-Design 设计官网（erpwebstatic.bjcnc.scs.sohucs.com/erp/erp-design/newest/index.html），覆盖「统一体验、高效协同、简洁专业、智能提效」四层体系：Blue-6 #145CFF / 深色 Blue-5 #4080FF 10 阶色板、T0–T8 字阶、Radius 0–8、S1–S4 三层阴影、4px 间距栅格、6 类明亮/暗黑双模组件、11 大类 312 枚语义 SVG 图标、「狐务员」四大陪伴 IP，以及可被 AI 调用的 ERP Design Skill（fe-erp-design-1.0.3，规划 2027 升级至 Skill 2.0 组件映射）。"
         },
         {
           name: "跨业务线统筹与年度优秀员工",
