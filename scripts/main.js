@@ -346,6 +346,7 @@ const B2LIGHT_DATA = {
     },
     {
       id: "exhibition-boards",
+      hidden: true,
       category: "visual",
       categoryLabel: "视觉、展板与动效",
       year: "2022",
@@ -381,7 +382,26 @@ const B2LIGHT_DATA = {
       ]
     },
     {
+      id: "whale-car",
+      category: "hardware",
+      categoryLabel: "智能硬件与工业设计",
+      year: "2020",
+      title: "Whale 概念汽车",
+      summary: "汲取鲸豚流线破水张力与极简新能源座舱美学，围绕城市高阶自动驾驶与移动社交会客厅场景推进外造型体面光影推演。",
+      tags: ["交通工具设计", "概念汽车", "车展参展"],
+      url: "projects/whale-car.html",
+      thumb: "assets/projects/whale-car/cover.webp",
+      imageCount: 9,
+      themeColor: "#0071e3",
+      artType: "motion",
+      highlights: [
+        "获 2020 实现未来汽车造型设计大赛三等奖，作品参展北京车展与广州车展。",
+        "以鲸豚仿生曲面与全景通透座舱重构城市自动驾驶出行空间体验。"
+      ]
+    },
+    {
       id: "other-works-motion",
+      hidden: true,
       category: "hardware",
       categoryLabel: "智能硬件与工业设计",
       year: "2021–2023",
@@ -395,7 +415,7 @@ const B2LIGHT_DATA = {
       artType: "motion",
       highlights: [
         "包含漏斗模型与用户动机分析 MG 科普动画，用动态视觉拆解产品增长逻辑。",
-        "涵盖 Whale 概念汽车交通工具造型、智能割草机、斯芬克斯拖拉机等完整归档。"
+        "涵盖 Whale 概念汽车交通工具造型及跨媒介交互动效作品归档。"
       ]
     }
   ],
@@ -875,10 +895,11 @@ function renderAdaptiveBanner() {
 
 function renderProjects(filter = "software") {
   const grid = document.getElementById("projects-grid");
+  const visibleProjects = B2LIGHT_DATA.projects.filter((p) => !p.hidden);
   let list =
     filter === "all"
-      ? B2LIGHT_DATA.projects.slice()
-      : B2LIGHT_DATA.projects.filter((p) => p.category === filter);
+      ? visibleProjects.slice()
+      : visibleProjects.filter((p) => p.category === filter);
 
   const matchIds =
     activeAdaptiveRoute && Array.isArray(activeAdaptiveRoute.recommendedHomeIds)
@@ -1177,7 +1198,7 @@ function renderCmdResults(query = "") {
       aiKey: "nio",
       action: () => { window.location.href = B2LIGHT_DATA.experiences.nio.url; }
     },
-    ...B2LIGHT_DATA.projects.map((p) => ({
+    ...B2LIGHT_DATA.projects.filter((p) => !p.hidden).map((p) => ({
       title: p.title,
       sub: `${p.categoryLabel} · 项目详情`,
       aiType: "proj",
@@ -1431,6 +1452,25 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       selectTimelineNode(Number(btn.dataset.tlIdx));
     });
+  });
+
+  // Sync visible project counts on segmented tabs
+  const visibleAll = B2LIGHT_DATA.projects.filter((p) => !p.hidden);
+  const countMap = {
+    software: visibleAll.filter((p) => p.category === "software").length,
+    hardware: visibleAll.filter((p) => p.category === "hardware").length,
+    visual: visibleAll.filter((p) => p.category === "visual").length,
+    all: visibleAll.length
+  };
+  const segLabels = {
+    "seg-software": `核心产品 (${countMap.software})`,
+    "seg-hardware": `智能硬件与工业设计 (${countMap.hardware})`,
+    "seg-visual": `视觉与插画 (${countMap.visual})`,
+    "seg-all": `全部作品 (${countMap.all})`
+  };
+  Object.keys(segLabels).forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = segLabels[id];
   });
 
   renderProjects("software");
