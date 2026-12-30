@@ -1,0 +1,1013 @@
+/* ==========================================================================
+   BLADE X1 · 刀锋者多用联合收割机 (2026 Flagship Redesign)
+   Dual-Theme Industrial Showcase: Daylight Concrete & Obsidian Gold
+   Harmonized with styles/index.css & styles/detail.css
+   ========================================================================== */
+
+:root {
+  --bh-gold: #8c6622;
+  --bh-gold-strong: #6e4e15;
+  --bh-gold-bright: #d4af6a;
+  --bh-gold-soft: rgba(140, 102, 34, 0.11);
+  --bh-gold-border: rgba(140, 102, 34, 0.28);
+  --bh-red: #c23030;
+  --bh-red-soft: rgba(194, 48, 48, 0.1);
+  --bh-emerald: #13794e;
+  --bh-emerald-soft: rgba(19, 121, 78, 0.11);
+  --bh-surface: rgba(255, 255, 255, 0.88);
+  --bh-surface-alt: rgba(244, 246, 250, 0.92);
+  --bh-stage-bg: #0b0d12;
+  --bh-stage-border: rgba(212, 175, 106, 0.24);
+  --bh-border: rgba(15, 23, 42, 0.09);
+  --bh-grid-line: rgba(15, 23, 42, 0.045);
+}
+
+html[data-theme="dark"],
+:root[data-theme="dark"] {
+  --bh-gold: #d6b16d;
+  --bh-gold-strong: #ebd09b;
+  --bh-gold-bright: #e5c380;
+  --bh-gold-soft: rgba(214, 177, 109, 0.14);
+  --bh-gold-border: rgba(214, 177, 109, 0.3);
+  --bh-red: #ef5350;
+  --bh-red-soft: rgba(239, 83, 80, 0.14);
+  --bh-emerald: #34d399;
+  --bh-emerald-soft: rgba(52, 211, 153, 0.14);
+  --bh-surface: rgba(18, 21, 28, 0.86);
+  --bh-surface-alt: rgba(24, 28, 37, 0.9);
+  --bh-stage-bg: #07080b;
+  --bh-stage-border: rgba(214, 177, 109, 0.22);
+  --bh-border: rgba(255, 255, 255, 0.09);
+  --bh-grid-line: rgba(214, 177, 109, 0.045);
+}
+
+body.bh-page {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* Subtle Stealth Faceted Architectural Grid Backdrop */
+.bh-stealth-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--bh-grid-line);
+  opacity: 0.95;
+}
+
+.bh-stealth-bg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bh-main {
+  position: relative;
+  z-index: 2;
+  padding-top: 84px !important;
+  padding-bottom: 96px !important;
+}
+
+.bh-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.bh-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sticky Chapter Navigation Strip */
+.bh-chapter-strip {
+  position: sticky;
+  top: 74px;
+  z-index: 40;
+  margin: 0 auto 28px;
+  max-width: 1180px;
+  padding: 0 22px;
+}
+
+.bh-chapter-strip-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bh-surface);
+  border: 1px solid var(--bh-border);
+  box-shadow: var(--glass-shadow);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bh-chapter-strip-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.bh-strip-link {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bh-strip-link:hover {
+  color: var(--text-primary);
+  background: var(--bh-gold-soft);
+}
+
+.bh-strip-link.is-active {
+  background: var(--bh-gold);
+  color: #0b0d12;
+  font-weight: 600;
+}
+
+html:not([data-theme="dark"]) .bh-strip-link.is-active {
+  color: #ffffff;
+}
+
+/* Scroll Reveal */
+.bh-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s var(--ease-apple), transform 0.65s var(--ease-apple);
+}
+
+.bh-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bh-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Section Framing */
+.bh-section {
+  margin-top: 64px;
+}
+
+.bh-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.bh-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bh-gold);
+  margin-bottom: 8px;
+}
+
+.bh-kicker::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: var(--bh-gold);
+  border-radius: 2px;
+}
+
+.bh-section-title {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--text-primary);
+}
+
+.bh-section-lead {
+  margin: 10px 0 0;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  max-width: 760px;
+}
+
+/* ==========================================================================
+   00 / Flagship Hero Showcase
+   ========================================================================== */
+.bh-hero-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 44px);
+  background: var(--bh-surface);
+  border: 1px solid var(--bh-border);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+}
+
+.bh-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.bh-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.bh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bh-gold-soft);
+  color: var(--bh-gold-strong);
+  border: 1px solid var(--bh-gold-border);
+}
+
+.bh-pill--neutral {
+  background: var(--bh-surface-alt);
+  color: var(--text-secondary);
+  border-color: var(--bh-border);
+  font-weight: 500;
+}
+
+.bh-legacy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bh-surface-alt);
+  border: 1px solid var(--bh-border);
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-apple), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.bh-legacy-link:hover {
+  transform: translateY(-1px);
+  border-color: var(--bh-gold-border);
+  background: var(--bh-gold-soft);
+}
+
+.bh-hero-title {
+  margin: 0;
+  font-size: clamp(32px, 4.8vw, 54px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.bh-hero-title-accent {
+  color: var(--bh-gold);
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.bh-hero-desc {
+  margin: 14px 0 24px;
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.75;
+  color: var(--text-secondary);
+  max-width: 880px;
+}
+
+/* Dark Optical Stage Frame for All Renders */
+.bh-stage-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bh-stage-bg);
+  border: 1px solid var(--bh-stage-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+.bh-stage-frame .detail-plate {
+  background: var(--bh-stage-bg);
+}
+
+.bh-stage-frame .detail-plate img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.bh-stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(11, 13, 18, 0.94);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e5e7eb;
+}
+
+.bh-stage-caption {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.bh-stage-caption strong {
+  color: #f3f4f6;
+}
+
+.bh-switch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bh-switch-btn {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bh-switch-btn:hover {
+  color: #ffffff;
+}
+
+.bh-switch-btn[aria-pressed="true"] {
+  background: #d6b16d;
+  color: #0b0d12;
+  font-weight: 600;
+}
+
+/* KPI Row */
+.bh-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.bh-kpi-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bh-surface-alt);
+  border: 1px solid var(--bh-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bh-kpi-card--gold {
+  border-color: var(--bh-gold-border);
+  background: var(--bh-gold-soft);
+}
+
+.bh-kpi-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.bh-kpi-card--gold .bh-kpi-val {
+  color: var(--bh-gold-strong);
+}
+
+.bh-kpi-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bh-kpi-sub {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* ==========================================================================
+   01 / Industry Insights & Data Chart
+   ========================================================================== */
+.bh-insights-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.bh-pain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bh-card {
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bh-surface);
+  border: 1px solid var(--bh-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.bh-pain-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bh-gold);
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.bh-card-title {
+  margin: 0 0 8px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bh-card-text {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.bh-card-arrow {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--bh-border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--bh-gold-strong);
+}
+
+/* Regional Mechanization Chart */
+.bh-chart-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.bh-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bh-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bh-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.bh-bar-meta strong {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.bh-bar-track {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bh-surface-alt);
+  border: 1px solid var(--bh-border);
+  overflow: hidden;
+}
+
+.bh-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--bh-gold), var(--bh-gold-bright));
+}
+
+.bh-bar-fill--warn {
+  background: linear-gradient(90deg, #b45309, #e59a38);
+}
+
+.bh-bar-fill--alert {
+  background: linear-gradient(90deg, var(--bh-red), #ef7950);
+}
+
+.bh-chart-note {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bh-gold-soft);
+  border: 1px solid var(--bh-gold-border);
+  font-size: 12.8px;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   02 / Stealth Form & Blueprint Architecture
+   ========================================================================== */
+.bh-media-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.bh-feature-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bh-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--bh-gold-soft);
+  color: var(--bh-gold-strong);
+  border: 1px solid var(--bh-gold-border);
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   03 / Five Core System Innovations
+   ========================================================================== */
+.bh-inno-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bh-inno-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  align-items: center;
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  background: var(--bh-surface);
+  border: 1px solid var(--bh-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.bh-inno-row--reverse {
+  grid-template-columns: 0.85fr 1.15fr;
+}
+
+.bh-inno-row--reverse .bh-inno-media {
+  order: 2;
+}
+
+.bh-inno-body {
+  padding: 6px 8px;
+}
+
+.bh-inno-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bh-gold-soft);
+  color: var(--bh-gold-strong);
+  border: 1px solid var(--bh-gold-border);
+  margin-bottom: 12px;
+}
+
+.bh-inno-title {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.bh-inno-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.bh-metric-chip {
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bh-surface-alt);
+  border: 1px solid var(--bh-border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bh-metric-chip span {
+  color: var(--bh-gold-strong);
+  font-family: var(--font-mono);
+  margin-right: 4px;
+}
+
+.bh-inno-extra-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+/* ==========================================================================
+   04 / Terrain-X Self-Leveling Chassis & Interactive Slope Simulator
+   ========================================================================== */
+.bh-slope-sim {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  background: #0b0d12;
+  border: 1px solid var(--bh-stage-border);
+  color: #f3f4f6;
+}
+
+.bh-slope-canvas {
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at 50% 20%, rgba(214, 177, 109, 0.12), rgba(11, 13, 18, 0.96) 72%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+}
+
+.bh-slope-canvas svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+
+.bh-slope-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bh-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bh-slider-row input[type="range"] {
+  width: 100%;
+  accent-color: #d6b16d;
+  cursor: pointer;
+}
+
+.bh-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bh-preset-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e5e7eb;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bh-preset-btn:hover,
+.bh-preset-btn.is-active {
+  background: #d6b16d;
+  border-color: #d6b16d;
+  color: #0b0d12;
+  font-weight: 600;
+}
+
+.bh-telemetry-mini {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bh-tele-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.bh-tele-lbl {
+  display: block;
+  font-size: 11.5px;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.bh-tele-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: #f9fafb;
+}
+
+.bh-tele-val--gold {
+  color: #e5c380;
+}
+
+.bh-tele-val--ok {
+  color: #34d399;
+}
+
+/* ==========================================================================
+   05 / AEGIS-X Smart Cockpit & Interactive HMI Simulator
+   ========================================================================== */
+.bh-callout-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+
+.bh-callout-item {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bh-surface);
+  border: 1px solid var(--bh-border);
+}
+
+.bh-callout-idx {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bh-gold);
+  color: #0b0d12;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+html:not([data-theme="dark"]) .bh-callout-idx {
+  color: #ffffff;
+}
+
+.bh-hmi-sim {
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  background: #090b10;
+  border: 1px solid var(--bh-stage-border);
+  color: #f3f4f6;
+}
+
+.bh-hmi-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.bh-hmi-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bh-hmi-mode-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #d1d5db;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bh-hmi-mode-btn:hover {
+  border-color: rgba(214, 177, 109, 0.55);
+  color: #ffffff;
+}
+
+.bh-hmi-mode-btn[aria-pressed="true"] {
+  background: #d6b16d;
+  border-color: #d6b16d;
+  color: #090b10;
+  font-weight: 700;
+}
+
+.bh-hmi-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 18px;
+}
+
+.bh-hud-viewport {
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #10141f 0%, #0a0d14 100%);
+  border: 1px solid rgba(214, 177, 109, 0.26);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bh-hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #d6b16d;
+}
+
+.bh-hud-center {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.bh-hud-readout {
+  text-align: center;
+}
+
+.bh-hud-big {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.bh-hud-unit {
+  font-size: 11.5px;
+  color: #9ca3af;
+}
+
+.bh-hud-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.bh-hmi-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   06 / Obsidian Gold CMF Material Swatches & Specs Matrix
+   ========================================================================== */
+.bh-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bh-swatch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bh-swatch-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+.bh-spec-table {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bh-spec-cell {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bh-surface);
+  border: 1px solid var(--bh-border);
+}
+
+.bh-spec-k {
+  display: block;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+
+.bh-spec-v {
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 960px) {
+  .bh-kpi-grid,
+  .bh-feature-strip,
+  .bh-swatch-grid,
+  .bh-spec-table {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bh-insights-grid,
+  .bh-media-pair,
+  .bh-inno-row,
+  .bh-inno-row--reverse,
+  .bh-inno-extra-grid,
+  .bh-slope-sim,
+  .bh-hmi-grid {
+    grid-template-columns: 1fr;
+  }
+  .bh-inno-row--reverse .bh-inno-media {
+    order: 0;
+  }
+  .bh-callout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .bh-container,
+  .bh-chapter-strip {
+    padding: 0 14px;
+  }
+  .bh-pain-grid,
+  .bh-callout-grid,
+  .bh-kpi-grid,
+  .bh-feature-strip,
+  .bh-swatch-grid,
+  .bh-spec-table {
+    grid-template-columns: 1fr;
+  }
+}

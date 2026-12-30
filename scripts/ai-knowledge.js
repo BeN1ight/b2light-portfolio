@@ -281,7 +281,7 @@
         "面对高密度 IoT 传感器指标，你如何控制仪表盘的信息噪声？",
         "异常预警的分级机制你是怎么设计的？"
       ],
-      relatedSlugs: ["concept-tractor", "nio-b-end"],
+      relatedSlugs: ["concept-tractor-v2", "concept-tractor", "nio-b-end"],
       href: "projects/vertical-farm.html"
     },
     "lvji-app": {
@@ -328,6 +328,28 @@
       relatedSlugs: ["lvji-app", "nio-virtual-human"],
       href: "projects/xinjing-app.html"
     },
+    "concept-tractor-v2": {
+      slug: "concept-tractor-v2",
+      title: "V-TRUCK 垂直农场多用概念拖拉机（2026 红点重塑版）",
+      company: "2026 概念重塑旗舰",
+      period: "2026",
+      role: "工业造型重塑 / 机械架构 / 交互式作品集",
+      category: "高端装备 / 智能硬件",
+      summary:
+        "在 2020 装备中国银奖原稿理念基础上彻底重塑整车与建筑级亲生物垂直农场：采用温润石膏白 × 喷砂石墨黑 × 316L 不锈钢 × 3% 信号橙克制红点 CMF，升级前置 4 层 CNC 伸缩收割门架、四轮独立 90° 全向悬架、后置 U 型无人冷链脱挂舱与 Apple 官网式滚动叙事详情页。",
+      challenge:
+        "2020 初版概念在整车体量比例、工程落地细节与垂直农场空间表达上偏概念化，需要升级至红点至尊奖（Red Dot: Best of the Best）级真机实拍水准与纯正工业设计叙事。",
+      solution:
+        "彻底摒弃液化玻璃，打造瑞士网格 × Apple 官网级固定视口滚动切换体验，串联 6 张 2K 中画幅实拍套图、动态 SVG 机械解剖准星与四轮全向运动学交互仿真。",
+      metrics: ["4 层 316L 同步收割/点播门架", "90° 四轮独立全向（2.2m 窄道零半径自转）", "3 分钟前置模态快换 · 气雾节水 95%"],
+      skills: ["红点级工业设计", "模块化装备架构", "CMF 体系", "Apple 滚动叙事", "交互式作品集"],
+      interviewQuestions: [
+        "为什么重塑版将原版的暴露式麦克纳姆轮升级为四轮独立 90° 全向转向电驱悬架？",
+        "如何通过前后双快换接口解决垂直农业重资产设备利用率低的问题？"
+      ],
+      relatedSlugs: ["concept-tractor", "vertical-farm", "blade-harvester-v2"],
+      href: "projects/concept-tractor-v2.html"
+    },
     "concept-tractor": {
       slug: "concept-tractor",
       title: "多用型概念拖拉机",
@@ -349,6 +371,28 @@
       ],
       relatedSlugs: ["blade-harvester", "sphinx-tractor", "vertical-farm"],
       href: "projects/concept-tractor.html"
+    },
+    "blade-harvester-v2": {
+      slug: "blade-harvester-v2",
+      title: "刀锋者 BLADE X1 联合收割机",
+      company: "高端智能农机旗舰",
+      period: "2026",
+      role: "工业造型 / 智能座舱 HMI / 产品定义",
+      category: "高端装备 / 智能硬件",
+      summary:
+        "面向大型平原与丘陵复合产区打造的新一代全地形模块化智能联合收割机：采用曜石金属黑 × 拉丝香槟金 F-117 隐身折面语言，整合全季模块化快换牵引、双转子秸秆微切还田、驾驶舱顶置低剖面巡检无人机库、固态激光雷达仿形割台、UWB 协同卸粮、±18° 坡地电液自调平底盘与 AEGIS-X 混合人机智能座舱。",
+      challenge:
+        "面向丘陵山地机械化断层、大型农机重资产季节性闲置、秸秆焚烧污染以及高颠簸粉尘环境下的 14 小时人机疲劳痛点。",
+      solution:
+        "以曜石黑金隐身折面造型搭配五大核心系统创新，并提出面向重型农机的“扶手触觉盲操 × 零低头 AR-HUD × A 柱电子外后视镜”混合座舱架构。",
+      metrics: ["9.2m 激光雷达仿形割台（损失率 ≤1.1%）", "±18° 坡地动态自调平", "全季服役 55→210+ 天"],
+      skills: ["高端装备工业设计", "智能座舱 HMI", "人机工程学", "CMF 体系", "交互式作品集"],
+      interviewQuestions: [
+        "为什么重塑版智能座舱推翻了旧版“无按钮全触屏”的设计？",
+        "如何通过模块化快换平台解决大型收割机重资产季节性闲置的 ROI 问题？"
+      ],
+      relatedSlugs: ["blade-harvester", "concept-tractor", "sphinx-tractor"],
+      href: "projects/blade-harvester-v2.html"
     },
     "blade-harvester": {
       slug: "blade-harvester",
@@ -1535,6 +1579,7 @@
     "vertical-farm": "vertical-farm",
     "lvji-app": "lvji-app",
     "xinjing-app": "xinjing-app",
+    "concept-tractor-v2": "concept-tractor-v2",
     "concept-tractor": "concept-tractor",
     "blade-harvester": "blade-harvester",
     "duck-egg-earbuds": "egg-earbuds",
