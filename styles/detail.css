@@ -19,9 +19,9 @@
 
 .detail-nav {
   position: relative;
-  max-width: var(--container-max);
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 10px 14px 10px 16px;
+  padding: 9px 14px 9px 16px;
   border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
@@ -29,13 +29,12 @@
   gap: 12px;
   overflow: hidden;
   transition:
-    max-width 0.45s var(--ease-apple),
     background-color 0.2s var(--ease-apple),
-    box-shadow 0.45s var(--ease-apple);
+    box-shadow 0.35s var(--ease-apple);
 }
 
 .detail-nav.is-scrolled {
-  max-width: 1060px;
+  max-width: 1080px;
   background-color: var(--glass-bg-elevated);
 }
 

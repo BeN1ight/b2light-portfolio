@@ -256,6 +256,9 @@
     }
 
     requestAnimationFrame(() => sync(true));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => sync(true));
+    }
     return { sync, targetItem };
   }
 
