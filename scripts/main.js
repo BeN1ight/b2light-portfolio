@@ -301,11 +301,11 @@ const B2LIGHT_DATA = {
       tags: ["高端装备", "工业造型", "智能座舱 HMI"],
       url: "projects/blade-harvester-v2.html",
       thumb: "assets/projects/blade-harvester-v2/cover.jpg?v=20261230a",
-      imageCount: 10,
+      imageCount: 9,
       themeColor: "#b88d3e",
       artType: "harvester",
       highlights: [
-        "获装备中国 2020 高端装备创新设计大赛银奖，并入选河北国际工业设计周公开展出。",
+        "曜石黑金隐身折面工业造型，五大核心系统创新构建全季智慧农机闭环。",
         "内置 ±18° 坡地自调平矢量模拟与 AEGIS-X 4 工况智能座舱遥测台。"
       ]
     },
@@ -320,7 +320,7 @@ const B2LIGHT_DATA = {
       tags: ["高端装备", "人机工程学", "工业造型"],
       url: "projects/blade-harvester.html",
       thumb: "assets/projects/blade-harvester/cover.webp",
-      imageCount: 10,
+      imageCount: 11,
       themeColor: "#1b7f5a",
       artType: "harvester",
       highlights: [
