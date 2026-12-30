@@ -63,6 +63,19 @@
   var modeCounter = document.getElementById("vt-modes-counter");
   var activeModeIdx = -1;
 
+  function syncActiveModeVideo() {
+    modeSlides.forEach(function (slide, i) {
+      var v = slide.querySelector("video");
+      if (!v) return;
+      if (i === activeModeIdx) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        v.pause();
+      }
+    });
+  }
+
   function setMode(idx) {
     if (idx === activeModeIdx || idx < 0 || idx >= modeCopies.length) return;
     activeModeIdx = idx;
@@ -79,6 +92,43 @@
     if (modeCounter) {
       modeCounter.textContent = "0" + (idx + 1) + " / 0" + modeCopies.length;
     }
+    syncActiveModeVideo();
+  }
+
+  /* Interactive 2-Pass Conveyor Rack Cross-Section Toggle */
+  var passBtns = Array.prototype.slice.call(document.querySelectorAll(".vt-pass-btn"));
+  var headGroup = document.getElementById("vt-head-group");
+  var passNote = document.getElementById("vt-pass-note");
+  passBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var p = btn.getAttribute("data-pass");
+      passBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      if (headGroup) {
+        headGroup.setAttribute("transform", p === "1" ? "translate(0, 145)" : "translate(0, 0)");
+      }
+      if (passNote) {
+        passNote.textContent = p === "1" ? "PASS 1 · TIERS 01–05" : "PASS 2 · TIERS 06–10";
+      }
+    });
+  });
+
+  /* Viewport-Driven Autoplay for Standalone Scroll Videos (Zero Jank) */
+  if ("IntersectionObserver" in window) {
+    var vIo = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          var v = entry.target;
+          if (entry.isIntersecting) {
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            v.pause();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    document.querySelectorAll(".vt-scroll-video").forEach(function (v) { vIo.observe(v); });
   }
 
   modeTabs.forEach(function (btn, idx) {

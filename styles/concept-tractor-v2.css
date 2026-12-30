@@ -1215,6 +1215,69 @@ html:not([data-theme="dark"]) .vt-theme-btn {
   color: var(--vermilion);
 }
 
+/* --------------------------------------------------------------------------
+   New Sections: 60s Master Film, 12m Rack Principle, Sketches & 6-Module Family
+   -------------------------------------------------------------------------- */
+.vt-btn--light { background: var(--ink-light); border-color: var(--ink-light); color: var(--carbon); }
+.vt-btn--light:hover { background: var(--vermilion); border-color: var(--vermilion); color: var(--white); }
+.vt-btn--ghost { background: transparent; border-color: var(--line-dark); color: var(--ink-light); }
+.vt-btn--ghost:hover { border-color: var(--vermilion); color: var(--vermilion); }
+
+.vt-film-wrap { padding: clamp(56px, 8vh, 96px) 0; background: #0a0c0e; }
+.vt-film-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.vt-film-title { margin: 8px 0 0; font-size: clamp(22px, 2.6vw, 32px); font-weight: 700; color: var(--ink-light); letter-spacing: -0.02em; }
+.vt-film-frame { border: 1px solid var(--line-dark); background: #000; aspect-ratio: 16 / 9; overflow: hidden; }
+.vt-film-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+.vt-principle-section, .vt-modules-section { background: var(--white); color: var(--ink); padding: clamp(72px, 10vh, 120px) 0; border-bottom: 1px solid var(--line-light); }
+.vt-principle-split { margin-top: 36px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: stretch; }
+.vt-principle-photo { position: relative; border: 1px solid var(--line-light); overflow: hidden; background: #141618; }
+.vt-principle-photo img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+.vt-photo-badge { position: absolute; left: 16px; bottom: 16px; padding: 5px 10px; background: rgba(14,16,18,0.88); color: var(--ink-light); font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--line-dark); }
+
+.vt-principle-diagram-card { border: 1px solid var(--line-light); background: var(--paper); padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.vt-diagram-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.vt-pass-toggle { display: flex; gap: 6px; }
+.vt-pass-btn { padding: 5px 10px; font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--line-light); background: var(--white); color: var(--ink-muted); }
+.vt-pass-btn.is-active { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.vt-diagram-svg { width: 100%; height: auto; background: var(--white); border: 1px solid var(--line-light); }
+.vt-head-group { transition: transform 0.75s var(--ease-expo); }
+.vt-flow-anim { animation: vtBeltFlow 1.6s linear infinite; }
+.vt-chute-anim { animation: vtChuteFlow 1.2s linear infinite; }
+@keyframes vtBeltFlow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -22; } }
+@keyframes vtChuteFlow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -22; } }
+.vt-principle-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 12px; }
+.vt-principle-facts strong { display: block; color: var(--ink); margin-bottom: 3px; }
+.vt-principle-facts span { color: var(--ink-muted); line-height: 1.5; }
+
+.vt-sketch-wrap { margin-top: 48px; }
+.vt-sketch-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.vt-sketch-head p { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+.vt-sketch-frame { border: 1px solid var(--line-light); background: #f7f7f3; overflow: hidden; }
+.vt-sketch-frame img { width: 100%; cursor: zoom-in; }
+
+.vt-mode-slide video, .vt-cockpit-img-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.vt-dual-gallery { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.vt-dual-card { margin: 0; border: 1px solid var(--line-light); background: var(--paper); overflow: hidden; }
+.vt-dual-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; cursor: zoom-in; }
+.vt-dual-card figcaption { padding: 12px 16px; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+
+.vt-family-grid { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-light); }
+.vt-family-col { padding: 24px 28px; background: var(--paper); }
+.vt-family-col:first-child { border-right: 1px solid var(--line-light); }
+.vt-family-head { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--vermilion); padding-bottom: 12px; border-bottom: 1px solid var(--line-light); margin-bottom: 12px; }
+.vt-mod-row { display: grid; grid-template-columns: 38px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-light); }
+.vt-mod-row:last-child { border-bottom: none; }
+.vt-mod-code { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--ink); }
+.vt-mod-row strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+.vt-mod-row p { margin: 0; font-size: 12.5px; color: var(--ink-muted); line-height: 1.6; }
+
+@media (max-width: 960px) {
+  .vt-principle-split, .vt-dual-gallery, .vt-family-grid, .vt-principle-facts { grid-template-columns: 1fr; }
+  .vt-family-col:first-child { border-right: none; border-bottom: 1px solid var(--line-light); }
+}
+
 @media (max-width: 860px) {
   .vt-awards-grid {
     grid-template-columns: 1fr;
@@ -1374,6 +1437,69 @@ html:not([data-theme="dark"]) .vt-theme-btn {
   .vt-pillar:last-child {
     border-bottom: none;
   }
+}
+
+/* --------------------------------------------------------------------------
+   New Sections: 60s Master Film, 12m Rack Principle, Sketches & 6-Module Family
+   -------------------------------------------------------------------------- */
+.vt-btn--light { background: var(--ink-light); border-color: var(--ink-light); color: var(--carbon); }
+.vt-btn--light:hover { background: var(--vermilion); border-color: var(--vermilion); color: var(--white); }
+.vt-btn--ghost { background: transparent; border-color: var(--line-dark); color: var(--ink-light); }
+.vt-btn--ghost:hover { border-color: var(--vermilion); color: var(--vermilion); }
+
+.vt-film-wrap { padding: clamp(56px, 8vh, 96px) 0; background: #0a0c0e; }
+.vt-film-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.vt-film-title { margin: 8px 0 0; font-size: clamp(22px, 2.6vw, 32px); font-weight: 700; color: var(--ink-light); letter-spacing: -0.02em; }
+.vt-film-frame { border: 1px solid var(--line-dark); background: #000; aspect-ratio: 16 / 9; overflow: hidden; }
+.vt-film-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+.vt-principle-section, .vt-modules-section { background: var(--white); color: var(--ink); padding: clamp(72px, 10vh, 120px) 0; border-bottom: 1px solid var(--line-light); }
+.vt-principle-split { margin-top: 36px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: stretch; }
+.vt-principle-photo { position: relative; border: 1px solid var(--line-light); overflow: hidden; background: #141618; }
+.vt-principle-photo img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+.vt-photo-badge { position: absolute; left: 16px; bottom: 16px; padding: 5px 10px; background: rgba(14,16,18,0.88); color: var(--ink-light); font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--line-dark); }
+
+.vt-principle-diagram-card { border: 1px solid var(--line-light); background: var(--paper); padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.vt-diagram-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.vt-pass-toggle { display: flex; gap: 6px; }
+.vt-pass-btn { padding: 5px 10px; font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--line-light); background: var(--white); color: var(--ink-muted); }
+.vt-pass-btn.is-active { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.vt-diagram-svg { width: 100%; height: auto; background: var(--white); border: 1px solid var(--line-light); }
+.vt-head-group { transition: transform 0.75s var(--ease-expo); }
+.vt-flow-anim { animation: vtBeltFlow 1.6s linear infinite; }
+.vt-chute-anim { animation: vtChuteFlow 1.2s linear infinite; }
+@keyframes vtBeltFlow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -22; } }
+@keyframes vtChuteFlow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -22; } }
+.vt-principle-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 12px; }
+.vt-principle-facts strong { display: block; color: var(--ink); margin-bottom: 3px; }
+.vt-principle-facts span { color: var(--ink-muted); line-height: 1.5; }
+
+.vt-sketch-wrap { margin-top: 48px; }
+.vt-sketch-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.vt-sketch-head p { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+.vt-sketch-frame { border: 1px solid var(--line-light); background: #f7f7f3; overflow: hidden; }
+.vt-sketch-frame img { width: 100%; cursor: zoom-in; }
+
+.vt-mode-slide video, .vt-cockpit-img-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.vt-dual-gallery { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.vt-dual-card { margin: 0; border: 1px solid var(--line-light); background: var(--paper); overflow: hidden; }
+.vt-dual-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; cursor: zoom-in; }
+.vt-dual-card figcaption { padding: 12px 16px; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+
+.vt-family-grid { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-light); }
+.vt-family-col { padding: 24px 28px; background: var(--paper); }
+.vt-family-col:first-child { border-right: 1px solid var(--line-light); }
+.vt-family-head { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--vermilion); padding-bottom: 12px; border-bottom: 1px solid var(--line-light); margin-bottom: 12px; }
+.vt-mod-row { display: grid; grid-template-columns: 38px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-light); }
+.vt-mod-row:last-child { border-bottom: none; }
+.vt-mod-code { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--ink); }
+.vt-mod-row strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+.vt-mod-row p { margin: 0; font-size: 12.5px; color: var(--ink-muted); line-height: 1.6; }
+
+@media (max-width: 960px) {
+  .vt-principle-split, .vt-dual-gallery, .vt-family-grid, .vt-principle-facts { grid-template-columns: 1fr; }
+  .vt-family-col:first-child { border-right: none; border-bottom: 1px solid var(--line-light); }
 }
 
 @media (max-width: 860px) {
