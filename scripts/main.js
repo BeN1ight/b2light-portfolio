@@ -255,6 +255,24 @@ const B2LIGHT_DATA = {
       ]
     },
     {
+      id: "concept-tractor-v2",
+      category: "hardware",
+      categoryLabel: "智能硬件与工业设计",
+      year: "2026",
+      title: "V-TRUCK 垂直农场拖拉机（红点重塑版）",
+      summary: "面向建筑级亲生物垂直农场的 2026 红点至尊奖级全面重塑：Apple 官网式滚动叙事，以纯正工业设计语言重构前置 4 层 CNC 伸缩门架、四轮 90° 全向底盘、可脱挂无人冷链箱与城市半挂直达生态。",
+      tags: ["2026 重塑", "红点级工业设计", "Apple 滚动叙事"],
+      url: "projects/concept-tractor-v2.html",
+      thumb: "assets/projects/concept-tractor-v2/01-hero-atrium.jpg",
+      imageCount: 6,
+      themeColor: "#e84a1b",
+      artType: "hardware",
+      highlights: [
+        "彻底摒弃液化玻璃，采用瑞士网格 × Dieter Rams 纯正工业设计美学与 6 张 2K 实拍套图。",
+        "内置 Apple 风格固定视口滚动切换模态、SVG 机械解剖准星与四轮全向运动学交互仿真。"
+      ]
+    },
+    {
       id: "concept-tractor",
       category: "hardware",
       categoryLabel: "智能硬件与工业设计",
@@ -277,21 +295,22 @@ const B2LIGHT_DATA = {
       category: "hardware",
       categoryLabel: "智能硬件与工业设计",
       year: "2026",
-      title: "刀锋者 BLADE X1 联合收割机（重塑版）",
-      summary: "基于 2021 获奖原稿全面重塑：统一曜石黑金隐身折面语言，升级全季模块化牵引、±18° 坡地自调平底盘、机顶无人机库与 AEGIS-X 触觉盲操智能座舱。",
-      tags: ["2026 重塑", "高端装备", "智能座舱 HMI"],
+      title: "刀锋者 BLADE X1 联合收割机",
+      summary: "面向大型平原与丘陵复合产区打造的新一代全地形模块化智能联合收割机，融合曜石黑金隐身折面语言、±18° 坡地电液自调平底盘、驾驶舱顶置巡检无人机库与 AEGIS-X 触觉盲操智能座舱。",
+      tags: ["高端装备", "工业造型", "智能座舱 HMI"],
       url: "projects/blade-harvester-v2.html",
-      thumb: "assets/projects/blade-harvester-v2/hero-studio.jpg",
-      imageCount: 10,
+      thumb: "assets/projects/blade-harvester-v2/cover.jpg?v=20261230a",
+      imageCount: 9,
       themeColor: "#b88d3e",
       artType: "harvester",
       highlights: [
-        "全套曜石黑金隐身视觉重构，彻底升级交互式旗舰详情页与双主题体验。",
-        "内置 ±18° 坡地自调平模拟与 AEGIS-X 4 工况智能座舱遥测台。"
+        "曜石黑金隐身折面工业造型，五大核心系统创新构建全季智慧农机闭环。",
+        "内置 ±18° 坡地自调平矢量模拟与 AEGIS-X 4 工况智能座舱遥测台。"
       ]
     },
     {
       id: "blade-harvester",
+      hidden: true,
       category: "hardware",
       categoryLabel: "智能硬件与工业设计",
       year: "2022",
@@ -372,7 +391,7 @@ const B2LIGHT_DATA = {
       summary: "商业插画、品牌 IP 形象及产品概念推敲手绘集锦，支撑虚拟人角色设定、营销主视觉与快速创意原型发散。",
       tags: ["商业插画", "手绘表达", "角色视觉"],
       url: "projects/illustrations.html",
-      thumb: "assets/projects/illustrations/cover.webp",
+      thumb: "assets/projects/illustrations/01.webp",
       imageCount: 10,
       themeColor: "#1b7f5a",
       artType: "illustration",
