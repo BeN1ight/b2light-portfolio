@@ -164,6 +164,8 @@ html {
   color-scheme: light;
   font-synthesis: none;
   line-break: strict;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -176,7 +178,8 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-canvas);
   transition: background-color 0.2s var(--ease-apple);
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 h1, h2, h3, h4 {
@@ -2211,7 +2214,7 @@ dialog.glass-dialog[open]:where(:not([data-closing])) {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 350px) {
   .hero-metrics-grid {
     grid-template-columns: 1fr;
   }
@@ -2250,19 +2253,11 @@ dialog.glass-dialog[open]:where(:not([data-closing])) {
 
 
 /* ==========================================================================
-   Apple iOS 26 Authentic Liquid Glass Optical System
-   Oversized SVG feDisplacementMap Droplet Lens & Button Hover Refraction
+   Apple iOS 26 Authentic Liquid Glass Optical System (Plan A: Zero-Ghosting)
    ========================================================================== */
-
-.glass-nav,
-.detail-nav,
-.segmented-control {
-  overflow: visible !important;
-}
 
 .lg-track {
   position: relative;
-  overflow: visible !important;
   touch-action: pan-y;
 }
 
@@ -2398,6 +2393,9 @@ html[data-theme="dark"] .lg-lens.is-lensing {
 .segmented-control {
   gap: 2px;
   padding: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   border-color: transparent !important;
 }
 
@@ -2555,12 +2553,6 @@ html[data-theme="dark"] .hero-glass {
   background-color: rgba(16, 20, 30, 0.44);
   -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.05);
   backdrop-filter: blur(22px) saturate(185%) brightness(1.05);
-}
-
-.hero-top-grid {
-  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
-  gap: clamp(18px, 3vw, 36px);
-  align-items: center;
 }
 
 /* Studio-Grade 3D Portrait Lighting & Depth Polish */
