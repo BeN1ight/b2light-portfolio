@@ -286,7 +286,7 @@
     },
     "lvji-app": {
       slug: "lvji-app",
-      title: "旅记 APP（概念）",
+      title: "旅计 APP（概念）",
       company: "个人概念项目",
       period: "2021",
       role: "产品与交互动效设计",
@@ -300,7 +300,7 @@
       metrics: ["输出 14 页完整产品与动效方案", "含可演示交互微动效视频"],
       skills: ["ToC 体验设计", "行程规划", "ProtoPie / AE 动效", "情绪旅程图"],
       interviewQuestions: [
-        "对比现有旅行 App，旅记的核心差异化心智是什么？",
+        "对比现有旅行 App，旅计的核心差异化心智是什么？",
         "如果加入大模型能力，行程规划模块你会怎么重构？"
       ],
       relatedSlugs: ["sohu-travel", "xinjing-app", "other-works"],
@@ -465,7 +465,7 @@
       role: "跨媒介策划与设计",
       category: "综合合集 / 动效与硬件",
       summary:
-        "聚合 Whale 概念汽车、智能割草机、斯芬克斯拖拉机，以及 Power S 换电站、旅记 App、漏斗与用户动机分析 MG 动画等跨媒介作品。",
+        "聚合 Whale 概念汽车、智能割草机、斯芬克斯拖拉机，以及 Power S 换电站、旅计 App、漏斗与用户动机分析 MG 动画等跨媒介作品。",
       challenge:
         "静态图难以完整呈现交互转场逻辑与增长模型动态机理。",
       solution:
