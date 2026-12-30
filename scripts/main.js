@@ -273,6 +273,24 @@ const B2LIGHT_DATA = {
       ]
     },
     {
+      id: "blade-harvester-v2",
+      category: "hardware",
+      categoryLabel: "智能硬件与工业设计",
+      year: "2026",
+      title: "刀锋者 BLADE X1 联合收割机（重塑版）",
+      summary: "基于 2021 获奖原稿全面重塑：统一曜石黑金隐身折面语言，升级全季模块化牵引、±18° 坡地自调平底盘、机顶无人机库与 AEGIS-X 触觉盲操智能座舱。",
+      tags: ["2026 重塑", "高端装备", "智能座舱 HMI"],
+      url: "projects/blade-harvester-v2.html",
+      thumb: "assets/projects/blade-harvester-v2/hero-studio.jpg",
+      imageCount: 10,
+      themeColor: "#b88d3e",
+      artType: "harvester",
+      highlights: [
+        "全套曜石黑金隐身视觉重构，彻底升级交互式旗舰详情页与双主题体验。",
+        "内置 ±18° 坡地自调平模拟与 AEGIS-X 4 工况智能座舱遥测台。"
+      ]
+    },
+    {
       id: "blade-harvester",
       category: "hardware",
       categoryLabel: "智能硬件与工业设计",
@@ -777,8 +795,13 @@ function attachGlassPointerEffects(root = document) {
 function updateSegmentedIndicator() {
   const control = document.getElementById("project-segmented-control");
   const indicator = document.getElementById("segmented-indicator");
+  if (!control || !indicator) return;
+  if (control.dataset.lgTrackBound === "1" && window.B2lightLiquidGlass) {
+    window.B2lightLiquidGlass.syncAllTracks();
+    return;
+  }
   const activeBtn = control.querySelector('.segment-btn[aria-selected="true"]');
-  if (!control || !indicator || !activeBtn) return;
+  if (!activeBtn) return;
 
   indicator.style.width = `${activeBtn.offsetWidth}px`;
   indicator.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
@@ -1387,6 +1410,20 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     document.documentElement.setAttribute("data-theme", "dark");
   }
+
+  // Interactive 4-tile Hero Metrics (scroll to section or open awards dialog)
+  document.querySelectorAll(".metric-glass-tile[data-metric-action]").forEach((tile) => {
+    tile.addEventListener("click", () => {
+      const act = tile.dataset.metricAction;
+      if (act === "awards") {
+        const dlg = document.getElementById("awards-dialog");
+        if (dlg) dlg.showModal();
+      } else {
+        const target = document.getElementById(act);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
 
   // Render content first before enabling reveal class
   selectTimelineNode(4);

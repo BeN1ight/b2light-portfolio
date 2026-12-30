@@ -1,0 +1,30 @@
+{
+  "name": "B2light Apple Liquid Glass (iOS 26 / macOS Tahoe HIG)",
+  "defaultTheme": "light",
+  "themes": {
+    "light": {
+      "canvas": "#eef1f7",
+      "contentSurface": "rgba(255, 255, 255, 0.84)",
+      "textPrimary": "#111318",
+      "textSecondary": "#3e434f",
+      "liquidGlassBg": "rgba(255, 255, 255, 0.22)",
+      "liquidLensBg": "rgba(255, 255, 255, 0.58)",
+      "accent": "#0071e3"
+    },
+    "dark": {
+      "canvas": "#06070a",
+      "contentSurface": "rgba(20, 23, 30, 0.78)",
+      "textPrimary": "#f5f6fa",
+      "textSecondary": "#bcc2d1",
+      "liquidGlassBg": "rgba(28, 33, 46, 0.26)",
+      "liquidLensBg": "rgba(255, 255, 255, 0.14)",
+      "accent": "#4da3ff"
+    }
+  },
+  "motion": {
+    "springStiffness": 380,
+    "springDamping": 27,
+    "maxStretchX": 1.14,
+    "maxSquashY": 0.92
+  }
+}

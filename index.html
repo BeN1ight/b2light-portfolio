@@ -25,8 +25,8 @@
     imagesizes="(max-width: 768px) 260px, 440px"
     fetchpriority="high"
   />
-  <link rel="stylesheet" href="styles/index.css?v=20261224c" />
-  <link rel="stylesheet" href="styles/ai-assistant.css?v=20261224c" />
+  <link rel="stylesheet" href="styles/index.css?v=20261230h" />
+  <link rel="stylesheet" href="styles/ai-assistant.css?v=20261230h" />
 </head>
 <body>
   <div class="ambient-backdrop ambient-backdrop--flow" aria-hidden="true">
@@ -56,8 +56,8 @@
           <span>搜索</span>
           <span id="kbd-shortcut-hint" class="kbd-hint">⌘K</span>
         </button>
-        <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换浅色银白与深空钛金属主题" title="切换外观">
-          ◐
+        <button type="button" id="btn-theme-toggle" class="glass-icon-btn" aria-label="切换浅色日光与深空暗夜液态玻璃主题" title="切换外观">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"/></svg>
         </button>
       </div>
     </nav>
@@ -84,6 +84,7 @@
 
         <div class="hero-visual-col" id="hero-visual-stage">
           <div class="hero-visual-halo" aria-hidden="true"></div>
+          <div class="hero-visual-rim" aria-hidden="true"></div>
           <div class="hero-visual-float">
             <div class="hero-visual-tilt" id="hero-visual-tilt">
               <picture class="hero-portrait-picture">
@@ -109,26 +110,26 @@
       </div>
 
       <div class="hero-metrics-grid" aria-label="核心履历指标">
-        <article class="metric-glass-tile">
+        <button type="button" class="metric-glass-tile" data-metric-action="experience">
           <span class="metric-value">3 家大厂</span>
           <span class="metric-label">4 年产品实践</span>
           <span class="metric-desc">搜狐、京东、蔚来</span>
-        </article>
-        <article class="metric-glass-tile">
+        </button>
+        <button type="button" class="metric-glass-tile" data-metric-action="academics">
           <span class="metric-value">4 篇论文</span>
           <span class="metric-label">用户与数据研究</span>
           <span class="metric-desc">EI 会议 2 篇、北大核心 2 篇</span>
-        </article>
-        <article class="metric-glass-tile">
+        </button>
+        <button type="button" class="metric-glass-tile" data-metric-action="awards">
           <span class="metric-value">13 项专利</span>
           <span class="metric-label">知识产权成果</span>
           <span class="metric-desc">实用新型 4、外观 7、软著 2</span>
-        </article>
-        <article class="metric-glass-tile">
+        </button>
+        <button type="button" class="metric-glass-tile" data-metric-action="awards">
           <span class="metric-value">250+ 项</span>
           <span class="metric-label">设计竞赛奖项</span>
           <span class="metric-desc">美国星火金奖、白玉兰杯一等奖</span>
-        </article>
+        </button>
       </div>
     </section>
 
@@ -420,7 +421,7 @@
 
       <div id="contact" class="contact-glass glass-surface reveal-item">
         <div>
-          <h2 class="section-title" style="font-size: clamp(22px, 2.8vw, 30px);">欢迎交流产品机会、AI 落地或体验设计</h2>
+          <h2 class="section-title" style="font-size: clamp(22px, 2.8vw, 30px);">如果你在找懂设计、能啃复杂系统的产品经理，欢迎随时聊聊。</h2>
         </div>
         <div class="contact-actions">
           <button type="button" id="btn-copy-email" class="copy-pill">
@@ -442,7 +443,7 @@
   <dialog id="detail-dialog" class="glass-dialog" closedby="any" aria-labelledby="detail-dialog-title">
     <div class="dialog-head">
       <h2 id="detail-dialog-title" class="dialog-title">详情</h2>
-      <button type="button" id="btn-close-detail" class="dialog-close-btn" aria-label="关闭窗口">✕</button>
+      <button type="button" id="btn-close-detail" class="dialog-close-btn" aria-label="关闭窗口"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div id="detail-dialog-body" class="dialog-body"></div>
   </dialog>
@@ -450,7 +451,7 @@
   <dialog id="awards-dialog" class="glass-dialog" closedby="any" aria-labelledby="awards-dialog-title">
     <div class="dialog-head">
       <h2 id="awards-dialog-title" class="dialog-title">奖项、专利与论文清单（250+ 项）</h2>
-      <button type="button" id="btn-close-awards" class="dialog-close-btn" aria-label="关闭窗口">✕</button>
+      <button type="button" id="btn-close-awards" class="dialog-close-btn" aria-label="关闭窗口"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="dialog-body">
       <div class="awards-search-bar">
@@ -464,7 +465,7 @@
   <dialog id="cmd-dialog" class="glass-dialog" closedby="any" aria-labelledby="cmd-dialog-title">
     <div class="dialog-head">
       <h2 id="cmd-dialog-title" class="dialog-title">快速索引与 AI 助理 (<span id="cmd-dialog-kbd">⌘K</span>)</h2>
-      <button type="button" id="btn-close-cmd" class="dialog-close-btn" aria-label="关闭搜索窗口">✕</button>
+      <button type="button" id="btn-close-cmd" class="dialog-close-btn" aria-label="关闭搜索窗口"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="dialog-body">
       <input type="search" id="cmd-search-input" class="glass-input" style="width: 100%;" placeholder="搜索项目、经历、论文，或直接输入问题问 AI..." aria-label="快速检索作品与经历或向 AI 提问" />
@@ -477,7 +478,8 @@
   <script src="scripts/ai-config.js?v=20261224c"></script>
   <script src="scripts/ai-knowledge.js?v=20261230a"></script>
   <script src="scripts/ai-assistant.js?v=20261224c"></script>
-  <script src="scripts/main.js?v=20261230a"></script>
-  <script src="scripts/ambient-flow.js?v=20261218c" defer></script>
+  <script src="scripts/main.js?v=20261230h"></script>
+  <script src="scripts/liquid-glass.js?v=20261230h"></script>
+  <script src="scripts/ambient-flow.js?v=20261230h" defer></script>
 </body>
 </html>

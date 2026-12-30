@@ -106,13 +106,20 @@
   transition: transform 0.12s linear;
 }
 
-/* Detail Hero Card */
+/* Detail Hero Card (High-Clarity Translucent Apple Glass matching Homepage) */
 .detail-hero {
   border-radius: var(--radius-xl);
   padding: clamp(26px, 4.5vw, 48px);
   margin-bottom: 28px;
-  -webkit-backdrop-filter: blur(24px) saturate(185%);
-  backdrop-filter: blur(24px) saturate(185%);
+  background-color: rgba(255, 255, 255, 0.56);
+  -webkit-backdrop-filter: blur(22px) saturate(195%);
+  backdrop-filter: blur(22px) saturate(195%);
+}
+
+html[data-theme="dark"] .detail-hero {
+  background-color: rgba(16, 20, 30, 0.44);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.05);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.05);
 }
 
 .detail-meta-strip {
@@ -210,16 +217,18 @@
 }
 
 .detail-mode-group {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 4px;
   border-radius: var(--radius-pill);
-  background-color: var(--glass-bg-elevated);
-  border: 1px solid var(--glass-border-outer);
+  border: 1px solid transparent;
 }
 
 .mode-pill-btn {
+  position: relative;
+  z-index: 3;
   border: none;
   background: transparent;
   padding: 7px 14px;
@@ -227,14 +236,17 @@
   font-size: 12.5px;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+  transition: color 0.18s var(--ease-apple);
+}
+
+.mode-pill-btn:hover,
+.mode-pill-btn[aria-pressed="true"] {
+  color: var(--text-primary);
 }
 
 .mode-pill-btn[aria-pressed="true"] {
-  background-color: var(--glass-bg-pill);
-  color: var(--text-primary);
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 
 .detail-action-row {

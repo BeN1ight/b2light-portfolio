@@ -89,7 +89,7 @@ function attachGlassPointerEffects() {
 
 function loadB2lightAIForDetailPage() {
   if (document.getElementById("b2-ai-assistant-script")) return;
-  const ver = "20261224c";
+  const ver = "20261230h";
   if (!document.querySelector('link[href*="ai-assistant.css"]')) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
@@ -99,7 +99,8 @@ function loadB2lightAIForDetailPage() {
   const scripts = [
     { id: "b2-ai-config-script", src: `../scripts/ai-config.js?v=${ver}` },
     { id: "b2-ai-knowledge-script", src: `../scripts/ai-knowledge.js?v=${ver}` },
-    { id: "b2-ai-assistant-script", src: `../scripts/ai-assistant.js?v=${ver}` }
+    { id: "b2-ai-assistant-script", src: `../scripts/ai-assistant.js?v=${ver}` },
+    { id: "b2-liquid-glass-script", src: `../scripts/liquid-glass.js?v=20261230h` }
   ];
   scripts.forEach((item) => {
     if (document.getElementById(item.id)) return;
