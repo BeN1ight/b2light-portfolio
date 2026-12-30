@@ -1,9 +1,37 @@
 /* ==========================================================================
-   V-TRUCK (2026 Red Dot Edition) — Scroll Choreography & Interactive Engine
+   V-TRUCK — Scroll Choreography, Theme Sync & Interactive Engine
    ========================================================================== */
 
 (function () {
   "use strict";
+
+  /* ------------------------------------------------------------------------
+     0. Sync Light/Dark Theme with Site-Wide localStorage["b2light_theme"]
+     ------------------------------------------------------------------------ */
+  function readTheme() {
+    try { return window.localStorage.getItem("b2light_theme"); } catch (_) { return null; }
+  }
+  function saveTheme(v) {
+    try { window.localStorage.setItem("b2light_theme", v); } catch (_) {}
+  }
+  if (readTheme() === "light") {
+    document.documentElement.removeAttribute("data-theme");
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+  var themeBtn = document.getElementById("btn-theme-toggle");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        saveTheme("light");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        saveTheme("dark");
+      }
+    });
+  }
 
   var reducedMotion =
     window.matchMedia &&

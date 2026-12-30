@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V-TRUCK 垂直农场多用概念拖拉机（2026 红点重塑版） | B2light 工业设计与产品作品集</title>
+  <title>V-TRUCK 垂直农场多模态电动拖拉机 | B2light 作品集</title>
   <meta
     name="description"
-    content="V-TRUCK 2026 红点至尊奖重塑旗舰版：面向建筑级亲生物垂直农场的零排放多模态电动拖拉机。以 Dieter Rams / 瑞士网格工业设计语言呈现前置 4 层 CNC 伸缩收割门架、四轮独立 90° 全向悬架、后置 U 型可脱挂无人冷链装载箱与人机双模全景微座舱。"
+    content="V-TRUCK 面向都市室内垂直农场的零排放多模态电动拖拉机：前置 4 层 CNC 伸缩收割与播种门架、四轮独立 90° 全向底盘、无底板开放式 U 型垂直落箱冷链坞站、单人居中紧凑微座舱，一机贯通种植、收割、仓储搬运与城市冷链直达。"
   />
   <link rel="icon" type="image/jpeg" href="../assets/logo-avatar.jpg" />
   <link rel="apple-touch-icon" href="../assets/logo-avatar.jpg" />
@@ -16,47 +16,53 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="../styles/concept-tractor-v2.css?v=20261230a" />
+  <link rel="stylesheet" href="../styles/concept-tractor-v2.css?v=20261230b" />
 </head>
 <body>
   <!-- ======================================================================
-       Minimal Solid Matte Top Navigation (Zero Liquid Glass)
+       Site-Adapted Minimal Matte Top Navigation (Zero Liquid Glass)
        ====================================================================== -->
   <header class="vt-nav" role="banner">
     <div class="vt-nav-left">
-      <a href="../index.html" class="vt-back-link">← 返回作品集</a>
-      <span class="vt-nav-sep" aria-hidden="true"></span>
-      <span class="vt-nav-brand"><span class="vt-nav-brand-dot" aria-hidden="true"></span>V-TRUCK · 2026</span>
+      <a href="../index.html" class="vt-crumb-link">返回首页</a>
+      <span class="vt-nav-sep" aria-hidden="true">/</span>
+      <a href="../index.html#projects" class="vt-crumb-link">代表项目</a>
+      <span class="vt-nav-sep" aria-hidden="true">/</span>
+      <span class="vt-nav-brand"><span class="vt-nav-brand-dot" aria-hidden="true"></span>V-TRUCK 垂直农场拖拉机</span>
     </div>
 
     <nav class="vt-nav-links" aria-label="V-TRUCK 章节导航">
       <a href="#hero" class="vt-nav-link is-active">00 概览</a>
       <a href="#modes" class="vt-nav-link">01 四大模态</a>
-      <a href="#anatomy" class="vt-nav-link">02 结构解剖</a>
+      <a href="#anatomy" class="vt-nav-link">02 结构解析</a>
       <a href="#chassis" class="vt-nav-link">03 全向底盘</a>
-      <a href="#ecosystem" class="vt-nav-link">04 座舱与建筑</a>
-      <a href="#specs" class="vt-nav-link">05 CMF 与规格</a>
+      <a href="#ecosystem" class="vt-nav-link">04 单人座舱</a>
+      <a href="#specs" class="vt-nav-link">05 规格与荣誉</a>
     </nav>
 
-    <a href="concept-tractor.html" class="vt-nav-archive">2020 原稿对照 ↗</a>
+    <div class="vt-nav-actions">
+      <button type="button" id="btn-theme-toggle" class="vt-theme-btn" aria-label="切换浅色与深色主题" title="切换外观主题">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      </button>
+    </div>
     <div id="vt-nav-progress" class="vt-nav-progress" aria-hidden="true"></div>
   </header>
 
   <main>
     <!-- ====================================================================
-         ACT 0 · Full-Bleed Architectural Hero
+         ACT 0 · Full-Bleed Product Hero
          ==================================================================== -->
     <section id="hero" class="vt-hero">
       <div class="vt-container">
         <div class="vt-hero-header">
           <div>
-            <span class="vt-kicker">RED DOT: BEST OF THE BEST CONCEPT · 2026 REDESIGN</span>
+            <span class="vt-kicker">AUTONOMOUS ELECTRIC VERTICAL FARM PLATFORM · V-TRUCK</span>
             <h1 class="vt-hero-title">V-TRUCK</h1>
           </div>
           <div class="vt-hero-sub-col">
-            <p class="vt-hero-tagline">为建筑级都市垂直农场而生的多模态电动动力母舰。</p>
+            <p class="vt-hero-tagline">面向都市室内垂直农场的多模态电动拖拉机。</p>
             <p class="vt-hero-desc">
-              以纯正工业设计的克制与工程理性，彻底重构垂直农业装备形态。前置 4 层 CNC 伸缩精密切割与播种门架、四轮独立 90° 全向悬架、后置 U 型可脱挂无人冷链装载箱——一台零排放电动平台，贯通「种植 → 收割 → 搬运 → 城市冷链直达」全链路。
+              前置 4 层 CNC 伸缩精密切割与播种门架、四轮独立 90° 全向悬架、无底板开放式 U 型垂直落箱冷链坞站——一台零排放电动平台，贯通「种植 → 收割 → 搬运 → 城市冷链直达」全链路。
             </p>
           </div>
         </div>
@@ -67,7 +73,7 @@
           id="vt-hero-img"
           class="vt-hero-img"
           src="../assets/projects/concept-tractor-v2/01-hero-atrium.jpg"
-          alt="V-TRUCK 2026 红点重塑版 — 建筑级亲生物垂直农场实拍主视觉"
+          alt="V-TRUCK 垂直农场多模态电动拖拉机主视觉"
           loading="eager"
           decoding="async"
           data-lightbox
@@ -75,7 +81,7 @@
         <div class="vt-hero-stage-meta">
           <span>FIG 01 / 06</span>
           <span>·</span>
-          <span>HASSELBLAD 50MM · 2K RAW · 点击放大</span>
+          <span>V-TRUCK · 点击放大</span>
         </div>
         <div class="vt-hero-scroll-cue">SCROLL TO EXPLORE ↓</div>
       </div>
@@ -107,7 +113,7 @@
     </section>
 
     <!-- ====================================================================
-         ACT 1 · Apple-Style Sticky Scrollytelling — 4 Operational Modes
+         ACT 1 · Pinned Scrollytelling — 4 Operational Modes
          ==================================================================== -->
     <section id="modes" class="vt-modes-section">
       <div class="vt-modes-intro">
@@ -115,7 +121,7 @@
           <span class="vt-kicker">01 · FOUR-MODE CONTINUUM</span>
           <h2 class="vt-section-title">一台动力底座，贯穿垂直农场全生命周期</h2>
           <p class="vt-section-lead">
-            传统农业机械受限于单一工况，重资产全年闲置率高达 70% 以上。V-TRUCK 通过前后双标准化快换接口，让同一台零排放电动底座随作业节拍自由切换四种物理形态。向下滚动，依次检视四重模态的实机工作状态。
+            传统农业机械受限于单一工况，重资产全年闲置率高达 70% 以上。V-TRUCK 通过前后双标准化快换接口，让同一台零排放电动底座随作业节拍自由切换四种物理形态。向下滚动，依次检视四重模态的工作状态。
           </p>
         </div>
       </div>
@@ -143,15 +149,22 @@
               </article>
 
               <article class="vt-mode-copy" data-mode="1">
-                <span class="vt-mode-code">MODE 02 · AUTONOMOUS COLD-CHAIN POD</span>
-                <h3 class="vt-mode-title">后置 U 型坞 · 无人冷链箱零停机脱挂</h3>
+                <span class="vt-mode-code">MODE 02 · OPEN-BOTTOM VERTICAL DROP</span>
+                <h3 class="vt-mode-title">无底板 U 型坞 · 垂直落箱着地脱挂</h3>
                 <p class="vt-mode-desc">
-                  车尾雕塑感开放式 U 型双翼底盘内置气动不锈钢锁止销，无缝夹抱独立保温冷链装载箱。当满载率触达 98% 时，尾箱自动解锁并依靠底部全向 AGV 轮组自主滑向冷库分拣区，主机无需停机等待，空箱自动补位对接。
+                  四轮独立轮毂电驱彻底取消传统后桥与底板，车尾形成贯通地面的开放式 U 型抱举舱。行驶时左右双侧 CNC 电液垂直滑轨将冷链箱抱举离地 250 mm；满载驻停后，双侧滑轨同步将冷链箱垂直平稳下放至 4 只 AGV 全向轮着地，气动锁销缩回，箱体沿地面水平自主驶出，零落差、零停机。
                 </p>
+                <div class="vt-drop-steps" aria-label="尾箱垂直落箱三步流程">
+                  <span>① 满载驻停</span>
+                  <span>→</span>
+                  <span>② 双侧滑轨垂直下放 250mm 着地</span>
+                  <span>→</span>
+                  <span>③ 锁销缩回 · AGV 水平驶出</span>
+                </div>
                 <div class="vt-mode-specs">
-                  <span class="vt-spec-tag">AUTO-UNDOCK</span>
+                  <span class="vt-spec-tag">NO REAR AXLE</span>
+                  <span class="vt-spec-tag">250 mm VERTICAL LIFT</span>
                   <span class="vt-spec-tag">4°C COLD-CHAIN</span>
-                  <span class="vt-spec-tag">0 s DOWNTIME</span>
                 </div>
               </article>
 
@@ -172,7 +185,7 @@
                 <span class="vt-mode-code">MODE 04 · URBAN COLD-CHAIN TRANSIT</span>
                 <h3 class="vt-mode-title">无缝对接半挂 · 采摘 2 小时直达城市终端</h3>
                 <p class="vt-mode-desc">
-                  卸下前置农具、尾部 U 型舱锁止同设计语言的低风阻电动冷链半挂厢，V-TRUCK 即可驶离垂直农场建筑，直接切入城市干道。从室内采摘到生鲜终端上架零换装、零碳排，彻底打通都市垂直农业最后一公里。
+                  卸下前置农具、尾部 U 型舱锁止同规格低风阻电动冷链半挂厢，V-TRUCK 即可驶离垂直农场建筑，直接切入城市干道。从室内采摘到生鲜终端上架零换装、零碳排，彻底打通都市垂直农业最后一公里。
                 </p>
                 <div class="vt-mode-specs">
                   <span class="vt-spec-tag">65 km/h URBAN</span>
@@ -188,7 +201,7 @@
                 <span class="vt-mode-tab-idx">01</span>
               </button>
               <button type="button" class="vt-mode-tab" role="tab" aria-selected="false">
-                <span>无人冷链箱自动脱挂</span>
+                <span>无底板垂直落箱脱挂</span>
                 <span class="vt-mode-tab-idx">02</span>
               </button>
               <button type="button" class="vt-mode-tab" role="tab" aria-selected="false">
@@ -216,12 +229,12 @@
             <div class="vt-mode-slide">
               <img
                 src="../assets/projects/concept-tractor-v2/03-rear-pod-docking.jpg"
-                alt="V-TRUCK 模态 02 — 后 3/4 视角展示雕塑感 U 型尾舱与无人冷链装载箱自动脱挂"
+                alt="V-TRUCK 模态 02 — 无底板开放式 U 型舱两侧垂直滑轨将无人冷链箱平稳落至地面并水平驶出"
                 loading="lazy"
                 decoding="async"
                 data-lightbox
               />
-              <span class="vt-mode-slide-cap">MODE 02 · AUTONOMOUS POD UNDOCKING · 点击放大</span>
+              <span class="vt-mode-slide-cap">MODE 02 · VERTICAL-DROP POD UNDOCKING · 点击放大</span>
             </div>
             <div class="vt-mode-slide">
               <img
@@ -236,7 +249,7 @@
             <div class="vt-mode-slide">
               <img
                 src="../assets/projects/concept-tractor-v2/05-highway-transit.jpg"
-                alt="V-TRUCK 模态 04 — 尾部锁止同语言电动冷链半挂车厢，行驶于现代城市高架干道"
+                alt="V-TRUCK 模态 04 — 尾部锁止电动冷链半挂车厢，行驶于现代城市高架干道"
                 loading="lazy"
                 decoding="async"
                 data-lightbox
@@ -255,9 +268,9 @@
       <div class="vt-anatomy-intro">
         <div class="vt-container vt-reveal">
           <span class="vt-kicker">02 · MECHANICAL ANATOMY</span>
-          <h2 class="vt-section-title">每一条折线，皆有工程力学依据</h2>
+          <h2 class="vt-section-title">每一处结构，皆有工程力学依据</h2>
           <p class="vt-section-lead">
-            红点至尊奖的核心标准不是堆砌科幻装饰，而是让精密机械本身成为雕塑。下滑页面，准星将依次聚焦 V-TRUCK 的四大核心工程子系统，检视其 100% 可量产的结构逻辑。
+            向下滚动页面，准星将依次聚焦 V-TRUCK 的四大核心工程子系统，检视其可落地量产的机械架构。
           </p>
         </div>
       </div>
@@ -273,13 +286,13 @@
                 decoding="async"
               />
               <svg class="vt-anatomy-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <polyline id="vt-callout-line" class="vt-callout-line" points="1080,360 1230,220 1410,220" />
+                <polyline id="vt-callout-line" class="vt-callout-line" points="1080,360 1170,230 1320,230" />
                 <circle id="vt-callout-ring" class="vt-callout-ring" cx="1080" cy="360" r="14" />
                 <circle id="vt-callout-dot" cx="1080" cy="360" r="5" fill="#e84a1b" />
                 <text
                   id="vt-callout-label"
-                  x="1238"
-                  y="210"
+                  x="1178"
+                  y="220"
                   fill="#f2f2ee"
                   font-family="JetBrains Mono, monospace"
                   font-size="13"
@@ -314,7 +327,7 @@
                   <span class="vt-anatomy-item-coord">RUNNING GEAR</span>
                 </div>
                 <h3 class="vt-anatomy-item-title">四轮独立 90° 全向电驱悬架</h3>
-                <p class="vt-anatomy-item-desc">摒弃高速易震动的传统暴露麦轮，改用 CNC 铝制双叉臂 + 信号橙螺旋减震器 + 行星轮毂直驱，兼顾狭道全向与公路重载。</p>
+                <p class="vt-anatomy-item-desc">采用 CNC 铝制双叉臂 + 信号橙螺旋减震器 + 行星轮毂直驱，既实现狭道全向机动与公路重载，又彻底省去传统后桥。</p>
               </button>
 
               <button type="button" class="vt-anatomy-item" data-anatomy="2">
@@ -323,16 +336,16 @@
                   <span class="vt-anatomy-item-coord">SENSOR BELTLINE</span>
                 </div>
                 <h3 class="vt-anatomy-item-title">一体式内凹哑黑技术腰线</h3>
-                <p class="vt-anatomy-item-desc">一条贯穿全车的内凹技术通道，无缝集成固态 LiDAR、双目视觉、毫米波对接雷达与暖白/信号橙状态灯语，消灭外挂件杂乱感。</p>
+                <p class="vt-anatomy-item-desc">一条贯穿全车的内凹技术通道，无缝集成固态 LiDAR、双目视觉、毫米波对接雷达与暖白/信号橙状态灯语，消除外挂件杂乱感。</p>
               </button>
 
               <button type="button" class="vt-anatomy-item" data-anatomy="3">
                 <div class="vt-anatomy-item-head">
                   <span class="vt-anatomy-item-num">SYS 04</span>
-                  <span class="vt-anatomy-item-coord">REAR U-DOCKING</span>
+                  <span class="vt-anatomy-item-coord">OPEN-BOTTOM U-BAY</span>
                 </div>
-                <h3 class="vt-anatomy-item-title">双翼电池配重与开放式 U 型坞</h3>
-                <p class="vt-anatomy-item-desc">高密度固态电池分布于后部低重心双翼，天然平衡前置门架倾覆力矩；中间标准化 U 型坞兼顾无人冷链箱与半挂鹅颈锁止。</p>
+                <h3 class="vt-anatomy-item-title">无底板开放式 U 型抱举坞</h3>
+                <p class="vt-anatomy-item-desc">高密度固态电池分布于后部双翼平衡前置力矩；中间贯通地面无底板，依靠两侧电液垂直滑轨将无人冷链箱直接落至地面脱挂。</p>
               </button>
             </div>
           </aside>
@@ -356,26 +369,18 @@
         <div class="vt-chassis-grid vt-reveal">
           <div class="vt-chassis-blueprint">
             <svg class="vt-chassis-svg" viewBox="0 0 560 380" fill="none" aria-label="V-TRUCK 四轮全向底盘俯视运动学蓝图">
-              <!-- Center reference axes -->
               <line x1="280" y1="20" x2="280" y2="360" stroke="#c8c8c0" stroke-width="1" stroke-dasharray="4 4" />
               <line x1="60" y1="190" x2="500" y2="190" stroke="#c8c8c0" stroke-width="1" stroke-dasharray="4 4" />
-              <!-- Dynamic trajectory path -->
               <path id="vt-steer-arc" d="M 160 310 L 400 70" stroke="#e84a1b" stroke-width="1.6" stroke-dasharray="6 5" />
-              <!-- Vehicle chassis top-down outline -->
               <rect x="212" y="96" width="136" height="196" rx="14" fill="#f4f4f0" stroke="#141618" stroke-width="1.8" />
-              <!-- Front gantry coupler bar -->
               <rect x="226" y="74" width="108" height="22" rx="3" fill="#e9e9e3" stroke="#141618" stroke-width="1.4" />
-              <!-- Cockpit canopy glass -->
-              <rect x="230" y="120" width="100" height="72" rx="8" fill="#16191d" stroke="#141618" stroke-width="1.2" />
-              <!-- Rear U-bay pod -->
+              <rect x="236" y="120" width="88" height="72" rx="8" fill="#16191d" stroke="#141618" stroke-width="1.2" />
               <rect x="236" y="210" width="88" height="72" rx="4" fill="#ffffff" stroke="#5a5f66" stroke-width="1.2" stroke-dasharray="4 3" />
-              <text x="280" y="250" text-anchor="middle" fill="#5a5f66" font-family="JetBrains Mono, monospace" font-size="10">U-BAY POD</text>
-              <!-- Suspension link bars -->
+              <text x="280" y="250" text-anchor="middle" fill="#5a5f66" font-family="JetBrains Mono, monospace" font-size="10">OPEN U-BAY</text>
               <line x1="176" y1="128" x2="212" y2="128" stroke="#e84a1b" stroke-width="3" />
               <line x1="348" y1="128" x2="384" y2="128" stroke="#e84a1b" stroke-width="3" />
               <line x1="176" y1="252" x2="212" y2="252" stroke="#e84a1b" stroke-width="3" />
               <line x1="348" y1="252" x2="384" y2="252" stroke="#e84a1b" stroke-width="3" />
-              <!-- 4 Independently Steerable Wheel Pods -->
               <g id="vt-wheel-fl" class="vt-wheel-group" data-cx="166" data-cy="128">
                 <rect x="150" y="100" width="32" height="56" rx="6" fill="#141618" />
                 <line x1="166" y1="104" x2="166" y2="152" stroke="#e84a1b" stroke-width="2" />
@@ -392,7 +397,6 @@
                 <rect x="378" y="224" width="32" height="56" rx="6" fill="#141618" />
                 <line x1="394" y1="228" x2="394" y2="276" stroke="#e84a1b" stroke-width="2" />
               </g>
-              <!-- Geometric center reticle -->
               <circle cx="280" cy="190" r="5" fill="#e84a1b" />
               <text x="280" y="42" text-anchor="middle" fill="#141618" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">FRONT · GANTRY AXIS</text>
             </svg>
@@ -452,15 +456,15 @@
     </section>
 
     <!-- ====================================================================
-         ACT 4 · Minimalist Dual-Mode Cockpit & Biophilic Architecture (Carbon)
+         ACT 4 · Compact Single-Center-Seat Cockpit & Vertical Farm (Carbon)
          ==================================================================== -->
     <section id="ecosystem" class="vt-ecosystem-section">
       <div class="vt-container">
         <div class="vt-reveal">
-          <span class="vt-kicker">04 · HUMAN-MACHINE &amp; ARCHITECTURE</span>
-          <h2 class="vt-section-title">克制的人机双模座舱，与被重新定义的垂直农场</h2>
+          <span class="vt-kicker">04 · SINGLE-SEAT COCKPIT &amp; VERTICAL FARM</span>
+          <h2 class="vt-section-title">单人居中紧凑微座舱，与生态垂直农场</h2>
           <p class="vt-section-lead">
-            室内 95% 的作业由 L4 自动驾驶独立完成；当需要人工巡检、异常干预或驶入城市公路时，弧面全景座舱提供零冗余的实体盲操体验。
+            取消副驾驶冗余空间，将座舱收窄为单人居中对称布局，极致压缩车身宽度以适配 2.2 m 窄通道。室内 95% 作业由 L4 自动驾驶完成，公路运输或异常巡检时可随时人工接管。
           </p>
         </div>
 
@@ -468,7 +472,7 @@
           <div class="vt-cockpit-img-wrap">
             <img
               src="../assets/projects/concept-tractor-v2/06-cockpit-hmi.jpg"
-              alt="V-TRUCK 极简人机双模座舱实拍视角 — Dieter Rams 与 Polestar 风格克制内饰"
+              alt="V-TRUCK 单人居中紧凑全景座舱实拍视角 — 无副驾、左右对称操控布局"
               loading="lazy"
               decoding="async"
               data-lightbox
@@ -476,19 +480,19 @@
           </div>
           <div class="vt-cockpit-pillars">
             <div class="vt-pillar">
-              <span class="vt-pillar-num">HMI 01 · TACTILE FIRST</span>
-              <h3>实体盲操优先，拒绝炫光大屏</h3>
-              <p>双扶手集成拉丝铝精密摇杆与独立物理急停（E-Stop）蘑菇头，在颠簸或戴手套工况下依然 100% 盲操零误触。</p>
+              <span class="vt-pillar-num">CABIN 01 · CENTER SINGLE SEAT</span>
+              <h3>单人居中对称，无副驾冗余</h3>
+              <p>左右曲面侧窗紧贴单人座椅扶手，提供对称无遮挡的双侧贴架视野，同时将整车外宽严控在 1.72 m 以内。</p>
             </div>
             <div class="vt-pillar">
-              <span class="vt-pillar-num">HMI 02 · FOLD-AWAY YOKE</span>
-              <h3>无人/有人空间无缝转换</h3>
-              <p>L4 自动模式下紧凑操控盘自动收折，释放开阔腿部与巡检视野；切入公路运输态即刻弹出进入驾驶姿态。</p>
+              <span class="vt-pillar-num">CABIN 02 · TACTILE OVERRIDE</span>
+              <h3>实体盲操与可折叠操控盘</h3>
+              <p>L4 自动模式下中央紧凑操控盘自动收折；左右扶手集成拉丝铝精密摇杆与独立物理急停（E-Stop）按钮，盲操零误触。</p>
             </div>
             <div class="vt-pillar">
-              <span class="vt-pillar-num">HMI 03 · LOW-GLARE TELEMETRY</span>
-              <h3>单色 + 信号橙低眩光遥测条</h3>
-              <p>风挡下缘仅呈现车速、门架高度、尾箱满载率与异常告警 4 项核心信息，彻底消除长时间作业的视觉噪声。</p>
+              <span class="vt-pillar-num">CABIN 03 · LOW-GLARE TELEMETRY</span>
+              <h3>风挡下缘克制遥测信息条</h3>
+              <p>仅在风挡底部居中呈现车速、门架高度、尾箱满载率与异常告警 4 项核心参数，消除长时间作业的视觉噪声。</p>
             </div>
           </div>
         </div>
@@ -500,7 +504,7 @@
               从「阴暗铁架仓库」进化为「城市透明生态中庭」
             </h3>
             <p style="margin: 0; font-size: 14.5px; line-height: 1.8; color: var(--ink-light-muted);">
-              我们同步重构了垂直农场本身的空间原型：以北欧 CLT 胶合木与白色钢桁架大天窗引入自然日光，配合全光谱补光与闭环气雾栽培系统，将农业基础设施转化为兼具碳汇价值与公共审美的都市绿色地标。
+              同步重构垂直农场空间原型：以胶合木（CLT）与白色钢桁架大天窗引入自然日光，配合全光谱补光与闭环气雾栽培系统，将都市农业基础设施转化为高坪效、低能耗的绿色生产空间。
             </p>
           </div>
 
@@ -532,19 +536,19 @@
     </section>
 
     <!-- ====================================================================
-         ACT 5 · Red Dot CMF System, Swiss Spec Table & 2020 Archive (Paper)
+         ACT 5 · CMF Material System, Specs & Real Awards (Warm Paper)
          ==================================================================== -->
     <section id="specs" class="vt-specs-section">
       <div class="vt-container">
         <div class="vt-reveal">
-          <span class="vt-kicker">05 · CMF &amp; TECHNICAL SPECIFICATIONS</span>
-          <h2 class="vt-section-title">红点级 CMF 材质体系与整机工程规格</h2>
+          <span class="vt-kicker">05 · MATERIALS, SPECS &amp; RECOGNITION</span>
+          <h2 class="vt-section-title">材质工艺、整机规格与获奖荣誉</h2>
           <p class="vt-section-lead">
-            遵循 70 / 20 / 7 / 3 的极简工业配比：以温润石膏白建立洁净室亲和力，以喷砂石墨黑稳固结构骨架，以 316L 不锈钢锚定食品卫生等级，将信号橙严格限定在真正需要人机注意力的功能触点上。
+            遵循 70 / 20 / 7 / 3 的克制配比：以温润石膏白建立洁净室亲和力，以喷砂石墨黑稳固结构骨架，以 316L 不锈钢锚定食品接触卫生等级，将信号橙严格限定在需要人机注意力的功能触点上。
           </p>
         </div>
 
-        <div class="vt-cmf-ratio-bar vt-reveal" aria-label="CMF 色彩占比尺：70% 石膏白，20% 石墨黑，7% 不锈钢，3% 信号橙">
+        <div class="vt-cmf-ratio-bar vt-reveal" aria-label="色彩材质占比尺：70% 石膏白，20% 石墨黑，7% 不锈钢，3% 信号橙">
           <div style="width: 70%; background: #edefe9;"></div>
           <div style="width: 20%; background: #202428;"></div>
           <div style="width: 7%; background: #bfc4c2;"></div>
@@ -556,7 +560,7 @@
             <div class="vt-cmf-swatch vt-cmf-swatch--white"></div>
             <div class="vt-cmf-meta"><span>#EDEFE9</span><span>70%</span></div>
             <h3 class="vt-cmf-name">温润哑光石膏白</h3>
-            <p class="vt-cmf-desc">微颗粒粉末喷涂铝塑复合外甲，耐水汽防眩光，2 mm 汽车级精密分件缝隙。</p>
+            <p class="vt-cmf-desc">微颗粒粉末喷涂铝塑复合外甲，耐水汽防眩光，2 mm 精密分件缝隙。</p>
           </article>
           <article class="vt-cmf-card">
             <div class="vt-cmf-swatch vt-cmf-swatch--graphite"></div>
@@ -568,12 +572,12 @@
             <div class="vt-cmf-swatch vt-cmf-swatch--steel"></div>
             <div class="vt-cmf-meta"><span>AISI 316L</span><span>7%</span></div>
             <h3 class="vt-cmf-name">316L 拉丝不锈钢 &amp; CNC 铝</h3>
-            <p class="vt-cmf-desc">前置 4 层微切刀盘、伸缩直线导轨、气动锁销与密闭输送通道，符合食品接触级标准。</p>
+            <p class="vt-cmf-desc">前置 4 层微切刀盘、伸缩直线导轨、双侧落箱滑轨与密闭输送通道，符合食品接触级标准。</p>
           </article>
           <article class="vt-cmf-card">
             <div class="vt-cmf-swatch vt-cmf-swatch--orange"></div>
             <div class="vt-cmf-meta"><span>#E84A1B</span><span>3%</span></div>
-            <h3 class="vt-cmf-name">Braun 信号橙功能触点</h3>
+            <h3 class="vt-cmf-name">信号橙功能触点</h3>
             <p class="vt-cmf-desc">严格限定于螺旋减震弹簧、快换锁柄、E-Stop 急停按钮与极简 V-TRUCK 丝印。</p>
           </article>
         </div>
@@ -582,31 +586,55 @@
           <div class="vt-spec-row"><dt>整机尺寸（基础底座 L × W × H）</dt><dd>3,680 × 1,720 × 2,180 mm</dd></div>
           <div class="vt-spec-row"><dt>最小作业通道宽度</dt><dd>2,200 mm（支持原地 360° 自转）</dd></div>
           <div class="vt-spec-row"><dt>驱动与转向架构</dt><dd>四轮独立 90° 线控行星轮毂电驱</dd></div>
-          <div class="vt-spec-row"><dt>悬架系统</dt><dd>CNC 铝双叉臂 + 独立螺旋减震器</dd></div>
+          <div class="vt-spec-row"><dt>座舱布局</dt><dd>单人居中对称全景微座舱（无副驾）</dd></div>
           <div class="vt-spec-row"><dt>能源与补能</dt><dd>110 kWh 固态电池 + 无线感应快充</dd></div>
           <div class="vt-spec-row"><dt>前置门架最大举升高度</dt><dd>6,800 mm（同步覆盖 4 层栽培架）</dd></div>
-          <div class="vt-spec-row"><dt>后置 U 型坞载荷 / 牵引</dt><dd>1,500 kg 无人箱 / 12 t 冷链半挂</dd></div>
-          <div class="vt-spec-row"><dt>智能感知与安全冗余</dt><dd>嵌入式固态 LiDAR + 双目 + 实体 E-Stop</dd></div>
+          <div class="vt-spec-row"><dt>后置 U 型坞落箱机构</dt><dd>无后轴无底板 · 双侧电液垂直落箱 250 mm</dd></div>
+          <div class="vt-spec-row"><dt>载荷与牵引能力</dt><dd>1,500 kg 无人冷链箱 / 12 t 冷链半挂</dd></div>
         </dl>
 
-        <div class="vt-archive-banner vt-reveal">
-          <div>
-            <span class="vt-kicker">2020 → 2026 DESIGN EVOLUTION</span>
-            <h3>从 2020 概念探索到 2026 红点级工程重塑</h3>
-            <p>完整保留 2020 装备中国银奖原稿图集与配套 TRANSFARMS 垂直农场管理系统，便于对照审阅设计演进脉络。</p>
+        <!-- Real Awards & Journal Publication -->
+        <div class="vt-awards-block vt-reveal">
+          <div class="vt-awards-head">
+            <div>
+              <span class="vt-kicker">PUBLICATION &amp; AWARDS</span>
+              <h3 class="vt-awards-title">学术发表与获奖荣誉</h3>
+              <p class="vt-awards-paper">
+                <strong>期刊论文</strong> · 贲亮亮, 张宇涵. 多用型概念拖拉机[J]. <em>机械设计</em>, 2020, 37(S2): 331
+              </p>
+            </div>
+            <div class="vt-btn-group">
+              <a href="vertical-farm.html" class="vt-btn">查看配套垂直农场管理系统 ↗</a>
+              <a href="../index.html#projects" class="vt-btn vt-btn--outline">返回代表项目</a>
+            </div>
           </div>
-          <div class="vt-btn-group">
-            <a href="concept-tractor.html" class="vt-btn vt-btn--outline">查看 2020 原稿图集（20 页）</a>
-            <a href="vertical-farm.html" class="vt-btn">查看配套垂直农场系统 ↗</a>
-          </div>
+
+          <ul class="vt-awards-grid" aria-label="V-TRUCK 获奖荣誉清单">
+            <li class="vt-award-item"><span class="vt-award-name">2020 装备中国高端装备创新设计大赛</span><span class="vt-award-rank vt-award-rank--top">银奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">2020 年全国大学生工业设计大赛（河北赛区）</span><span class="vt-award-rank vt-award-rank--top">一等奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">2020 好设计奖</span><span class="vt-award-rank vt-award-rank--top">优秀奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">第五届国际环保公益设计大赛</span><span class="vt-award-rank vt-award-rank--top">银奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">2020 ITCD 国际潮流文化设计大赛</span><span class="vt-award-rank vt-award-rank--top">银奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">第二届创新未来设计大赛</span><span class="vt-award-rank">二等奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">2020 第十四届中国好创意暨全国数字艺术设计大赛</span><span class="vt-award-rank">铜奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">2021 ICAD 国际当代青年美术设计大赛</span><span class="vt-award-rank">铜奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">2021 CADA 日本概念艺术设计奖</span><span class="vt-award-rank">铜奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">BICC 中英国际创意大赛</span><span class="vt-award-rank">铜奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">新加坡金沙艺术设计大赛</span><span class="vt-award-rank">铜奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">2020 山东省大学生工业设计大赛暨第十一届齐鲁工业设计大赛</span><span class="vt-award-rank">三等奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">全国大学生国防军工文化创意大赛</span><span class="vt-award-rank">全国三等奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">未来火星生活设计大赛</span><span class="vt-award-rank">优秀奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">亚洲城市空间设计大赛</span><span class="vt-award-rank">优胜奖</span></li>
+            <li class="vt-award-item"><span class="vt-award-name">2020 年佛山“市长杯”工业设计大赛</span><span class="vt-award-rank">入围奖</span></li>
+          </ul>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="vt-footer">
-    <span>© 2026 B2light · V-TRUCK Red Dot Concept Redesign</span>
-    <span><a href="../index.html">返回作品集首页</a> · <a href="blade-harvester-v2.html">下一个重塑旗舰：刀锋者 BLADE X1 →</a></span>
+    <span>© 2026 B2light · V-TRUCK Vertical Farm Platform</span>
+    <span><a href="../index.html">返回作品集首页</a> · <a href="vertical-farm.html">配套垂直农场管理系统 →</a></span>
   </footer>
 
   <!-- Stark Minimalist 2K Lightbox (Zero Blur) -->
@@ -620,6 +648,6 @@
     </div>
   </div>
 
-  <script src="../scripts/concept-tractor-v2.js?v=20261230a"></script>
+  <script src="../scripts/concept-tractor-v2.js?v=20261230b"></script>
 </body>
 </html>

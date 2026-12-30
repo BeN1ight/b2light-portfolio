@@ -259,21 +259,22 @@ const B2LIGHT_DATA = {
       category: "hardware",
       categoryLabel: "智能硬件与工业设计",
       year: "2026",
-      title: "V-TRUCK 垂直农场拖拉机（红点重塑版）",
-      summary: "面向建筑级亲生物垂直农场的 2026 红点至尊奖级全面重塑：Apple 官网式滚动叙事，以纯正工业设计语言重构前置 4 层 CNC 伸缩门架、四轮 90° 全向底盘、可脱挂无人冷链箱与城市半挂直达生态。",
-      tags: ["2026 重塑", "红点级工业设计", "Apple 滚动叙事"],
+      title: "V-TRUCK 垂直农场多模态电动拖拉机",
+      summary: "面向都市室内垂直农场的零排放多模态电动平台：前置 4 层 CNC 伸缩收割/播种门架、四轮独立 90° 全向底盘、无底板 U 型垂直落箱冷链坞站与单人居中微座舱，一机贯通种植、收割、搬运与城市冷链直达。",
+      tags: ["垂直农业", "多模态电动平台", "全向底盘"],
       url: "projects/concept-tractor-v2.html",
-      thumb: "assets/projects/concept-tractor-v2/01-hero-atrium.jpg",
+      thumb: "assets/projects/concept-tractor-v2/cover.jpg",
       imageCount: 6,
       themeColor: "#e84a1b",
       artType: "hardware",
       highlights: [
-        "彻底摒弃液化玻璃，采用瑞士网格 × Dieter Rams 纯正工业设计美学与 6 张 2K 实拍套图。",
-        "内置 Apple 风格固定视口滚动切换模态、SVG 机械解剖准星与四轮全向运动学交互仿真。"
+        "前置 4 层 316L 不锈钢同步收割/点播门架 + 3 分钟快换货叉与半挂牵引，设备年利用率达 88%。",
+        "发表《机械设计》核心期刊论文，获装备中国银奖、全国大学生工业设计大赛一等奖等 16 项荣誉。"
       ]
     },
     {
       id: "concept-tractor",
+      hidden: true,
       category: "hardware",
       categoryLabel: "智能硬件与工业设计",
       year: "2022",

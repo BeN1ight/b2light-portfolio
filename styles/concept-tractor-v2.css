@@ -1,7 +1,6 @@
 /* ==========================================================================
-   V-TRUCK (2026 Red Dot: Best of the Best Edition)
-   Pure Industrial Design System — Swiss Grid × Dieter Rams × Apple Scrollytelling
-   STRICTLY ZERO liquid glass / glassmorphism / neon glow / ambient blur.
+   V-TRUCK — Vertical Farm Multi-Mode Electric Tractor Showcase
+   Pure Matte Architectural Layout & Scrollytelling (Zero Liquid Glass)
    ========================================================================== */
 
 :root {
@@ -109,31 +108,31 @@ button {
 .vt-nav-left {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   font-size: 12px;
   font-family: var(--font-mono);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
-.vt-back-link {
+.vt-crumb-link {
   color: var(--ink-light-muted);
   transition: color 0.2s ease;
 }
 
-.vt-back-link:hover {
+.vt-crumb-link:hover {
   color: var(--ink-light);
 }
 
 .vt-nav-sep {
-  width: 1px;
-  height: 12px;
-  background: var(--line-dark);
+  color: var(--ink-light-muted);
+  opacity: 0.45;
+  font-size: 11px;
 }
 
 .vt-nav-brand {
   font-weight: 600;
   color: var(--ink-light);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
 }
 
 .vt-nav-brand-dot {
@@ -148,7 +147,7 @@ button {
 .vt-nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 .vt-nav-link {
@@ -166,20 +165,49 @@ button {
   border-bottom-color: var(--vermilion);
 }
 
-.vt-nav-archive {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--ink-light-muted);
-  padding: 5px 10px;
+.vt-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vt-theme-btn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
   border: 1px solid var(--line-dark);
+  color: var(--ink-light-muted);
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.vt-nav-archive:hover {
+.vt-theme-btn:hover {
   color: var(--ink-light);
   border-color: var(--vermilion);
-  background: var(--graphite);
+}
+
+/* Light theme adaptation synced with site-wide localStorage["b2light_theme"] */
+html:not([data-theme="dark"]) .vt-nav {
+  background: var(--white);
+  border-bottom-color: var(--line-light);
+  color: var(--ink);
+}
+html:not([data-theme="dark"]) .vt-crumb-link,
+html:not([data-theme="dark"]) .vt-nav-link,
+html:not([data-theme="dark"]) .vt-theme-btn {
+  color: var(--ink-muted);
+}
+html:not([data-theme="dark"]) .vt-nav-brand,
+html:not([data-theme="dark"]) .vt-crumb-link:hover,
+html:not([data-theme="dark"]) .vt-nav-link:hover,
+html:not([data-theme="dark"]) .vt-nav-link.is-active,
+html:not([data-theme="dark"]) .vt-theme-btn:hover {
+  color: var(--ink);
+}
+html:not([data-theme="dark"]) .vt-theme-btn {
+  border-color: var(--line-light);
 }
 
 /* --------------------------------------------------------------------------
@@ -487,6 +515,20 @@ button {
   font-size: 14px;
   line-height: 1.75;
   color: var(--ink-muted);
+}
+
+.vt-drop-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 11px;
+  background: var(--paper);
+  border-left: 2px solid var(--vermilion);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink);
+  line-height: 1.5;
 }
 
 .vt-mode-specs {
@@ -1011,7 +1053,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   ACT 5: Red Dot CMF, Swiss Spec Table & 2020 Evolution (Warm Paper)
+   ACT 5: Materials, Technical Specs & Awards (Warm Paper)
    -------------------------------------------------------------------------- */
 .vt-specs-section {
   background: var(--paper);
@@ -1108,28 +1150,75 @@ button {
   text-align: right;
 }
 
-.vt-archive-banner {
+.vt-awards-block {
   margin-top: 64px;
-  padding: 32px 36px;
+  padding: clamp(28px, 3.5vw, 44px);
   background: var(--white);
   border: 1px solid var(--line-light);
+}
+
+.vt-awards-head {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
   flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line-light);
 }
 
-.vt-archive-banner h3 {
-  margin: 6px 0 4px;
-  font-size: 18px;
+.vt-awards-title {
+  margin: 8px 0 8px;
+  font-size: clamp(20px, 2vw, 26px);
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-.vt-archive-banner p {
+.vt-awards-paper {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ink-muted);
+}
+
+.vt-awards-grid {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 36px;
+}
+
+.vt-award-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line-light);
+  font-size: 13px;
+}
+
+.vt-award-name {
+  color: var(--ink);
+}
+
+.vt-award-rank {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.vt-award-rank--top {
+  color: var(--vermilion);
+}
+
+@media (max-width: 860px) {
+  .vt-awards-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .vt-btn-group {
